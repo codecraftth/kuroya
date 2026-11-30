@@ -1,0 +1,10 @@
+// Cloudflare Git Worker — deploy from repo ROOT (Root directory = "/").
+// Serves the CODECRAFT site from codecraft/ (assets worker, no main script).
+// NOTE: codecraft/wrangler.jsonc also exists for the case Root directory = "codecraft".
+{
+  "name": "codecraftth",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "directory": "./codecraft"
+  }
+}
