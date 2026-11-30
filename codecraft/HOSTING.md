@@ -1,4 +1,4 @@
-# Host CODECRAFT (v91) — วิธีเอาเว็บขึ้น host
+# Host CODECRAFT (v123) — วิธีเอาเว็บขึ้น host
 
 เว็บนี้เป็น **static site ไม่มี build step** (`index.html` + `assets/`)
 host ที่ไหนก็ได้ที่เสิร์ฟไฟล์ static ได้
@@ -75,5 +75,5 @@ python3 -m http.server 8000 --bind 0.0.0.0
 - **SEO:** `robots.txt`/`sitemap.xml`/`og:url` ยังชี้ไป
   `bisque-garden-tau.vercel.app` — หลัง host ที่โดเมนใหม่ให้แก้
   3 ไฟล์นี้เป็นโดเมนใหม่
-- **ขนาด repo:** ~124 MB (vendor WASM 112 MB) — GitHub เตือนไฟล์
+- **ขนาด repo:** ~163 MB (vendor WASM 112 MB + คลิปวิดีโอ 39 MB) — GitHub เตือนไฟล์
   69 MB เกิน 50 MB ที่แนะนำ แต่ push ได้ ถ้าโตกว่านี้ใช้ Git LFS

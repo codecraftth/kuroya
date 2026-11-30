@@ -1,6 +1,8 @@
-# CODECRAFT v91 — บัญชีไฟล์ (File Inventory)
+# CODECRAFT v123 — บัญชีไฟล์ (File Inventory)
 
 > จัดทำเมื่อ 2026-11-23 จาก `CODECRAFT-v91-account-split.zip` (Google Drive)
+> **อัปเดต v123** (merge จาก `CODECRAFT-v123-new-video.zip`): เพิ่ม `assets/videos/` (คลิปบท variables 4 ไฟล์),
+> mascot v120-122 + เสียง, custom player v111-113, video UI v102-118 — รวม **636 ไฟล์ (~163 MB)**
 > โฟลเดอร์นี้เป็น static site ที่ต้อง host แบบ `codecraft/` เป็น root
 > ดูวิธี host ใน `../HOSTING.md`
 
@@ -48,17 +50,17 @@ codecraft/
     └── vendor/         21 ไฟล์ (~112 MB)  Clang + Pyodide WASM, Supabase
 ```
 
-รวม **455 ไฟล์** (~124 MB เมื่อแตกไฟล์)
+รวม **636 ไฟล์** (~163 MB — v123 รวมคลิปวิดีโอ)
 
-## ไฟล์ที่ใช้งานจริง (v91)
+## ไฟล์ที่ใช้งานจริง (v123)
 
 - `index.html` อ้างถึง **86 ไฟล์** ใน `assets/` โดยตรง (57 JS + 50 CSS
   มีซ้ำบางส่วน) — ตรวจสอบแล้ว **ครบทุกไฟล์บนดิสก์**
-- `offline-manifest-main-account-split-v91.json` รายการ **163 ไฟล์**
+- `offline-manifest-main-video-v123.json` (v123) — manifest ปัจจุบัน
   (core 152 + python 5 + clang 6) — ครบทุกไฟล์ (รวมไฟล์ root)
-- สคริปต์ออฟไลน์ที่ใช้งาน: `assets/packed-main-v1/cc-motion-offline-v91.js`
-  (fetch manifest v91 + register `/sw.js`)
-- สคริปต์บัญชีที่ใช้งาน: `assets/packed-main-v1/cc-account-split-v91.js`
+- สคริปต์ออฟไลน์ที่ใช้งาน: `assets/packed-main-v1/cc-motion-offline-v123.js`
+  (fetch manifest v123 + register `sw.js` แบบ relative)
+- สคริปต์บัญชีที่ใช้งาน: `assets/packed-main-v1/cc-account-split-v99.js`
   (Supabase `https://nohpwvoacgggsnjkdben.supabase.co`, ใช้ publishable key)
 
 ## ไฟล์ประวัติ (เก็บไว้ ไม่ได้ใช้โดยตรงใน v91)

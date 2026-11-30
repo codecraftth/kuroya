@@ -1,0 +1,5 @@
+/* Only expand the lesson during the video; keep the TOC in its own column elsewhere. */
+@media(min-width:1151px){
+ .view-lesson .lesson-layout.cc116-video-focus{grid-template-columns:minmax(0,1fr)}
+ .view-lesson .lesson-layout.cc116-video-focus>.lesson-aside{display:none}
+}

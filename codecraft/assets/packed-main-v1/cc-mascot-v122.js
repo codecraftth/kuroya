@@ -1,0 +1,40 @@
+(()=>{'use strict';
+ const root=document.getElementById('app');if(!root)return;
+ const base='assets/mascot-v122/';let sound=true,audio=null,frame=0,activePanel=null,idleTimer=null;const last={};
+ try{sound=localStorage.getItem('cc121-sound')!=='off'}catch(e){}
+ const locale=()=>document.documentElement.lang==='en'||(typeof ccLang!=='undefined'&&ccLang==='en');
+ const replies={
+ hello:[{th:'สวัสดีค่ะ ดีใจจังที่ได้เรียนด้วยกันนะคะ ลองถามฉันได้เลยนะ',en:'Hello! I am happy to learn with you. Ask me about this lesson.',pose:'smile',voice:'hello1'},{th:'มาแล้วเหรอคะ วันนี้เราค่อย ๆ เรียนไปด้วยกันนะ',en:'Welcome back! Let’s learn together, one step at a time.',pose:'shy',voice:'hello2'}],
+ tip:[{th:'ลองอ่านทีละหัวข้อ แล้วทดลองเขียนโค้ดตามดูนะคะ',en:'Try reading one section at a time, then practice the code.',pose:'teach',voice:'tip1'},{th:'ถ้าตรงไหนยังงง ลองพิมพ์คำสำคัญ แล้วให้ฉันช่วยหานะคะ',en:'If something is confusing, type a keyword and I will look for it.',pose:'read',voice:'tip2'}],
+ cheer:[{th:'เก่งมากเลยค่ะ ค่อย ๆ ไปทีละนิดนะ ฉันอยู่ตรงนี้เป็นเพื่อนค่ะ',en:'You are doing great! Take it one step at a time.',pose:'joy',voice:'cheer1'},{th:'ไม่ต้องรีบนะคะ พักสักนิดก็ได้ แล้วเราค่อยลองใหม่ด้วยกันค่ะ',en:'There is no rush. Take a little break, then try again.',pose:'love',voice:'cheer2'}],
+ found:[{th:'ฉันเจอข้อความที่น่าจะเกี่ยวข้องในบทนี้แล้วค่ะ ลองดูตรงนี้นะคะ',en:'I found a possibly related passage in this lesson:',pose:'read',voice:'found1'},{th:'อ๊ะ เจอแล้วค่ะ อาจจะเป็นส่วนที่กำลังหาอยู่ ลองอ่านดูนะคะ',en:'Here is a passage that may be what you are looking for:',pose:'talk',voice:'found2'}],
+ missing:[{th:'ยังหาไม่เจอเลยค่ะ ลองพิมพ์ชื่อหัวข้อหรือคำที่สั้นลงอีกนิดนะคะ',en:'I could not find that. Try a shorter keyword or a section title.',pose:'think',voice:'missing1'},{th:'ขอโทษนะคะ ฉันยังไม่เจอในบทนี้ ลองใช้คำสำคัญคำอื่นดูได้ไหมคะ',en:'Sorry, I could not find that in this lesson. Try another keyword.',pose:'think',voice:'missing2'}]};
+ const choose=key=>{const a=replies[key];let n=Math.floor(Math.random()*a.length);if(a.length>1&&n===last[key])n=(n+1)%a.length;last[key]=n;return a[n]};
+ const stopAudio=()=>{if(audio){audio.pause();audio=null}};
+ function speak(panel,key,extra){const r=choose(key),face=panel.querySelector('.cc121-avatar'),img=face.querySelector('img'),bubble=panel.querySelector('.cc121-message');img.src=base+r.pose+'.webp';bubble.textContent=(locale()?r.en:r.th)+(extra?'\n\n'+extra:'');face.classList.remove('is-reacting','is-speaking');void face.offsetWidth;face.classList.add('is-reacting');setTimeout(()=>face.classList.remove('is-reacting'),700);stopAudio();if(!sound)return;
+  audio=new Audio(base+r.voice+'.mp3');let current=audio;face.classList.add('is-speaking');const done=()=>{if(audio===current){face.classList.remove('is-speaking');audio=null}};current.addEventListener('ended',done,{once:true});current.addEventListener('error',done,{once:true});const promise=current.play();if(promise)promise.catch(done);
+ }
+ const exclude='.cc56-pre,.cc58-video,.lesson-check,form,fieldset,pre,code,[class*="quiz"],[class*="exam"],.cc121-companion';
+ function findAnswer(q){
+  let article=document.querySelector('.main:is(.view-lesson,.view-cppunit) .lesson-layout article');if(!article)return null;
+  const clean=s=>s.toLowerCase().replace(/[^\p{L}\p{N}+#_.]+/gu,' ').trim();q=clean(q);if(q.length<2)return null;
+  const stop=new Set(['คือ','อะไร','อย่างไร','ยังไง','ไหม','มั้ย','อธิบาย','หน่อย','ครับ','ค่ะ','เรื่อง','บทเรียน','the','what','how','please','about','is','are']);
+  let parts=q.split(/\s+/).filter(x=>x.length>=2&&!stop.has(x));
+  try{let seg=new Intl.Segmenter('th',{granularity:'word'});parts.push(...Array.from(seg.segment(q)).filter(x=>x.isWordLike).map(x=>x.segment).filter(x=>x.length>=3&&!stop.has(x)))}catch(e){}
+  parts=[...new Set(parts)];if(!parts.length)return null;
+  let best=null,score=0;for(const p of article.querySelectorAll('p')){if(p.closest(exclude))continue;let text=p.textContent.replace(/\s+/g,' ').trim();if(text.length<20||text.length>1100)continue;let content=clean(text),n=parts.reduce((v,x)=>v+(content.includes(x)?Math.min(x.length,12):0),0);if(n>score){score=n;best=text}}
+  return score>=3&&best?(best.length>250?best.slice(0,247)+'…':best):null;
+ }
+ function install(){frame=0;if(activePanel&&!activePanel.isConnected){stopAudio();clearInterval(idleTimer);activePanel=null}let main=document.querySelector('.main:is(.view-lesson,.view-cppunit) .lesson-layout'),aside=main?.querySelector(':scope > .lesson-aside');if(!aside||aside.querySelector('.cc121-companion'))return;
+  const en=locale(),panel=document.createElement('section');panel.className='cc121-companion';panel.setAttribute('aria-label',en?'Lesson companion':'เพื่อนช่วยเรียนในบทนี้');
+  panel.innerHTML=`<div class="cc121-top"><span class="cc121-kicker">CODECRAFT FRIEND</span><button type="button" class="cc121-sound"></button></div><button type="button" class="cc121-avatar" aria-label="${en?'Tap the character':'กดตัวละครเพื่อทักทาย'}"><img src="${base}smile.webp" alt="" draggable="false"></button><p class="cc121-message" role="status" aria-live="polite"></p><div class="cc121-buttons"><button type="button" data-say="tip">${en?'Study tip':'แนะนำ'}</button><button type="button" data-say="cheer">${en?'Cheer me on':'ให้กำลังใจ'}</button></div><form class="cc121-form"><input aria-label="${en?'Search this lesson':'ถามจากเนื้อหาในบทเรียน'}" placeholder="${en?'Ask this lesson…':'ถามจากบทนี้…'}" maxlength="180"><button class="cc121-send" type="submit">${en?'Ask':'ถาม'}</button></form><small class="cc121-note">${en?'Searches this lesson on this device; not AI. Recorded voice is Thai.':'ค้นจากเนื้อหาในบทนี้บนเครื่อง ไม่ใช่ AI · เสียงพูดที่เตรียมไว้'}</small>`;
+  aside.append(panel);activePanel=panel;panel.querySelector('.cc121-message').textContent=en?'Hello! Tap me or choose a button below.':'สวัสดีค่ะ กดฉันหรือเลือกปุ่มด้านล่างได้เลยนะคะ';const soundbtn=panel.querySelector('.cc121-sound');function soundLabel(){soundbtn.textContent=sound?(en?'Sound on':'เสียงเปิด'):(en?'Sound off':'เสียงปิด');soundbtn.setAttribute('aria-pressed',String(sound))}soundLabel();
+  soundbtn.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('cc121-sound',sound?'on':'off')}catch(e){}if(!sound){stopAudio();panel.querySelector('.cc121-avatar').classList.remove('is-speaking')}soundLabel()});
+  panel.querySelector('.cc121-avatar').addEventListener('click',()=>speak(panel,'hello'));
+  panel.querySelector('[data-say=tip]').addEventListener('click',()=>speak(panel,'tip'));
+  panel.querySelector('[data-say=cheer]').addEventListener('click',()=>speak(panel,'cheer'));
+  panel.querySelector('form').addEventListener('submit',e=>{e.preventDefault();let val=panel.querySelector('input').value.trim();if(!val){panel.querySelector('input').focus();return}let normalized=val.toLowerCase().replace(/[!！.ๆ?？\s]/g,'');if(/^(สวัสดี|สวัสดีค่ะ|สวัสดีครับ|ดีจ้า|ดีค่ะ|หวัดดี|หวัดดีจ้า|hello|hi|hey)$/.test(normalized)){speak(panel,'hello');return}if(/^(เหนื่อย|เหนื่อยจัง|ท้อ|ท้อจัง|ไม่ไหว|ยากจัง|ช่วยให้กำลังใจ|ให้กำลังใจ|tired|helpme|encourage)$/.test(normalized)){speak(panel,'cheer');return}if(/^(ขอคำแนะนำ|แนะนำหน่อย|เรียนยังไง|ขอคำใบ้|tip|tips)$/.test(normalized)){speak(panel,'tip');return}let found=findAnswer(val);speak(panel,found?'found':'missing',found)});
+  const poses=['smile','shy','think','read','love','sleep'];idleTimer=setInterval(()=>{if(!panel.isConnected||document.hidden||audio||matchMedia('(prefers-reduced-motion: reduce)').matches||!panel.getClientRects().length)return;const box=panel.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight)return;const img=panel.querySelector('.cc121-avatar img');let options=poses.filter(p=>!img.src.endsWith('/'+p+'.webp'));img.src=base+options[Math.floor(Math.random()*options.length)]+'.webp'},20000);
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(install)}new MutationObserver(schedule).observe(root,{childList:true,subtree:true});addEventListener('hashchange',schedule);schedule();
+})();

@@ -1,12 +1,12 @@
-# CODECRAFT — ห้องเรียนเขียนโค้ด (v91)
+# CODECRAFT — ห้องเรียนเขียนโค้ด (v123)
 
-เว็บหลัก CODECRAFT เวอร์ชัน **v91-account-split** — สื่อเรียนรู้การเขียนโปรแกรม
+เว็บหลัก CODECRAFT เวอร์ชัน **v123-new-video** — สื่อเรียนรู้การเขียนโปรแกรม
 C, Python, C++, C# และ Java พร้อมแบบฝึกและแบบประเมิน
 
-- **ไฟล์ต้นทาง:** `CODECRAFT-v91-account-split.zip` (Google Drive)
-- **Drive File ID:** `1-4ViSSmovVH7sZehtIdrb3v2JiyTjo4P`
-- **วันที่ไฟล์:** 2026-11-23
-- **คำอธิบายใน Drive:** "CODECRAFT v91 backup: separate signup and sign-in, password visibility."
+- **ไฟล์ต้นทาง:** `CODECRAFT-v123-new-video.zip` (Google Drive)
+- **Drive File ID:** `12i4mQ-b0Q2U9YxdpGZpB2UxLhNAwmXu8`
+- **วันที่ไฟล์:** 2026-11-25
+- **คำอธิบาย:** v123 — เพิ่มคลิปวิดีโอบท "ชนิดข้อมูลและตัวแปร" (mp4/webm), mascot พร้อมเสียง, custom video player
 - **URL เดิม:** https://bisque-garden-tau.vercel.app/
 
 ## เอกสาร
@@ -21,7 +21,7 @@ C, Python, C++, C# และ Java พร้อมแบบฝึกและแ�
 - `index.html` — หน้าเว็บหลัก
 - `classroom-speed-test.html` — หน้าทดสอบความพร้อมห้องเรียน
 - `sw.js` — service worker (ออฟไลน์/PWA)
-- `offline-manifest-main-account-split-v91.json` — manifest ปัจจุบัน (v91)
+- `offline-manifest-main-video-v123.json` — manifest ปัจจุบัน (v123)
 - `offline-manifest-main-*.json` — manifest ประวัติแต่ละเวอร์ชัน (ห้ามย้าย/ลบ
   ดูเหตุผลใน FILE-INVENTORY)
 - `assets/css/` — สไตล์ (ธีม graphite + โมดูล cc-*)
@@ -30,7 +30,7 @@ C, Python, C++, C# และ Java พร้อมแบบฝึกและแ�
 - `assets/offline/`, `assets/vendor/` — ตัวรันโค้ดออฟไลน์ (Clang / Pyodide WASM)
 - `vercel.json` / `netlify.toml` / `_headers` / `.nojekyll` — config สำหรับ host
 
-รวม 455 ไฟล์ (~124 MB เมื่อแตกไฟล์ โดย ~112 MB เป็น vendor WASM สำหรับรันโค้ดในเบราว์เซอร์)
+รวม 636 ไฟล์ (~163 MB — ~112 MB เป็น vendor WASM, ~39 MB เป็นคลิปวิดีโอบทเรียน 4 ไฟล์)
 
 > ⚠️ เว็บนี้ใช้ relative path — host ได้ทั้ง root และ subfolder
 > (เช่น GitHub Pages ที่ `...github.io/kuroya/`) แต่ห้ามย้ายไฟล์
