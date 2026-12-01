@@ -1,0 +1,33 @@
+/* The contents fades away first, then the video column expands. On return, reserve its space before fading it back in. */
+@media (min-width:1151px){
+ .main:is(.view-lesson,.view-cppunit) .lesson-layout:has(.cc58-video){
+  grid-template-columns:minmax(0,1fr) 215px;
+  column-gap:clamp(22px,2.2vw,34px);
+  transition:grid-template-columns 400ms cubic-bezier(.22,1,.36,1),column-gap 400ms cubic-bezier(.22,1,.36,1);
+ }
+ .main:is(.view-lesson,.view-cppunit) .lesson-layout:has(.cc58-video)>.lesson-aside{
+  box-sizing:border-box;width:215px;justify-self:end;
+  opacity:1;visibility:visible;transform:translateX(0);
+  transition:opacity 220ms ease 350ms,transform 220ms ease 350ms,visibility 0s linear 0s;
+ }
+ .main:is(.view-lesson,.view-cppunit) .lesson-layout.cc116-video-focus:has(.cc58-video){
+  grid-template-columns:minmax(0,1fr) 0px;column-gap:0;
+  transition:grid-template-columns 400ms cubic-bezier(.22,1,.36,1) 150ms,column-gap 400ms cubic-bezier(.22,1,.36,1) 150ms;
+ }
+ .main:is(.view-lesson,.view-cppunit) .lesson-layout.cc116-video-focus:has(.cc58-video)>.lesson-aside{
+  opacity:0;visibility:hidden;transform:translateX(12px);pointer-events:none;
+  transition:opacity 150ms ease,transform 150ms ease,visibility 0s linear 150ms;
+ }
+}
+/* On desktop, keep the chapters beside the player even in the compact pre-transition column. This prevents the page from jumping when the menu returns. */
+@media (min-width:1151px){
+ @container (max-width:690px){
+  .cc107-player-shell:not(.is-collapsed){grid-template-columns:minmax(0,1fr) clamp(175px,25%,210px)}
+  .cc107-sidebar{max-height:440px}
+  .cc107-sidebar .cc104-chapter-list{grid-template-columns:1fr}
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ .main:is(.view-lesson,.view-cppunit) .lesson-layout:has(.cc58-video),
+ .main:is(.view-lesson,.view-cppunit) .lesson-layout:has(.cc58-video)>.lesson-aside{transition:none!important}
+}

@@ -1,0 +1,36 @@
+/* Admin dialog — distinct, readable, and scoped to this dialog only. */
+#cc59-profile #cc75-admin-dialog{width:min(560px,calc(100vw - 28px));max-height:min(88dvh,760px);padding:0;border:1px solid #d9d9df;border-radius:20px;background:#fff;color:#272831;box-shadow:0 28px 80px #10101a55;overflow:auto}
+#cc59-profile #cc75-admin-dialog::backdrop{background:rgba(18,19,27,.72)}
+#cc59-profile #cc75-admin-dialog .cc-dialog-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;background:#fff;color:#262833;border-bottom:1px solid #ebebef}
+#cc59-profile #cc75-admin-dialog .cc-dialog-head h2{margin:0;font-size:18px;line-height:1.35;font-weight:750}
+#cc59-profile #cc75-admin-dialog .cc-dialog-close{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #e4e4e9;border-radius:12px;background:#f7f7f9;color:#454752;font-size:26px;line-height:1;cursor:pointer}
+#cc59-profile #cc75-body{padding:26px 28px 28px}
+#cc59-profile #cc75-body .cc75-intro{display:flex;align-items:flex-start;gap:15px;margin-bottom:24px}
+#cc59-profile #cc75-body .cc75-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:15px;background:#eaeaf3;color:#3f4169}
+#cc59-profile #cc75-body .cc75-icon svg{width:25px;height:25px}
+#cc59-profile #cc75-body .cc75-eyebrow{display:block;margin:0 0 3px;color:#747687;font-size:10px;font-weight:800;letter-spacing:.12em}
+#cc59-profile #cc75-body h3{margin:0 0 6px;color:#232530;font-size:21px;line-height:1.35}
+#cc59-profile #cc75-body .cc75-description{margin:0;color:#636672;line-height:1.65;font-size:14px}
+#cc59-profile #cc75-body .cc75-info{margin:0 0 22px;padding:12px 14px;border:1px solid #e7e6ef;border-radius:12px;background:#f6f6fa;color:#555767;line-height:1.55;font-size:13px}
+#cc59-profile #cc75-claim{display:block;margin:0}
+#cc59-profile #cc75-claim label{display:block;margin:0 0 8px;color:#30313a;font-weight:700;font-size:14px}
+#cc59-profile #cc75-body .cc75-input-wrap{display:flex;align-items:stretch;gap:0;overflow:hidden;border:1px solid #c9cbd3;border-radius:12px;background:#fff}
+#cc59-profile #cc75-body .cc75-input-wrap:focus-within{border-color:#585b88;box-shadow:0 0 0 3px #777ba832}
+#cc59-profile #cc75-code{display:block;flex:1;min-width:0;width:100%;height:48px;margin:0;padding:0 14px;border:0;outline:0;background:transparent;color:#242630;font-size:16px;box-shadow:none}
+#cc59-profile #cc75-body .cc75-show{flex:none;min-width:65px;padding:0 13px;border:0;border-left:1px solid #e4e5ea;background:#f7f7fa;color:#494c62;font-size:13px;font-weight:700;cursor:pointer}
+#cc59-profile #cc75-body .cc75-submit{display:block;width:100%;margin-top:16px;padding:13px 16px;border:0;border-radius:12px;background:#303249;color:#fff;font-size:15px;font-weight:750;cursor:pointer}
+#cc59-profile #cc75-body .cc75-submit:hover{background:#444762}#cc59-profile #cc75-body .cc75-submit:disabled{opacity:.6;cursor:wait}
+#cc59-profile #cc75-message{margin:12px 0 0;color:#ad3439;font-size:13px;line-height:1.55}#cc59-profile #cc75-message:empty{display:none}
+#cc59-profile #cc75-body .cc75-active{margin:0 0 20px;padding:15px;border:1px solid #cce3d6;border-radius:14px;background:#eef8f1;color:#215c38;line-height:1.55}
+#cc59-profile #cc75-body .cc75-active strong{display:block;margin-bottom:3px;font-size:15px}
+#cc59-profile #cc75-body .cc75-active p{margin:0;color:inherit;font-size:13px}
+#cc59-profile #cc75-body .cc75-footnote{margin:18px 0 0;color:#777985;font-size:12px;line-height:1.6}
+#cc59-profile #cc75-body .cc-shop-tabs{margin:0 0 16px}#cc59-profile #cc75-body [data-cc75-reset]{margin-top:14px}
+@media(max-width:600px){#cc59-profile #cc75-admin-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:17px}#cc59-profile #cc75-admin-dialog .cc-dialog-head{padding:14px 18px}#cc59-profile #cc75-body{padding:22px 19px 24px}#cc59-profile #cc75-body h3{font-size:19px}}
+html[data-theme=dark] #cc59-profile #cc75-admin-dialog{background:#202127;color:#f3f3f6;border-color:#464751}
+html[data-theme=dark] #cc59-profile #cc75-admin-dialog .cc-dialog-head{background:#202127;color:#f3f3f6;border-color:#41424c}
+html[data-theme=dark] #cc59-profile #cc75-admin-dialog .cc-dialog-close{background:#30313b;color:#f3f3f6;border-color:#4a4b55}
+html[data-theme=dark] #cc59-profile #cc75-body h3,html[data-theme=dark] #cc59-profile #cc75-claim label{color:#f3f3f6}
+html[data-theme=dark] #cc59-profile #cc75-body .cc75-description,html[data-theme=dark] #cc59-profile #cc75-body .cc75-footnote{color:#c7c8d0}
+html[data-theme=dark] #cc59-profile #cc75-body .cc75-info{background:#2e2e3a;border-color:#484854;color:#d7d7df}
+html[data-theme=dark] #cc59-profile #cc75-body .cc75-active{background:#263b2d;border-color:#3d6650;color:#c9f4d5}
