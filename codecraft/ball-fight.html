@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ball Fight Arena — Sukuna (3 Forms) vs DIO (3 Forms)</title>
+  <link rel="icon" href="favicon-graphite-v2.ico">
+  <link rel="stylesheet" href="assets/ball-fight/ball-fight.css">
+</head>
+<body>
+  <header class="bf-topbar">
+    <div class="bf-brand">
+      <span class="bf-badge">Evolution v2</span>
+      <h1 class="bf-title">Ball Fight Arena — สุคุนะ (3 ร่าง) vs ดิโอ (3 ร่าง)</h1>
+    </div>
+    <a class="bf-back-link" href="index.html">← กลับหน้าเรียน CODECRAFT</a>
+  </header>
+
+  <main class="bf-layout">
+    <!-- Left Column: Stage Card -->
+    <section class="bf-stage-card" id="bfStageCard">
+      <div class="bf-stage-banner">
+        <span>✨ 3-PHASE EVOLUTION BATTLE · SUKUNA VS DIO</span>
+      </div>
+
+      <!-- Top Fighter HUD -->
+      <div class="bf-hud">
+        <div class="bf-fighter-hud">
+          <div class="bf-name-row">
+            <div class="bf-fighter-name sukuna" id="hudNameSukuna">สุคุนะ · ร่าง 1 (ชิบูย่า)</div>
+            <div class="bf-form-pips" id="pipsSukuna" title="3 ร่างวิวัฒนาการ">
+              <span class="bf-pip sukuna active"></span>
+              <span class="bf-pip sukuna active"></span>
+              <span class="bf-pip sukuna active"></span>
+            </div>
+          </div>
+          <div class="bf-hp-track">
+            <div class="bf-hp-damage" id="hpDmgSukuna" style="width:100%"></div>
+            <div class="bf-hp-fill" id="hpFillSukuna" style="width:100%"></div>
+            <div class="bf-hp-text" id="hpTxtSukuna">150 / 150</div>
+          </div>
+          <div class="bf-subbar-sukuna">
+            <div class="bf-subbar-line-fill" id="sukunaLineFill" style="width:20%"></div>
+            <span class="bf-node"></span>
+            <span class="bf-node"></span>
+            <span class="bf-node"></span>
+            <span class="bf-node"></span>
+          </div>
+        </div>
+
+        <div class="bf-timer" id="bfTimer">00:00</div>
+
+        <div class="bf-fighter-hud is-right">
+          <div class="bf-name-row">
+            <div class="bf-fighter-name dio" id="hudNameDio">ดิโอ · ร่าง 1 (แวมไพร์)</div>
+            <div class="bf-form-pips" id="pipsDio" title="3 ร่างวิวัฒนาการ">
+              <span class="bf-pip dio active"></span>
+              <span class="bf-pip dio active"></span>
+              <span class="bf-pip dio active"></span>
+            </div>
+          </div>
+          <div class="bf-hp-track">
+            <div class="bf-hp-damage" id="hpDmgDio" style="width:100%"></div>
+            <div class="bf-hp-fill" id="hpFillDio" style="width:100%"></div>
+            <div class="bf-hp-text" id="hpTxtDio">180 / 180</div>
+          </div>
+          <div class="bf-subbar-dio">
+            <div class="bf-subbar-dio-fill" id="dioGaugeFill" style="width:35%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Square 1:1 Battle Arena -->
+      <div class="bf-arena-wrap">
+        <canvas id="bfCanvas" width="512" height="512"></canvas>
+
+        <!-- Pre-Fight Intro Card -->
+        <div class="bf-intro-overlay" id="bfIntroOverlay">
+          <div class="bf-intro-fighter sukuna">
+            <img class="bf-intro-avatar" src="assets/ball-fight/img/sukuna-face.png" alt="Sukuna">
+            <div class="bf-intro-label">
+              <h2>เรียวเมน สุคุนะ</h2>
+              <p>ชิบูย่า ➔ สิบเงา ➔ ยุคเฮอัน</p>
+            </div>
+          </div>
+
+          <div class="bf-intro-center">
+            <div class="bf-who-wins">Who wins?</div>
+            <button type="button" class="bf-start-btn" id="bfStartBtn">▶ เริ่มศึก 3 ร่าง! (FIGHT)</button>
+          </div>
+
+          <div class="bf-intro-fighter dio">
+            <img class="bf-intro-avatar" src="assets/ball-fight/img/dio-face.png" alt="DIO">
+            <div class="bf-intro-label">
+              <h2>ดิโอ แบรนโด</h2>
+              <p>แวมไพร์ ➔ ไฮ-ดิโอ ➔ เหนือสวรรค์</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bf-stage-footer">
+        <span>เมื่อหลอดเลือดหมดจะระเบิดพลังเปลี่ยนร่างอัตโนมัติ (1 ➔ 2 ➔ 3)</span>
+        <span>กดเปลี่ยนร่าง/ปล่อยสกิลเองได้ตลอดเวลา</span>
+      </div>
+    </section>
+
+    <!-- Right Column: Multi-Form & 16 Lore-Accurate Skills -->
+    <aside class="bf-controls">
+      <div class="bf-card">
+        <div class="bf-card-title">
+          <span>🎮 ควบคุมการจำลอง & ตั้งค่าพลังต่อร่าง</span>
+        </div>
+        <div class="bf-mode-row">
+          <button type="button" class="bf-btn is-active" id="btnModeFree" title="บอทใช้สกิลตามร่างจริงและวิวัฒนาการเมื่อเลือดหมด (1 ➔ 2 ➔ 3)">
+            ⚔️ สู้จริงไต่ระดับ 3 ร่าง
+          </button>
+          <button type="button" class="bf-btn" id="btnModeCine" title="โหมดเรียงฉากไฮไลท์ปล่อยท่าใหญ่ต่อเนื่อง">
+            🎬 ไฮไลท์โชว์เคส
+          </button>
+        </div>
+        <div class="bf-btn-row">
+          <button type="button" class="bf-btn" id="btnRestart">🔄 เริ่มใหม่</button>
+          <button type="button" class="bf-btn" id="btnPause">⏸ พักเกม</button>
+          <button type="button" class="bf-btn" id="btnSandbox">♾️ เลือดอมตะ: ปิด</button>
+        </div>
+
+        <div class="bf-sliders">
+          <div class="bf-slider-box">
+            <label><span>HP/ร่าง Sukuna</span><strong id="lblSukunaHp">150</strong></label>
+            <input type="range" id="rngSukunaHp" min="80" max="450" step="10" value="150">
+          </div>
+          <div class="bf-slider-box">
+            <label><span>HP/ร่าง DIO</span><strong id="lblDioHp">180</strong></label>
+            <input type="range" id="rngDioHp" min="80" max="450" step="10" value="180">
+          </div>
+          <div class="bf-slider-box">
+            <label><span>🔊 เสียง</span><strong id="lblVol">85%</strong></label>
+            <input type="range" id="rngVol" min="0" max="100" step="5" value="85">
+          </div>
+        </div>
+      </div>
+
+      <!-- DIO 3 Forms & 8 Anime/Game Skills -->
+      <div class="bf-card">
+        <div class="bf-card-title">
+          <span>💛 ดิโอ แบรนโด (DIO) — เลือกร่าง & สกิลตามเนื้อเรื่อง</span>
+        </div>
+        <div class="bf-form-tabs" id="tabsDio">
+          <button type="button" class="bf-form-tab dio is-active" data-form="1">ร่าง 1 · แวมไพร์</button>
+          <button type="button" class="bf-form-tab dio" data-form="2">ร่าง 2 · ไฮ-ดิโอ</button>
+          <button type="button" class="bf-form-tab dio" data-form="3">ร่าง 3 · เหนือสวรรค์</button>
+        </div>
+        <div class="bf-skill-grid">
+          <button type="button" class="bf-skill-btn dio ult" id="skDioTimeStop">
+            <div class="bf-skill-top"><span>⏱️ ザ・ワールド หยุดเวลา</span><span class="bf-skill-key">1</span></div>
+            <div class="bf-skill-sub">บิดสีจอ + นาฬิกาโรมัน (ร่าง 3 มิติสีทอง)</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio" id="skDioMuda">
+            <div class="bf-skill-top"><span>👊 無駄ラッシュ รัวหมัด</span><span class="bf-skill-key">2</span></div>
+            <div class="bf-skill-sub">คลื่นอัดอากาศสแตนด์ระดมชกความเร็วสูง</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio" id="skDioKnives">
+            <div class="bf-skill-top"><span>🔪 チェックメイト พายุมีด</span><span class="bf-skill-key">3</span></div>
+            <div class="bf-skill-sub">ปามีดล้อม 360° ลอยค้างรอเสียบพร้อมกัน</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio" id="skDioEyeBeam">
+            <div class="bf-skill-top"><span>👁️ 空裂眼刺驚 ลำแสงเนตร</span><span class="bf-skill-key">4</span></div>
+            <div class="bf-skill-sub">ยิงลำแสงแรงดันสูงคู่สีม่วงผ่าทะลุชิ่งกำแพง</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio" id="skDioFreeze">
+            <div class="bf-skill-top"><span>❄️ 気化冷凍 แช่แข็ง+ดูดเลือด</span><span class="bf-skill-key">Q</span></div>
+            <div class="bf-skill-sub">ตรึงศัตรูในผลึกน้ำแข็งพร้อมดูดเลือดฮีลตัวเอง</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio ult" id="skDioRoller">
+            <div class="bf-skill-top"><span>🚜 ロードローラー รถบดถนน</span><span class="bf-skill-key">W</span></div>
+            <div class="bf-skill-sub">ทุ่มรถบดถนนลงมาอัดพังอาณาเขตกระจาย</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio god" id="skDioThunder">
+            <div class="bf-skill-top"><span>⚡ 天国の雷 สายฟ้าสวรรค์</span><span class="bf-skill-key">E</span></div>
+            <div class="bf-skill-sub">ผ่าเสาสายฟ้าสีขาว-ทอง 4 สายถล่มเป้าหมาย</div>
+          </button>
+          <button type="button" class="bf-skill-btn dio god" id="skDioOverwrite">
+            <div class="bf-skill-top"><span>✨ 真実の上書き เขียนทับความจริง</span><span class="bf-skill-key">R</span></div>
+            <div class="bf-skill-sub">หมัด Over Heaven แตกร้าวมิติ ลบล้างทุกสกิลศัตรู!</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sukuna 3 Forms & 8 Anime/Manga Skills -->
+      <div class="bf-card">
+        <div class="bf-card-title">
+          <span>❤️ เรียวเมน สุคุนะ (Sukuna) — เลือกร่าง & สกิลตามเนื้อเรื่อง</span>
+        </div>
+        <div class="bf-form-tabs" id="tabsSukuna">
+          <button type="button" class="bf-form-tab sukuna is-active" data-form="1">ร่าง 1 · ชิบูย่า</button>
+          <button type="button" class="bf-form-tab sukuna" data-form="2">ร่าง 2 · สิบเงา</button>
+          <button type="button" class="bf-form-tab sukuna" data-form="3">ร่าง 3 · ยุคเฮอัน</button>
+        </div>
+        <div class="bf-skill-grid">
+          <button type="button" class="bf-skill-btn sukuna ult" id="skSukunaDomain">
+            <div class="bf-skill-top"><span>⛩️ 伏魔御廚子 กางอาณาเขต</span><span class="bf-skill-key">5</span></div>
+            <div class="bf-skill-sub">อารามสงฆ์ซ่อนมาร สับคมดาบทั่วทั้งสนาม</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna" id="skSukunaWeb">
+            <div class="bf-skill-top"><span>🕸️ 蜘蛛の糸 ตาข่ายสะบั้น捌</span><span class="bf-skill-key">6</span></div>
+            <div class="bf-skill-sub">กางตาข่ายใยแมงมุมสีแดงระเบิดรอยฟันรอบตัว</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna ult" id="skSukunaBlackFlash">
+            <div class="bf-skill-top"><span>🖤 黒閃 ประกายทมิฬ!</span><span class="bf-skill-key">7</span></div>
+            <div class="bf-skill-sub">พุ่งชกสายฟ้าดำ-แดงบิดอากาศ ดาเมจคริติคอล!</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna" id="skSukunaFuga">
+            <div class="bf-skill-top"><span>🔥 竈・開 ศรเพลิงฟูงะ</span><span class="bf-skill-key">8</span></div>
+            <div class="bf-skill-sub">วงเวทล็อกเป้า + ศรไฟระเบิดกองเพลิงเผาสนาม</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna" id="skSukunaRct">
+            <div class="bf-skill-top"><span>♻️ 反転術式 ไสยเวทย้อนกลับ</span><span class="bf-skill-key">T</span></div>
+            <div class="bf-skill-sub">สปอตไลต์มืดเร่งฟื้นฟูเลือด + ล้างแผลมีดสั้น</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna" id="skSukunaWheel">
+            <div class="bf-skill-top"><span>☸️ 魔虚羅 วงล้อมโหรากา</span><span class="bf-skill-key">Y</span></div>
+            <div class="bf-skill-sub">หมุนธรรมจักรทองปรับตัว ลดดาเมจ + คลื่นดาบสวน</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna god" id="skSukunaKamutoke">
+            <div class="bf-skill-top"><span>⚡ 神武解 & 穿血 สายฟ้า/เจาะเลือด</span><span class="bf-skill-key">U</span></div>
+            <div class="bf-skill-sub">ยิงลำแสงเจาะโลหิต + ฟาดวัชระสายฟ้าเฮอัน!</div>
+          </button>
+          <button type="button" class="bf-skill-btn sukuna god" id="skSukunaWorldSlash">
+            <div class="bf-skill-top"><span>🌌 世界を断つ斬撃 ผ่าโลก!!</span><span class="bf-skill-key">I</span></div>
+            <div class="bf-skill-sub">ร่ายบทสวดกรีดหน้าจอแยกออกเป็น 2 ซีกทะลุทุกสิ่ง!</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="bf-log" id="bfLog">
+        💡 กด「▶ เริ่มศึก 3 ร่าง!」เพื่อดูการวิวัฒนาการ 1 ➔ 2 ➔ 3 หรือคลิกแท็บร่าง / ปุ่มสกิลลองเอฟเฟกต์ได้ทันที!
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/ball-fight/ball-fight.js"></script>
+</body>
+</html>
