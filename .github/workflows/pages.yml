@@ -1,12 +1,12 @@
 name: Deploy CODECRAFT to GitHub Pages
 
 # Publishes the static site in codecraft/ to GitHub Pages.
-# Site URL: https://affranphanjampee-art.github.io/kuroya/
+# Site URL: https://codecraftth.github.io/kuroya/
 # (repo name is the subpath; all site paths are relative so this works)
 
 on:
   push:
-    branches: [arena/6187de3a-kuroya]
+    branches: [arena/d6cd3aba-kuroya]
     paths:
       - 'codecraft/**'
       - '.github/workflows/pages.yml'

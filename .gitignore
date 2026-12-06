@@ -9,3 +9,7 @@ venv/
 .env
 .env.*
 .DS_Store
+
+# local reference material (not part of the site)
+frames_tmp/
+google_drive/

@@ -2,9 +2,17 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e15">
+  <meta name="description" content="Ball Fight Arena — สุคุนะ 3 ร่าง vs ดิโอ 3 ร่าง 16 สกิลตามอนิเมะ เล่นอัตโนมัติตามคลิปหรือเล่นเอง รองรับมือถือและคอม โหลดลงเครื่องได้">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ball Fight">
   <title>Ball Fight Arena — Sukuna (3 Forms) vs DIO (3 Forms)</title>
   <link rel="icon" href="favicon-graphite-v2.ico">
+  <link rel="manifest" href="ball-fight.webmanifest">
+  <link rel="apple-touch-icon" href="assets/ball-fight/img/icon-180.png">
   <link rel="stylesheet" href="assets/ball-fight/ball-fight.css">
 </head>
 <body>
@@ -99,6 +107,19 @@
         </div>
       </div>
 
+      <!-- Touch controls (mobile + manual mode) -->
+      <div class="bf-touchbar" id="bfTouchbar">
+        <div class="bf-touch-group">
+          <button type="button" class="bf-touch-btn" id="tcLeft" aria-label="เดินซ้าย">◀</button>
+          <button type="button" class="bf-touch-btn" id="tcRight" aria-label="เดินขวา">▶</button>
+        </div>
+        <div class="bf-touch-hint" id="tcHint">โหมดเล่นเอง: ← → เดิน · J โจมตี · K ยิงลูกบอล · สกิลกดปุ่มด้านล่าง</div>
+        <div class="bf-touch-group">
+          <button type="button" class="bf-touch-btn bf-touch-atk" id="tcAtk" aria-label="โจมตี">👊</button>
+          <button type="button" class="bf-touch-btn bf-touch-fire" id="tcFire" aria-label="ยิงลูกบอล">🔥</button>
+        </div>
+      </div>
+
       <div class="bf-stage-footer">
         <span>เมื่อหลอดเลือดหมดจะระเบิดพลังเปลี่ยนร่างอัตโนมัติ (1 ➔ 2 ➔ 3)</span>
         <span>กดเปลี่ยนร่าง/ปล่อยสกิลเองได้ตลอดเวลา</span>
@@ -112,8 +133,11 @@
           <span>🎮 ควบคุมการจำลอง & ตั้งค่าพลังต่อร่าง</span>
         </div>
         <div class="bf-mode-row">
-          <button type="button" class="bf-btn is-active" id="btnModeFree" title="บอทใช้สกิลตามร่างจริงและวิวัฒนาการเมื่อเลือดหมด (1 ➔ 2 ➔ 3)">
-            ⚔️ สู้จริงไต่ระดับ 3 ร่าง
+          <button type="button" class="bf-btn is-active" id="btnModeFree" title="ตัวละครสู้เองอัตโนมัติตามคลิป บอทใช้สกิลตามร่างจริงและวิวัฒนาการเมื่อเลือดหมด (1 ➔ 2 ➔ 3)">
+            ⚔️ สู้อัตโนมัติ (ตามคลิป)
+          </button>
+          <button type="button" class="bf-btn" id="btnModeManual" title="คุณบังคับสุคุนะเอง: ← → เดิน, J โจมตี, K ยิงลูกบอล, ปุ่มสกิลด้านล่าง — ดิโอเป็น AI">
+            🎮 เล่นเอง (บังคับสุคุนะ)
           </button>
           <button type="button" class="bf-btn" id="btnModeCine" title="โหมดเรียงฉากไฮไลท์ปล่อยท่าใหญ่ต่อเนื่อง">
             🎬 ไฮไลท์โชว์เคส
@@ -123,6 +147,14 @@
           <button type="button" class="bf-btn" id="btnRestart">🔄 เริ่มใหม่</button>
           <button type="button" class="bf-btn" id="btnPause">⏸ พักเกม</button>
           <button type="button" class="bf-btn" id="btnSandbox">♾️ เลือดอมตะ: ปิด</button>
+        </div>
+        <div class="bf-btn-row bf-install-row">
+          <button type="button" class="bf-btn bf-btn-install" id="btnInstall">📱 ติดตั้งเป็นแอป (มือถือ/คอม)</button>
+          <button type="button" class="bf-btn" id="btnDownload">📥 โหลดเกมลงเครื่อง (ZIP)</button>
+          <button type="button" class="bf-btn" id="btnFullscreen">⛶ เต็มจอ</button>
+        </div>
+        <div class="bf-help" id="bfHelp">
+          📱 มือถือ: แตะปุ่ม ◀ ▶ 👊 🔥 ใต้จอเกม · คอม: ← → เดิน, J โจมตี, K ยิงลูกบอล, 1-8/QWER/TYUI ปล่อยสกิล · ติดตั้งแอป: เมนูเบราว์เซอร์ → เพิ่มไปยังหน้าจอหลัก
         </div>
 
         <div class="bf-sliders">
@@ -239,6 +271,39 @@
     </aside>
   </main>
 
+  <script src="assets/vendor/jszip.min.js"></script>
   <script src="assets/ball-fight/ball-fight.js"></script>
+  <script>
+    // PWA: register shared service worker + precache game files for offline play/install
+    (function () {
+      var BF_CACHE = 'ball-fight-game-v1';
+      var FILES = [
+        'ball-fight.html', 'ball-fight.webmanifest', 'ball-fight-zip.json',
+        'assets/ball-fight/ball-fight.js', 'assets/ball-fight/ball-fight.css',
+        'assets/vendor/jszip.min.js', 'favicon-graphite-v2.ico'
+      ];
+      fetch('ball-fight-zip.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (list) { if (Array.isArray(list)) FILES = FILES.concat(list); })
+        .catch(function () {})
+        .then(function () {
+          if (!('caches' in window)) return;
+          return caches.open(BF_CACHE).then(function (cache) {
+            return Promise.all(FILES.map(function (p) {
+              return caches.match(p).then(function (hit) {
+                if (hit) return null;
+                return fetch(p, { cache: 'force-cache' }).then(function (r) {
+                  if (r && r.ok) return cache.put(p, r.clone());
+                }).catch(function () {});
+              });
+            }));
+          });
+        })
+        .then(function () {
+          if (!('serviceWorker' in navigator)) return;
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    })();
+  </script>
 </body>
 </html>

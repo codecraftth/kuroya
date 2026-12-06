@@ -1,0 +1,19 @@
+{
+  "name": "Ball Fight Arena — สุคุนะ vs ดิโอ (3 ร่าง)",
+  "short_name": "Ball Fight",
+  "description": "เกมต่อสู้บอล สุคุนะ 3 ร่าง vs ดิโอ 3 ร่าง 16 สกิลตามอนิเมะ เล่นอัตโนมัติหรือเล่นเอง รองรับมือถือและคอม",
+  "id": "./ball-fight.html",
+  "start_url": "./ball-fight.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e15",
+  "theme_color": "#0b0e15",
+  "lang": "th",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "assets/ball-fight/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/ball-fight/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/ball-fight/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

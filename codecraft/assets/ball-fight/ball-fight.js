@@ -145,6 +145,11 @@
     worldCut: null,
   };
 
+  /* Manual play input (keyboard + touch) — player controls Sukuna */
+  const keysDown = {};
+  const touchDown = { left: false, right: false, atk: false, fire: false };
+  let playerAtkCd = 0, playerFireCd = 0;
+
   function makeFighter(side, x) {
     return {
       side, form: 0,
@@ -180,6 +185,12 @@
     f.forms[f.form].hp -= amount;
     spawnPopup(f.x, f.y - 96, Math.round(amount), opts.color || '#ff5566');
     f.flash = 0.18;
+    // big-hit juice (like the video): extra shake + sparks on heavy hits
+    if (amount >= 18) {
+      shake(Math.min(16, 5 + amount * 0.25));
+      burst(f.x, f.y - 70, opts.color || '#ffd23c', 12, 260);
+      ring(f.x, f.y - 70, 60, opts.color || '#ffd23c', 0.35, 3);
+    }
     if (f.forms[f.form].hp <= 0) {
       f.forms[f.form].hp = 0;
       if (f.form < 2) { evolve(f, true); }
@@ -736,6 +747,41 @@
     if (f.ballTimer <= 0 && d < 400) { f.ballTimer = rand(0.7, 1.4); fireBall(f, e.x, e.y - 70); }
   }
 
+  /* ---------------- Manual play (player controls Sukuna) ---------------- */
+  function playerUpdate(f, e, dt) {
+    if (f.stun > 0 || state.paused || state.over) return;
+    playerAtkCd = Math.max(0, playerAtkCd - dt);
+    playerFireCd = Math.max(0, playerFireCd - dt);
+    const left = keysDown.ArrowLeft || keysDown.a || keysDown.A || touchDown.left;
+    const right = keysDown.ArrowRight || keysDown.d || keysDown.D || touchDown.right;
+    const speed = 240;
+    if (left) { f.x = clamp(f.x - speed * dt, ARENA.x + 56, ARENA.x + ARENA.w - 56); f.face = -1; }
+    if (right) { f.x = clamp(f.x + speed * dt, ARENA.x + 56, ARENA.x + ARENA.w - 56); f.face = 1; }
+    if (!left && !right) f.face = e.x >= f.x ? 1 : -1;
+    // basic punch (J / 👊)
+    const wantAtk = keysDown.j || keysDown.J || touchDown.atk;
+    if (wantAtk && playerAtkCd <= 0) {
+      playerAtkCd = 0.38;
+      f.armThrust = 0.25;
+      sfx('ballHit', { vol: 0.55, rate: 0.9 });
+      const d = dist(f.x, f.y, e.x, e.y);
+      if (d < 150) {
+        burst(e.x - f.face * 30, e.y - 70, '#ffd23c', 10, 220);
+        damage(e, 9 + f.form * 3, { color: '#ffd23c' });
+        shake(5);
+      } else {
+        // whiff whoosh spark in facing direction
+        burst(f.x + f.face * 60, f.y - 70, '#ffffff', 4, 120);
+      }
+    }
+    // fire ball (K / 🔥)
+    const wantFire = keysDown.k || keysDown.K || touchDown.fire;
+    if (wantFire && playerFireCd <= 0) {
+      playerFireCd = 0.55;
+      fireBall(f, e.x, e.y - 70);
+    }
+  }
+
   /* ---------------- Cine mode ---------------- */
   let cineTimer = 0, cineQueue = [];
   function buildCine() {
@@ -825,6 +871,9 @@
     if (state.mode === 'cine') {
       cineTimer += dt;
       while (cineQueue.length && cineQueue[0].t <= cineTimer) { const fn = cineQueue.shift().fn; fn(); }
+    } else if (state.mode === 'manual') {
+      playerUpdate(S, D, dt);
+      aiUpdate(D, S, dt);
     } else {
       aiUpdate(S, D, dt);
       aiUpdate(D, S, dt);
@@ -1308,7 +1357,19 @@
 
   /* ---------------- UI wiring ---------------- */
   const btnStart = el('bfStartBtn'), introOverlay = el('bfIntroOverlay');
-  const btnFree = el('btnModeFree'), btnCine = el('btnModeCine');
+  const btnFree = el('btnModeFree'), btnCine = el('btnModeCine'), btnManual = el('btnModeManual');
+  const MODE_LABELS = { free: 'สู้อัตโนมัติ', manual: 'เล่นเอง', cine: 'ไฮไลท์' };
+  function syncModeButtons() {
+    btnFree && btnFree.classList.toggle('is-active', state.mode === 'free');
+    btnManual && btnManual.classList.toggle('is-active', state.mode === 'manual');
+    btnCine && btnCine.classList.toggle('is-active', state.mode === 'cine');
+    const bar = el('btnPause');
+    if (bar) bar.title = 'โหมดปัจจุบัน: ' + (MODE_LABELS[state.mode] || state.mode);
+    const hint = el('tcHint');
+    if (hint) hint.textContent = state.mode === 'manual'
+      ? 'โหมดเล่นเอง: ← → เดิน · J โจมตี · K ยิงลูกบอล · สกิลกดปุ่มด้านล่าง'
+      : 'โหมด: ' + (MODE_LABELS[state.mode] || '') + ' — กด "เล่นเอง" เพื่อบังคับสุคุนะ';
+  }
   const btnRestart = el('btnRestart'), btnPause = el('btnPause'), btnSandbox = el('btnSandbox');
   const rngS = el('rngSukunaHp'), lblS = el('lblSukunaHp');
   const rngD = el('rngDioHp'), lblD = el('lblDioHp');
@@ -1335,11 +1396,15 @@
   if (btnStart) btnStart.addEventListener('click', () => { initAudio().then(startMatch); });
 
   btnFree && btnFree.addEventListener('click', () => {
-    state.mode = 'free'; btnFree.classList.add('is-active'); btnCine.classList.remove('is-active');
-    log('โหมด: สู้จริงไต่ระดับ 3 ร่าง (AI ใช้สกิล + วิวัฒนาการ)');
+    state.mode = 'free'; syncModeButtons();
+    log('โหมด: สู้อัตโนมัติตามคลิป (AI ใช้สกิล + วิวัฒนาการ 1 ➔ 2 ➔ 3)');
+  });
+  btnManual && btnManual.addEventListener('click', () => {
+    state.mode = 'manual'; syncModeButtons();
+    log('🎮 โหมดเล่นเอง: บังคับสุคุนะด้วย ← → เดิน, J โจมตี, K ยิงลูกบอล (ดิโอเป็น AI)');
   });
   btnCine && btnCine.addEventListener('click', () => {
-    state.mode = 'cine'; btnCine.classList.add('is-active'); btnFree.classList.remove('is-active');
+    state.mode = 'cine'; syncModeButtons();
     log('โหมด: ไฮไลท์โชว์เคส (เรียงฉากสกิลต่อเนื่อง)');
     if (state.running) { cineTimer = 0; buildCine(); }
   });
@@ -1415,8 +1480,89 @@
     'i': 'skSukunaWorldSlash', 'I': 'skSukunaWorldSlash',
   };
   window.addEventListener('keydown', (e) => {
+    keysDown[e.key] = true;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
     const id = KEYMAP[e.key];
     if (id) { e.preventDefault(); castSkill(id, fighterOf(id)); }
+  });
+  window.addEventListener('keyup', (e) => { keysDown[e.key] = false; });
+  window.addEventListener('blur', () => { for (const k in keysDown) keysDown[k] = false; for (const t in touchDown) touchDown[t] = false; });
+
+  /* touch controls (phone): hold to move / attack */
+  function bindHold(id, prop) {
+    const b = el(id);
+    if (!b) return;
+    const on = (ev) => { ev.preventDefault(); touchDown[prop] = true; b.classList.add('is-down'); initAudio(); };
+    const off = (ev) => { if (ev) ev.preventDefault(); touchDown[prop] = false; b.classList.remove('is-down'); };
+    b.addEventListener('touchstart', on, { passive: false });
+    b.addEventListener('touchend', off);
+    b.addEventListener('touchcancel', off);
+    b.addEventListener('mousedown', on);
+    b.addEventListener('mouseup', off);
+    b.addEventListener('mouseleave', off);
+  }
+  bindHold('tcLeft', 'left');
+  bindHold('tcRight', 'right');
+  bindHold('tcAtk', 'atk');
+  bindHold('tcFire', 'fire');
+
+  /* install as app (PWA) + download game files to device */
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const bi = el('btnInstall');
+    if (bi) bi.classList.add('is-active');
+  });
+  const btnInstall = el('btnInstall');
+  btnInstall && btnInstall.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (err) {}
+      deferredPrompt = null;
+      return;
+    }
+    alert('📱 วิธีติดตั้ง:\n\n• iPhone/iPad: กดปุ่มแชร์ ➜ "เพิ่มไปยังหน้าจอหลัก"\n• Android (Chrome): เมนู ⋮ ➜ "เพิ่มไปยังหน้าจอหลัก" / "ติดตั้งแอป"\n• Windows/Mac (Chrome/Edge): ไอคอนติดตั้ง 📥 ที่แถบที่อยู่ หรือเมนู ⋮ ➜ "ติดตั้ง Ball Fight Arena"\n\nเกมจะเล่นออฟไลน์ได้และมีไอคอนเป็นของตัวเอง');
+  });
+  const btnDownload = el('btnDownload');
+  btnDownload && btnDownload.addEventListener('click', async () => {
+    btnDownload.disabled = true;
+    btnDownload.textContent = '⏳ กำลังเตรียมไฟล์...';
+    try {
+      const res = await fetch('ball-fight-zip.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('manifest missing');
+      const files = await res.json();
+      const zipFiles = {};
+      const loads = files.map(async (p) => {
+        const r = await fetch(p, { cache: 'force-cache' });
+        if (!r.ok) throw new Error(p);
+        zipFiles[p] = await r.arrayBuffer();
+      });
+      await Promise.all(loads);
+      if (typeof JSZip === 'undefined') throw new Error('JSZip not loaded');
+      const zip = new JSZip();
+      for (const p in zipFiles) zip.file(p.replace(/^\.?\//, ''), zipFiles[p]);
+      zip.file('README.txt', 'Ball Fight Arena — สุคุนะ vs ดิโอ\nวิธีเล่น: เปิด index.html ด้วยเบราว์เซอร์ (แนะนำ Chrome)\nรองรับมือถือและคอม ติดตั้งเป็นแอปได้จากเบราว์เซอร์\n');
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ball-fight-arena.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      log('📥 โหลด ball-fight-arena.zip สำเร็จ — แตกไฟล์แล้วเปิด index.html เพื่อเล่นออฟไลน์');
+    } catch (err) {
+      console.warn(err);
+      alert('โหลดไฟล์ไม่สำเร็จ กรุณาลองใหม่ หรือใช้ปุ่ม "ติดตั้งเป็นแอป" แทน');
+    } finally {
+      btnDownload.disabled = false;
+      btnDownload.textContent = '📥 โหลดเกมลงเครื่อง (ZIP)';
+    }
+  });
+  const btnFs = el('btnFullscreen');
+  btnFs && btnFs.addEventListener('click', () => {
+    const card = document.querySelector('.bf-stage-card');
+    if (!document.fullscreenElement) { (card.requestFullscreen || card.webkitRequestFullscreen || function(){}).call(card); }
+    else document.exitFullscreen();
   });
 
   /* ---------------- Main loop ---------------- */
@@ -1433,6 +1579,6 @@
   setFormMaxHp(S); setFormMaxHp(D);
   S.forms[0].hp = S.forms[0].maxHp;
   D.forms[0].hp = D.forms[0].maxHp;
-  updateHUD(); updateSkillButtons();
+  updateHUD(); updateSkillButtons(); syncModeButtons();
   requestAnimationFrame(frame);
 })();
