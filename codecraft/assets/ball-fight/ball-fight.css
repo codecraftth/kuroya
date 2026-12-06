@@ -173,11 +173,11 @@ body {
 }
 
 .bf-fighter-name.sukuna {
-  color: #a81425;
+  color: #e53935;
 }
 
 .bf-fighter-name.dio {
-  color: #b57d00;
+  color: #e0a100;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
@@ -212,7 +212,7 @@ body {
 .bf-hp-track {
   width: 100%;
   height: 23px;
-  background: #17191e;
+  background: #d92427;
   border: 2px solid #111318;
   border-radius: 4px;
   position: relative;
@@ -223,15 +223,20 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
-  background: #ff5b5b;
+  left: auto;
+  right: 0;
+  background: #d92427;
   transition: width 0.32s ease;
 }
 
-.bf-fighter-hud.is-right .bf-hp-damage,
-.bf-fighter-hud.is-right .bf-hp-fill {
+.bf-fighter-hud.is-right .bf-hp-damage {
   left: auto;
   right: 0;
+}
+
+.bf-fighter-hud.is-right .bf-hp-fill {
+  left: 0;
+  right: auto;
 }
 
 .bf-hp-fill {
@@ -239,8 +244,13 @@ body {
   top: 0;
   bottom: 0;
   left: 0;
-  background: linear-gradient(180deg, #3be084 0%, #20b461 100%);
+  background: linear-gradient(180deg, #d3f7e0 0%, #a5e8bb 100%);
   transition: width 0.12s ease-out, background 0.25s ease;
+}
+
+/* DIO base bar = black with white numbers (video look) */
+.bf-fighter-hud.is-right .bf-hp-fill:not(.form-2-dio):not(.form-3-dio) {
+  background: linear-gradient(180deg, #2c3038 0%, #101114 100%);
 }
 
 .bf-hp-fill.form-2-sukuna {
@@ -275,6 +285,12 @@ body {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 3px #000;
   z-index: 2;
   font-variant-numeric: tabular-nums;
+}
+
+.bf-fighter-hud:not(.is-right) .bf-hp-text {
+  color: #0d7a3f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 2px #fff;
+  font-size: 13px;
 }
 
 .bf-subbar-sukuna {
@@ -379,7 +395,9 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(170deg, #ffffff 0%, #ffffff 48.5%, #16181f 48.7%, #16181f 51.3%, #f4efe2 51.5%, #efe6ce 100%);
+  background:
+    repeating-linear-gradient(-12deg, rgba(0, 0, 0, 0.045) 0 13px, rgba(0, 0, 0, 0) 13px 34px),
+    linear-gradient(170deg, #ffffff 0%, #ffffff 48.5%, #16181f 48.7%, #16181f 51.3%, #f4efe2 51.5%, #efe6ce 100%);
   transition: opacity 0.3s ease;
 }
 

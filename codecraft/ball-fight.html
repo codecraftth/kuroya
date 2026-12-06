@@ -45,7 +45,7 @@
           <div class="bf-hp-track">
             <div class="bf-hp-damage" id="hpDmgSukuna" style="width:100%"></div>
             <div class="bf-hp-fill" id="hpFillSukuna" style="width:100%"></div>
-            <div class="bf-hp-text" id="hpTxtSukuna">150 / 150</div>
+            <div class="bf-hp-text" id="hpTxtSukuna">100 / 100</div>
           </div>
           <div class="bf-subbar-sukuna">
             <div class="bf-subbar-line-fill" id="sukunaLineFill" style="width:20%"></div>
@@ -70,7 +70,7 @@
           <div class="bf-hp-track">
             <div class="bf-hp-damage" id="hpDmgDio" style="width:100%"></div>
             <div class="bf-hp-fill" id="hpFillDio" style="width:100%"></div>
-            <div class="bf-hp-text" id="hpTxtDio">180 / 180</div>
+            <div class="bf-hp-text" id="hpTxtDio">300 / 300</div>
           </div>
           <div class="bf-subbar-dio">
             <div class="bf-subbar-dio-fill" id="dioGaugeFill" style="width:35%"></div>
@@ -159,12 +159,12 @@
 
         <div class="bf-sliders">
           <div class="bf-slider-box">
-            <label><span>HP/ร่าง Sukuna</span><strong id="lblSukunaHp">150</strong></label>
-            <input type="range" id="rngSukunaHp" min="80" max="450" step="10" value="150">
+            <label><span>HP/ร่าง Sukuna</span><strong id="lblSukunaHp">100</strong></label>
+            <input type="range" id="rngSukunaHp" min="80" max="450" step="10" value="100">
           </div>
           <div class="bf-slider-box">
-            <label><span>HP/ร่าง DIO</span><strong id="lblDioHp">180</strong></label>
-            <input type="range" id="rngDioHp" min="80" max="450" step="10" value="180">
+            <label><span>HP/ร่าง DIO</span><strong id="lblDioHp">300</strong></label>
+            <input type="range" id="rngDioHp" min="80" max="450" step="10" value="300">
           </div>
           <div class="bf-slider-box">
             <label><span>🔊 เสียง</span><strong id="lblVol">85%</strong></label>
@@ -276,7 +276,7 @@
   <script>
     // PWA: register shared service worker + precache game files for offline play/install
     (function () {
-      var BF_CACHE = 'ball-fight-game-v1';
+      var BF_CACHE = 'ball-fight-game-v2';
       var FILES = [
         'ball-fight.html', 'ball-fight.webmanifest', 'ball-fight-zip.json',
         'assets/ball-fight/ball-fight.js', 'assets/ball-fight/ball-fight.css',
@@ -290,7 +290,7 @@
           if (!('caches' in window)) return;
           return caches.open(BF_CACHE).then(function (cache) {
             return Promise.all(FILES.map(function (p) {
-              return caches.match(p).then(function (hit) {
+              return cache.match(p).then(function (hit) {
                 if (hit) return null;
                 return fetch(p, { cache: 'force-cache' }).then(function (r) {
                   if (r && r.ok) return cache.put(p, r.clone());

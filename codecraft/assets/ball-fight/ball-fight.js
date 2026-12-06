@@ -133,7 +133,7 @@
   };
 
   /* ---------------- Game state ---------------- */
-  let SUKUNA_BASE_HP = 150, DIO_BASE_HP = 180;
+  let SUKUNA_BASE_HP = 100, DIO_BASE_HP = 300;
   const state = {
     running: false, paused: false, over: false, mode: 'free',
     sandbox: false, time: 0, shake: 0, shakeMag: 14,
@@ -183,7 +183,7 @@
     opts = opts || {};
     if (f.wheelBuff > 0 && !opts.pierce) amount *= 0.45;
     f.forms[f.form].hp -= amount;
-    spawnPopup(f.x, f.y - 96, Math.round(amount), opts.color || '#ff5566');
+    popup(f.x, f.y - 96, Math.round(amount), opts.color || '#ff5566');
     f.flash = 0.18;
     // big-hit juice (like the video): extra shake + sparks on heavy hits
     if (amount >= 18) {
@@ -199,7 +199,7 @@
   }
   function heal(f, amount) {
     f.forms[f.form].hp = Math.min(curMax(f), f.forms[f.form].hp + amount);
-    spawnPopup(f.x, f.y - 96, '+' + Math.round(amount), '#5cff9d');
+    popup(f.x, f.y - 96, '+' + Math.round(amount), '#5cff9d');
   }
 
   function evolve(f, auto) {
@@ -215,7 +215,7 @@
       addFx({ type: 'spark', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 70, life: rand(0.5, 1.1), size: rand(2, 5), color: i % 2 ? def.aura : def.aura2, grav: 240 });
     }
     for (let r = 0; r < 3; r++) addFx({ type: 'ring', x: cx, y: cy, r0: 8, r1: 190 + r * 34, life: 0.7 + r * 0.12, color: def.aura, width: 5 });
-    spawnKanji(def.kanji, cx, cy - 30, def.aura2, 1.7, 150);
+    kanji(def.kanji, cx, cy - 30, def.aura2, 1.7, 150);
     sfx(f.side === 'dio' ? 'zawarudo' : 'shrineOpen', { vol: 0.85, rate: f.side === 'dio' ? 1 : 0.92 });
     sfx('fight', { delay: 0.25, vol: 0.8 });
     log((f.side === 'sukuna' ? 'สุคุนะ' : 'ดิโอ') + (auto ? ' ตื่นวิวัฒนาการอัตโนมัติ! → ' : ' เปลี่ยนร่าง! → ') + def.short);
@@ -233,7 +233,7 @@
       const a = rand(0, TAU), sp = rand(50, 200);
       addFx({ type: 'spark', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(0.4, 0.8), size: rand(2, 4), color: def.aura, grav: 170 });
     }
-    spawnKanji(def.kanji, cx, cy - 26, def.aura2, 1.1, 100);
+    kanji(def.kanji, cx, cy - 26, def.aura2, 1.1, 100);
     sfx('ballHit', { vol: 0.5 });
     log((f.side === 'sukuna' ? 'สุคุนะ' : 'ดิโอ') + ' สลับ → ' + def.short);
     updateHUD();
@@ -250,7 +250,7 @@
       const a = rand(0, TAU), sp = rand(90, 440);
       addFx({ type: 'spark', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 110, life: rand(0.8, 1.6), size: rand(2, 6), color: pick(['#ff5566', '#ffd23c', '#fff']), grav: 280 });
     }
-    spawnKanji('終', cx, cy - 40, '#ff3b3b', 2.0, 170);
+    kanji('終', cx, cy - 40, '#ff3b3b', 2.0, 170);
     sfx('fight', { vol: 1 });
     log((f.side === 'sukuna' ? 'สุคุนะ' : 'ดิโอ') + ' ร่าง 3 ร่วง! ผู้ชนะ: ' + (state.winner.side === 'sukuna' ? 'สุคุนะ' : 'ดิโอ'));
     showEnd();
@@ -289,8 +289,8 @@
   function popup(x, y, text, color) {
     addFx({ type: 'popup', text: String(text), x: x + rand(-14, 14), y, life: 0.9, color, size: 22, vy: -46 });
   }
-  function cutin(key, dur, tint) {
-    addFx({ type: 'cutin', imgKey: key, life: dur || 0.8, tint: tint || null, update: (e) => { e.scale = lerp(1.25, 0.9, e.age / e.life); } });
+  function cutin(key, dur, tint, text, tcolor) {
+    addFx({ type: 'cutin', imgKey: key, life: dur || 0.8, tint: tint || null, text: text || '', tcolor: tcolor || '#ffd23c', update: (e) => { e.scale = lerp(1.12, 0.98, e.age / e.life); } });
   }
   function flash(color, a) { state.flash.color = color; state.flash.a = Math.max(state.flash.a, a || 0.8); }
   function shake(amt) { state.shake = Math.max(state.shake, amt || 10); }
@@ -409,7 +409,8 @@
   /* ===== DIO 1. ザ・ワールド (Time Stop) ===== */
   SKILLS.skDioTimeStop = { cd: 9, name: 'ザ・ワールド', cast: function (f, e) {
     const f3 = f.form === 2;
-    if (f3) cutin('cutinOverheaven', 1.1, 'rgba(255,243,196,0.55)');
+    if (f3) cutin('cutinOverheaven', 1.1, 'rgba(255,243,196,0.55)', 'THE WORLD OVER HEAVEN', '#ffd23c');
+    else cutin('cutinDio1', 1.0, 'rgba(140,110,255,0.35)', 'ザ・ワールド！', '#ffd23c');
     flash(f3 ? '#fff3c4' : '#b9a6ff', 0.7); shake(8);
     sfx('zawarudo', { vol: 1 });
     const cx = f.x, cy = f.y - 60;
@@ -511,7 +512,7 @@
 
   /* ===== DIO 6. ロードローラー (Road Roller) ===== */
   SKILLS.skDioRoller = { cd: 8, name: 'ロードローラー', cast: function (f, e) {
-    cutin('cutinRoadRoller', 0.9, 'rgba(255,180,80,0.35)');
+    cutin('cutinRoadRoller', 0.9, 'rgba(255,180,80,0.35)', 'ドグシャア！', '#ffd23c');
     sfx('rollerVoice', { vol: 1 });
     addFx({ type: 'roller', x: e.x, y: ARENA.y - 60, life: 1.8, imgKey: 'roadRoller', targetX: e.x, targetY: e.y - 60, update: (x) => { x.fall = Math.min(1, x.age / 0.7); x.y = lerp(ARENA.y - 60, x.targetY, x.fall); } });
     later(0.75, function () {
@@ -522,7 +523,7 @@
       addFx({ type: 'silhouette', x: e.x, y: e.y - 70, life: 0.5, imgKey: 'dogushaa' });
       addFx({ type: 'silhouette', x: e.x, y: e.y - 70, life: 0.5, imgKey: 'roadRollerSil' });
       damage(e, 30, { color: '#ffb450', pierce: true });
-      clearEnemyFx(e, ['domainbg', 'firecloud']);
+      clearEnemyFx(e, ['domainbg', 'crosslines', 'firecloud']);
       log('ดิโอ ทุ่มรถบดถนน! ロードローラー');
     });
   }};
@@ -547,7 +548,7 @@
 
   /* ===== DIO 8. 真実の上書き (Reality Overwrite) ===== */
   SKILLS.skDioOverwrite = { cd: 12, name: '真実の上書き', cast: function (f, e) {
-    cutin('cutinOverheaven', 1.2, 'rgba(255,255,255,0.6)');
+    cutin('cutinOverheaven', 1.2, 'rgba(255,255,255,0.6)', '上書き', '#fff3c4');
     sfx('fight', { vol: 0.9, rate: 0.75 });
     const cx = f.x, cy = f.y - 60;
     addFx({ type: 'grid', x: cx, y: cy, life: 1.4, color: '#fff3c4', size: 200, update: (x) => { x.warp = Math.min(1, x.age / 0.5); } });
@@ -559,21 +560,28 @@
       burst(e.x, e.y - 70, '#fff3c4', 34, 360);
       damage(e, 42, { color: '#fff3c4', pierce: true });
       heal(f, 20);
-      clearEnemyFx(e, ['domainbg', 'firecloud', 'iceprism', 'knife', 'wheel']);
+      clearEnemyFx(e, ['domainbg', 'crosslines', 'firecloud', 'iceprism', 'knife', 'wheel']);
       log('ดิโอ เขียนทับความจริง! 真実の上書き — ลบล้างทุกสกิล!');
     });
   }};
 
   /* ===== Sukuna 1. 伏魔御廚子 (Malevolent Shrine) ===== */
   SKILLS.skSukunaDomain = { cd: 8, name: '伏魔御廚子', cast: function (f, e) {
-    cutin('cutinDomain1', 0.6, null);
+    cutin('cutinDomain1', 0.6, null, '領域展開', '#ffffff');
     later(0.3, function () { cutin('cutinDomain2', 0.7, null); });
     sfx('domainChant', { vol: 1 });
     later(0.3, function () { sfx('shrineOpen', { vol: 0.9 }); });
     const f3 = f.form === 2;
-    const bg = addFx({ type: 'domainbg', x: LOGICAL_W / 2, y: GY - 140, life: 4.5, imgKey: 'bgShrine', update: (x) => { x.alpha = x.age < 0.6 ? lerp(0, 0.55, x.age / 0.6) : lerp(0.55, 0.3, Math.max(0, (x.age - 3.2) / 1.3)); } });
+    const bg = addFx({ type: 'domainbg', z: 'back', x: LOGICAL_W / 2, y: GY - 140, life: 4.5, imgKey: 'bgShrine', update: (x) => { x.alpha = x.age < 0.6 ? lerp(0, 0.6, x.age / 0.6) : lerp(0.6, 0.32, Math.max(0, (x.age - 3.2) / 1.3)); } });
     bg.enemySide = e.side;
-    kanji('伏魔御廚子', LOGICAL_W / 2, 150, f3 ? '#ffd23c' : '#ff8a5c', 1.8, 90);
+    // sure-hit slashes crossing the whole screen (video look)
+    const lines = [];
+    for (let li = 0; li < 16; li++) {
+      const la = rand(0, Math.PI), lcx = rand(-60, LOGICAL_W + 60), lcy = rand(-60, LOGICAL_H + 60), llen = rand(420, 900);
+      lines.push({ x1: lcx - Math.cos(la) * llen, y1: lcy - Math.sin(la) * llen, x2: lcx + Math.cos(la) * llen, y2: lcy + Math.sin(la) * llen, w: rand(1.6, 3.6), ph: rand(0, 6.28) });
+    }
+    const cl = addFx({ type: 'crosslines', life: 4.5, lines });
+    cl.enemySide = e.side;
     if (f3) addFx({ type: 'firering', x: LOGICAL_W / 2, y: GY - 130, life: 4, color: '#ff7a2d', r: 210, update: (x) => { x.rot = x.age * 0.8; } });
     const slashes = f3 ? 10 : 7;
     for (let i = 0; i < slashes; i++) later(0.5 + i * 0.22, function () {
@@ -629,7 +637,7 @@
 
   /* ===== Sukuna 4. 竈・開 (Fuga) ===== */
   SKILLS.skSukunaFuga = { cd: 6, name: '竈・開', cast: function (f, e) {
-    cutin('cutinFuga1', 0.55, 'rgba(255,120,40,0.35)');
+    cutin('cutinFuga1', 0.55, 'rgba(255,120,40,0.35)', '竈・開', '#ffd23c');
     later(0.3, function () { cutin('cutinFuga2', 0.7, 'rgba(255,180,60,0.4)'); });
     sfx('fugaChant', { vol: 1 });
     const cx = e.x, cy = e.y - 70;
@@ -702,7 +710,7 @@
 
   /* ===== Sukuna 8. 世界を断つ斬撃 (World-Cutting Slash) ===== */
   SKILLS.skSukunaWorldSlash = { cd: 12, name: '世界を断つ斬撃', cast: function (f, e) {
-    cutin('cutinHeian', 1.1, 'rgba(255,60,60,0.45)');
+    cutin('cutinHeian', 1.1, 'rgba(255,60,60,0.45)', '竈・伏魔・御廚子', '#ff8a5c');
     sfx('shrineOpen', { vol: 1 }); sfx('slashes', { delay: 0.5, vol: 0.9 });
     const cx = LOGICAL_W / 2, cy = GY - 150;
     ['龍鱗', '反発', '番いの流星'].forEach((t, i) => later(0.35 + i * 0.45, function () { kanji(t, cx, cy - 30 - i * 10, '#ff5c5c', 0.9, 80); }));
@@ -711,7 +719,7 @@
       flash('#fff', 1); shake(26); sfx('fight', { vol: 1 });
       kanji('断', cx, cy, '#ff2d2d', 1.4, 200);
       damage(e, 48, { color: '#ff2d2d', pierce: true });
-      clearEnemyFx(e, ['domainbg', 'firecloud', 'iceprism', 'knife']);
+      clearEnemyFx(e, ['domainbg', 'crosslines', 'firecloud', 'iceprism', 'knife']);
       log('สุคุนะ ผ่าโลก! 世界を断つ斬撃 — 龍鱗·反発·番いの流星!');
     });
   }};
@@ -933,6 +941,14 @@
     ctx.fillStyle = gg;
     ctx.beginPath(); ctx.arc(x, y - 10, glowR + 20, 0, TAU); ctx.fill();
 
+    // video-style aura ring (pale circle around the ball)
+    const ringPulse = 1 + Math.sin(state.time * 3.2 + (isDio ? 1.7 : 0)) * 0.05;
+    const auraR = (f.r + 15) * ringPulse;
+    ctx.fillStyle = hexA(def.aura2, 0.10);
+    ctx.beginPath(); ctx.arc(x, y - 10, auraR, 0, TAU); ctx.fill();
+    ctx.strokeStyle = hexA(def.aura2, 0.7); ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(x, y - 10, auraR, 0, TAU); ctx.stroke();
+
     // ground shadow
     ctx.fillStyle = 'rgba(0,0,0,0.25)';
     ctx.beginPath(); ctx.ellipse(x, GY + 4, f.r * 0.9, f.r * 0.3, 0, 0, TAU); ctx.fill();
@@ -1029,15 +1045,40 @@
         break;
       case 'cutin': {
         const im = IMGS[e.imgKey];
-        ctx.globalAlpha = alpha * 0.95;
+        ctx.globalAlpha = Math.min(1, alpha * 1.6);
+        // full-bleed backdrop (video: cut-in covers the whole arena)
+        ctx.fillStyle = '#0b0b0f';
+        ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
         ctx.save();
         ctx.translate(LOGICAL_W / 2, LOGICAL_H / 2);
         ctx.scale(e.scale || 1, e.scale || 1);
-        const sz = 360;
-        ctx.fillStyle = e.tint || 'rgba(0,0,0,0.55)';
-        ctx.fillRect(-sz / 2, -sz / 2, sz, sz);
-        if (imgReady(im)) ctx.drawImage(im, -sz / 2, -sz / 2, sz, sz);
+        if (imgReady(im)) {
+          const iw = im.naturalWidth || 512, ih = im.naturalHeight || 512;
+          const sc = Math.max(LOGICAL_W / iw, LOGICAL_H / ih);
+          const dw = iw * sc, dh = ih * sc;
+          if (e.tint) { ctx.fillStyle = e.tint; ctx.fillRect(-dw / 2, -dh / 2, dw, dh); }
+          ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+          if (e.tint) { ctx.globalAlpha = Math.min(1, alpha * 1.6) * 0.45; ctx.fillStyle = e.tint; ctx.fillRect(-dw / 2, -dh / 2, dw, dh); ctx.globalAlpha = Math.min(1, alpha * 1.6); }
+        } else {
+          ctx.fillStyle = '#171a22'; ctx.fillRect(-LOGICAL_W / 2, -LOGICAL_H / 2, LOGICAL_W, LOGICAL_H);
+        }
         ctx.restore();
+        // big manga-style shout text (ザ・ワールド！ / 領域展開 / ドグシャア…)
+        if (e.text) {
+          const pop = Math.min(1, (e.age || 0) / 0.16);
+          ctx.save();
+          ctx.translate(LOGICAL_W / 2, LOGICAL_H * 0.8);
+          ctx.rotate(-0.05);
+          ctx.scale(0.55 + 0.45 * pop, 0.55 + 0.45 * pop);
+          ctx.globalAlpha = Math.min(1, alpha * 2);
+          ctx.font = '900 52px serif';
+          ctx.textAlign = 'center';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#000'; ctx.lineWidth = 11; ctx.strokeText(e.text, 0, 0);
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.strokeText(e.text, 0, 0);
+          ctx.fillStyle = e.tcolor; ctx.fillText(e.text, 0, 0);
+          ctx.restore();
+        }
         break;
       }
       case 'clock':
@@ -1125,6 +1166,34 @@
         break;
       case 'domainbg': {
         if (imgReady(IMGS.bgShrine)) { ctx.globalAlpha = e.alpha; ctx.drawImage(IMGS.bgShrine, 0, 0, LOGICAL_W, LOGICAL_H); }
+        const ta = clamp((e.alpha || 0) * 2.4, 0, 1);
+        if (ta > 0) {
+          ctx.globalAlpha = ta;
+          ctx.textAlign = 'center';
+          ctx.font = '900 50px serif';
+          ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 16;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText('伏魔御廚子', LOGICAL_W / 2, 98);
+          ctx.shadowBlur = 0;
+          ctx.font = '700 12px sans-serif';
+          ctx.fillStyle = 'rgba(255,255,255,0.9)';
+          ctx.fillText('M A L E V O L E N T   S H R I N E', LOGICAL_W / 2, 122);
+        }
+        break;
+      }
+      case 'crosslines': {
+        for (let i = 0; i < e.lines.length; i++) {
+          const L = e.lines[i];
+          const fl = 0.5 + 0.5 * Math.sin(e.age * 30 + L.ph);
+          ctx.globalAlpha = alpha * (0.45 + 0.55 * fl);
+          ctx.strokeStyle = '#ff2b3a'; ctx.lineWidth = L.w;
+          ctx.shadowColor = '#ff2b3a'; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = alpha * (0.35 + 0.5 * fl);
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(0.8, L.w * 0.35);
+          ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke();
+        }
         break;
       }
       case 'firering':
@@ -1270,10 +1339,16 @@
       const p = state.time / 1.2;
       ctx.save();
       ctx.globalAlpha = 1 - p;
-      ctx.font = '900 52px serif'; ctx.textAlign = 'center';
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 6;
-      ctx.strokeText('FIGHT!', LOGICAL_W / 2, LOGICAL_H / 2);
-      ctx.fillText('FIGHT!', LOGICAL_W / 2, LOGICAL_H / 2);
+      ctx.save();
+      ctx.translate(LOGICAL_W / 2, LOGICAL_H / 2);
+      ctx.rotate(-0.05);
+      ctx.font = '900 58px serif'; ctx.textAlign = 'center';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#14161d'; ctx.lineWidth = 11;
+      ctx.strokeText('FIGHT!', 0, 0);
+      ctx.fillStyle = '#ffd23c';
+      ctx.fillText('FIGHT!', 0, 0);
+      ctx.restore();
       ctx.restore();
     }
 
@@ -1393,7 +1468,10 @@
     updateHUD(); updateSkillButtons();
   }
 
-  if (btnStart) btnStart.addEventListener('click', () => { initAudio().then(startMatch); });
+  if (btnStart) btnStart.addEventListener('click', () => {
+    try { initAudio().catch(function () {}); } catch (err) {}
+    startMatch();
+  });
 
   btnFree && btnFree.addEventListener('click', () => {
     state.mode = 'free'; syncModeButtons();
@@ -1408,7 +1486,10 @@
     log('โหมด: ไฮไลท์โชว์เคส (เรียงฉากสกิลต่อเนื่อง)');
     if (state.running) { cineTimer = 0; buildCine(); }
   });
-  btnRestart && btnRestart.addEventListener('click', () => { initAudio().then(startMatch); });
+  btnRestart && btnRestart.addEventListener('click', () => {
+    try { initAudio().catch(function () {}); } catch (err) {}
+    startMatch();
+  });
   btnPause && btnPause.addEventListener('click', () => {
     if (!state.running) return;
     state.paused = !state.paused;
@@ -1570,8 +1651,7 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    update(dt);
-    render();
+    try { update(dt); render(); } catch (err) { console.error(err); }
     requestAnimationFrame(frame);
   }
 
