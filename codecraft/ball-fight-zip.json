@@ -1,6 +1,6 @@
 [
- "assets/ball-fight/ball-fight.css",
- "assets/ball-fight/ball-fight.js",
+ "assets/ball-fight/ball-fight2.css",
+ "assets/ball-fight/ball-fight2.js",
  "assets/ball-fight/img/bg-shrine.jpg",
  "assets/ball-fight/img/cutin-dio-1.jpg",
  "assets/ball-fight/img/cutin-dio-2.jpg",
@@ -42,6 +42,7 @@
  "assets/ball-fight/sfx/sukuna-shrine-open.mp3",
  "assets/ball-fight/sfx/sukuna-slashes.mp3",
  "assets/vendor/jszip.min.js",
+ "ball-fight-zip.json",
  "ball-fight.html",
  "ball-fight.webmanifest",
  "favicon-graphite-v2.ico"

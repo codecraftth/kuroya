@@ -1056,7 +1056,6 @@
           const iw = im.naturalWidth || 512, ih = im.naturalHeight || 512;
           const sc = Math.max(LOGICAL_W / iw, LOGICAL_H / ih);
           const dw = iw * sc, dh = ih * sc;
-          if (e.tint) { ctx.fillStyle = e.tint; ctx.fillRect(-dw / 2, -dh / 2, dw, dh); }
           ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
           if (e.tint) { ctx.globalAlpha = Math.min(1, alpha * 1.6) * 0.45; ctx.fillStyle = e.tint; ctx.fillRect(-dw / 2, -dh / 2, dw, dh); ctx.globalAlpha = Math.min(1, alpha * 1.6); }
         } else {
@@ -1185,11 +1184,12 @@
         for (let i = 0; i < e.lines.length; i++) {
           const L = e.lines[i];
           const fl = 0.5 + 0.5 * Math.sin(e.age * 30 + L.ph);
-          ctx.globalAlpha = alpha * (0.45 + 0.55 * fl);
-          ctx.strokeStyle = '#ff2b3a'; ctx.lineWidth = L.w;
-          ctx.shadowColor = '#ff2b3a'; ctx.shadowBlur = 8;
+          ctx.globalAlpha = alpha * (0.30 + 0.35 * fl);
+          ctx.strokeStyle = '#ff2b3a'; ctx.lineWidth = L.w + 3;
           ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke();
-          ctx.shadowBlur = 0;
+          ctx.globalAlpha = alpha * (0.55 + 0.45 * fl);
+          ctx.lineWidth = L.w;
+          ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke();
           ctx.globalAlpha = alpha * (0.35 + 0.5 * fl);
           ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(0.8, L.w * 0.35);
           ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke();
@@ -1649,11 +1649,18 @@
   /* ---------------- Main loop ---------------- */
   let last = performance.now();
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(0.08, (now - last) / 1000);
     last = now;
     try { update(dt); render(); } catch (err) { console.error(err); }
     requestAnimationFrame(frame);
   }
+
+  // debug probe (used by automated tests)
+  window.__bfDebug = function () {
+    return { running: state.running, paused: state.paused, over: state.over, time: state.time, mode: state.mode,
+             timeStop: !!(state.timeStop && state.timeStop.active), timers: timers.length,
+             hpS: curHp(S), hpD: curHp(D), fx: fxList.length };
+  };
 
   // boot
   setFormMaxHp(S); setFormMaxHp(D);

@@ -13,7 +13,31 @@
   <link rel="icon" href="favicon-graphite-v2.ico">
   <link rel="manifest" href="ball-fight.webmanifest">
   <link rel="apple-touch-icon" href="assets/ball-fight/img/icon-180.png">
-  <link rel="stylesheet" href="assets/ball-fight/ball-fight.css">
+  <link rel="stylesheet" href="assets/ball-fight/ball-fight2.css?v=20261206c">
+  <script>
+    // Show any JS error on screen — a frozen game must never be silent.
+    (function () {
+      function show(msg) {
+        try {
+          var box = document.getElementById('bfErrBox');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'bfErrBox';
+            box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#7f1d1d;color:#fff;padding:10px 14px;border:2px solid #f87171;border-radius:10px;font:700 12px/1.55 ui-monospace,monospace;white-space:pre-wrap;box-shadow:0 8px 24px rgba(0,0,0,.5);';
+            document.body.appendChild(box);
+          }
+          box.textContent = '⚠️ GAME ERROR (ส่งข้อความนี้ให้แอดมิน):\n' + msg;
+        } catch (e) {}
+      }
+      window.addEventListener('error', function (e) {
+        show((e.message || 'error') + '\n' + (e.filename || '') + ':' + (e.lineno || 0) + (e.colno ? ':' + e.colno : ''));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        show('Promise rejection: ' + ((r && r.message) || r));
+      });
+    })();
+  </script>
 </head>
 <body>
   <header class="bf-topbar">
@@ -271,15 +295,15 @@
     </aside>
   </main>
 
-  <script src="assets/vendor/jszip.min.js"></script>
-  <script src="assets/ball-fight/ball-fight.js"></script>
+  <script src="assets/vendor/jszip.min.js?v=20261206c"></script>
+  <script src="assets/ball-fight/ball-fight2.js?v=20261206c"></script>
   <script>
     // PWA: register shared service worker + precache game files for offline play/install
     (function () {
-      var BF_CACHE = 'ball-fight-game-v2';
+      var BF_CACHE = 'ball-fight-game-v3';
       var FILES = [
         'ball-fight.html', 'ball-fight.webmanifest', 'ball-fight-zip.json',
-        'assets/ball-fight/ball-fight.js', 'assets/ball-fight/ball-fight.css',
+        'assets/ball-fight/ball-fight2.js', 'assets/ball-fight/ball-fight2.css',
         'assets/vendor/jszip.min.js', 'favicon-graphite-v2.ico'
       ];
       fetch('ball-fight-zip.json', { cache: 'no-store' })
@@ -292,7 +316,7 @@
             return Promise.all(FILES.map(function (p) {
               return cache.match(p).then(function (hit) {
                 if (hit) return null;
-                return fetch(p, { cache: 'force-cache' }).then(function (r) {
+                return fetch(p, { cache: 'no-cache' }).then(function (r) {
                   if (r && r.ok) return cache.put(p, r.clone());
                 }).catch(function () {});
               });
