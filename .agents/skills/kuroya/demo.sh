@@ -15,6 +15,7 @@ set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"
 KEEP=0; [ "${1:-}" = "--keep" ] && KEEP=1
+SKILL_NAME="$(basename "$DIR")"
 PY="$(command -v python3 || command -v python || true)"
 cd "$ROOT" || { echo "✗ cd $ROOT ไม่ได้"; exit 1; }
 
