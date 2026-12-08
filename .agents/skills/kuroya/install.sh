@@ -4,7 +4,7 @@
 #   bash .agents/skills/codecraft/install.sh          # หลังโคลน repo แล้ว
 #   bash install.sh --quiet                           # เอาไว้ใช้ใน CI
 #
-# ทำ: แตก codecraft-skill.zip → ตรวจไฟล์ครบ → brief → check_links → bump_version --check
+# ทำ: แตก kuroya-skill.zip → ตรวจไฟล์ครบ → brief → check_links → bump_version --check
 # ถ้าขั้นใดล้มเหลว: exit 1 พร้อมบอกวิธีแก้
 
 set -uo pipefail
@@ -47,7 +47,7 @@ case "$BRANCH" in
 esac
 
 # ---------------------------------------------------------------- 2. ติดตั้งชุดสกิล
-ZIP="$SCRIPT_DIR/codecraft-skill.zip"
+ZIP="$SCRIPT_DIR/kuroya-skill.zip"
 box "1/4 ติดตั้งชุดสกิล"
 [ -f "$ZIP" ] || die "ไม่พบ $ZIP" "โคลน branch ที่ถูก: git clone -b arena/57222170-kuroya ..."
 

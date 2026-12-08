@@ -17,7 +17,7 @@ import argparse
 import zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / ".agents" / "skills" / "codecraft"
+SKILL_DIR = ROOT / ".agents" / "skills" / "kuroya"
 MEM_DIR = ROOT / ".agents" / "memory"
 SCRIPTS = ["agent_memory.py", "check_links.py", "bump_version.py", "serve_codecraft.py", "distribute_skill.py"]
 FILES = [
@@ -39,7 +39,7 @@ README = """CODECRAFT Skill (for AI agents)
 1) แตก zip นี้ที่ root ของ repo kuroya:
    unzip codecraft-skill.zip -d /path/to/kuroya
 2) สั่ง agent:
-   "อ่าน AGENTS.md และ .agents/skills/codecraft/SKILL.md
+   "อ่าน AGENTS.md และ .agents/skills/kuroya/SKILL.md
     แล้วรัน python3 scripts/agent_memory.py brief ก่อนเริ่มงาน"
 3) ก่อน commit:
    python3 scripts/check_links.py
@@ -51,7 +51,7 @@ def build(out_dir: Path) -> Path:
     if missing:
         raise SystemExit("ไม่พบไฟล์:\n  " + "\n  ".join(missing))
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "codecraft-skill.zip"
+    target = out_dir / "kuroya-skill.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         zf.writestr("HOWTO.txt", README)
         for src, arc in FILES:
