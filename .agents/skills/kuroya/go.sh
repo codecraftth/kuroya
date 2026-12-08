@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # CODECRAFT — คำสั่งเดียวจบ: เตรียม repo + ติดตั้ง + ตรวจ + รับงาน
 #
-#   bash .agents/skills/codecraft/go.sh                       # เตรียมให้พร้อมแล้วรอรับงาน
-#   bash .agents/skills/codecraft/go.sh "เพิ่มเมนู ผลการเรียน"   # เตรียม + ตั้งงานไว้ให้ agent อ่าน
+#   bash .agents/skills/kuroya/go.sh                       # เตรียมให้พร้อมแล้วรอรับงาน
+#   bash .agents/skills/kuroya/go.sh "เพิ่มเมนู ผลการเรียน"   # เตรียม + ตั้งงานไว้ให้ agent อ่าน
 #
 # ใช้ร่วมกับ clone บรรทัดเดียว:
 #   git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya \
-#     && cd kuroya && bash .agents/skills/codecraft/go.sh "งานที่ต้องทำ"
+#     && cd kuroya && bash .agents/skills/kuroya/go.sh "งานที่ต้องทำ"
 
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -48,7 +48,7 @@ echo "งาน     : $([ -n "$TASK" ] && echo "$TASK" || echo '(ยังไม
 cat <<'AGENT'
 
 สั่ง agent (วางเป็นข้อความ):
-  อ่าน .agents/TASK.md, AGENTS.md และ .agents/skills/codecraft/SKILL.md
+  อ่าน .agents/TASK.md, AGENTS.md และ .agents/skills/kuroya/SKILL.md
   แล้วลงมือทำตามสูตร, bump เวอร์ชัน, รัน check 3 ตัวให้ผ่าน,
   ส่งกลับเป็น git diff (ห้าม push) พร้อมรายงานว่าแก้อะไรบ้าง
 AGENT

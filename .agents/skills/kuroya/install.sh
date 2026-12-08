@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CODECRAFT agent bootstrap — ติดตั้งชุดสกิล + ตรวจความพร้อม ในคำสั่งเดียว
 #
-#   bash .agents/skills/codecraft/install.sh          # หลังโคลน repo แล้ว
+#   bash .agents/skills/kuroya/install.sh          # หลังโคลน repo แล้ว
 #   bash install.sh --quiet                           # เอาไว้ใช้ใน CI
 #
 # ทำ: แตก kuroya-skill.zip → ตรวจไฟล์ครบ → brief → check_links → bump_version --check
@@ -30,7 +30,7 @@ done
 
 # ---------------------------------------------------------------- 1. หา root ของ repo
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"   # .agents/skills/codecraft → repo root
+ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"   # .agents/skills/kuroya → repo root
 cd "$ROOT" || die "cd เข้า $ROOT ไม่ได้"
 
 box "CODECRAFT bootstrap @ $ROOT"
