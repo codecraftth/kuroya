@@ -58,10 +58,12 @@ elif [ -n "$PY" ]; then
 else
   die "ไม่มีทั้ง unzip และ python" "ติดตั้ง unzip หรือ python3 ก่อน"
 fi
-for f in SKILL.md AGENTS.md scripts/agent_memory.py .agents/memory/index.json; do
+# zip มี HOWTO.txt ติดมา — ไม่ต้องเก็บไว้ใน repo
+[ -f HOWTO.txt ] && rm -f HOWTO.txt
+for f in .agents/skills/kuroya/SKILL.md AGENTS.md scripts/agent_memory.py .agents/memory/index.json; do
   [ -f "$f" ] || die "ติดตั้งแล้วแต่ขาด $f"
 done
-ok "ไฟล์ครบ 4 (SKILL.md, AGENTS.md, scripts/, .agents/memory/)"
+ok "ไฟล์ครบ 4 (สกิล, AGENTS.md, scripts/, .agents/memory/)"
 
 # ---------------------------------------------------------------- 3. อ่านความจำ
 box "2/4 อ่านความจำ"
