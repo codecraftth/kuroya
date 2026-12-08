@@ -18,6 +18,10 @@ cd /path/to/project && bash .agents/skills/kuroya/demo.sh
 | จำสิ่งใหม่ | `python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha` |
 | ค้นความจำ | `python3 .agents/skills/kuroya/memory.py recall <คำ>` |
 | ตั้งงาน | `bash .agents/skills/kuroya/go.sh "งาน: ..."` |
+| ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
+| วางแผนงาน | `python3 .agents/skills/kuroya/code.py plan "งาน..."` |
+| ตรวจ lint/test | `python3 .agents/skills/kuroya/code.py check` |
+| ตรวจ diff ก่อนส่ง | `python3 .agents/skills/kuroya/code.py review` |
 
 ## ไฟล์ในชุด
 ```
@@ -26,11 +30,12 @@ README.md  ไฟล์นี้
 INSTALL.md วิธีติดตั้ง/ถอน
 ONE-LINER.md คำสั่งย่อ
 memory.py  ความจำของ agent (ไม่ต้องพึ่งไฟล์อื่น)
+code.py    ช่วยเขียนโค้ด: scan/plan/check/review
 install.sh ตรวจความพร้อม
 go.sh      ตั้งงาน → .agent/TASK.md
 demo.sh    ทดสอบ+สาธิต+คืนสภาพ
 ```
 
 ## ข้อมูลที่สร้างตอนใช้
-`.agent/memory.json` · `.agent/MEMORY.md` · `.agent/journal.md` · `.agent/TASK.md`
+`.agent/memory.json` · `.agent/MEMORY.md` · `.agent/journal.md` · `.agent/TASK.md` · `.agent/PLAN.md`
 (จะอยู่ในโปรเจกต์ที่คุณใช้สกิล ไม่ปนข้ามโปรเจกต์)

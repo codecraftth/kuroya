@@ -20,7 +20,7 @@ if [ -n "$PY" ]; then ok "python: $PY ($("$PY" -V 2>&1))"
 else bad "ไม่พบ python3 — ใช้ได้แค่ไฟล์ข้อความ"; FAILED=1; fi
 
 # 2) ไฟล์ที่สกิลต้องใช้ (อยู่ในโฟลเดอร์สกิลเอง)
-for f in SKILL.md memory.py; do
+for f in SKILL.md memory.py code.py; do
   [ -f "$DIR/$f" ] && ok "$(basename "$DIR")/$f" || { bad "ขาด $f"; FAILED=1; }
 done
 for s in install.sh go.sh demo.sh; do
@@ -38,6 +38,15 @@ if [ -n "$PY" ]; then
     bad "memory.py ใช้งานไม่ได้"; FAILED=1
   fi
   rm -rf "$TMP"
+fi
+
+# 3.5) code.py ใช้งานได้
+if [ -n "$PY" ]; then
+  if ( cd "$ROOT" && "$PY" "$DIR/code.py" scan --json >/dev/null 2>&1 ); then
+    ok "code.py ทำงานได้ (scan/plan/check/review)"
+  else
+    bad "code.py ใช้งานไม่ได้"; FAILED=1
+  fi
 fi
 
 # 4) พื้นที่ว่าง

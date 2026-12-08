@@ -24,7 +24,7 @@ bash .agents/skills/kuroya/install.sh
 
 ## ตรวจว่าติดตั้งถูก
 ```bash
-ls .agents/skills/kuroya/{SKILL.md,memory.py,install.sh,go.sh,demo.sh}
+ls .agents/skills/kuroya/{SKILL.md,memory.py,code.py,install.sh,go.sh,demo.sh}
 ```
 
 ## ถอนการติดตั้ง

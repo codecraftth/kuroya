@@ -20,6 +20,13 @@ python3 .agents/skills/kuroya/memory.py brief
 bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
 ```
 
+## เขียนโค้ด (ครบวงจร)
+```bash
+python3 .agents/skills/kuroya/code.py scan && python3 .agents/skills/kuroya/code.py plan "งาน: ..."
+# แก้โค้ด → แล้ว
+python3 .agents/skills/kuroya/code.py check && python3 .agents/skills/kuroya/code.py review
+```
+
 ## จำ / ค้น
 ```bash
 python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha --key <คำ>

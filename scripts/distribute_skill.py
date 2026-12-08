@@ -24,6 +24,7 @@ FILES = [
     (SKILL_DIR / "INSTALL.md", "INSTALL.md"),
     (SKILL_DIR / "ONE-LINER.md", "ONE-LINER.md"),
     (SKILL_DIR / "memory.py", "memory.py"),
+    (SKILL_DIR / "code.py", "code.py"),
     (SKILL_DIR / "install.sh", "install.sh"),
     (SKILL_DIR / "go.sh", "go.sh"),
     (SKILL_DIR / "demo.sh", "demo.sh"),
@@ -40,6 +41,7 @@ README = """kuroya — portable skill
   bash .agents/skills/kuroya/install.sh              ตรวจความพร้อม
   bash .agents/skills/kuroya/go.sh "งาน: ..."         ตั้งงานให้ agent
   python3 .agents/skills/kuroya/memory.py brief      ดูบริบท + ความจำ
+  python3 .agents/skills/kuroya/code.py scan|plan|check|review   เขียนโค้ด
   python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha
 """
 def build(out_dir: Path) -> Path:
