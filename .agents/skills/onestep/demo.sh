@@ -4,7 +4,14 @@
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"
-JSON=0; [ "${1:-}" = "--json" ] && JSON=1
+JSON=0
+case "${1:-}" in
+  --json) JSON=1 ;;
+  -h|--help)
+    echo "ใช้: bash .agents/skills/onestep/demo.sh [--json]"
+    echo "  ทดสอบทั้งวงจรในโฟลเดอร์ชั่วคราว (ไม่แตะ .onestep ของโปรเจกต์จริง)"
+    exit 0 ;;
+esac
 PY="$(command -v python3 || command -v python || true)"
 BOLD=$'\033[1m'; GRN=$'\033[32m'; RED=$'\033[31m'; RST=$'\033[0m'
 head1() { [ "$JSON" -eq 1 ] || printf '\n%s════ %s ════%s\n' "$BOLD" "$*" "$RST"; }
@@ -46,8 +53,11 @@ else
   fail "ไม่มี python3"; FAILED=1
 fi
 
-head1 "3/3 รับงานแบบคำสั่งเดียว (โปรเจกต์จริง)"
-OUT="$(bash "$DIR/onestep.sh" --brief "ตรวจว่าสกิลพร้อม" 2>/dev/null)"
+head1 "3/3 รับงานแบบคำสั่งเดียว (โฟลเดอร์ชั่วคราว ไม่แตะ .onestep ของจริง)"
+W="$(mktemp -d)"; mkdir -p "$W/.agents/skills" && cp -r "$DIR" "$W/.agents/skills/"
+OUT="$( cd "$W" && bash .agents/skills/onestep/onestep.sh --brief "ตรวจว่าสกิลพร้อม" 2>/dev/null )"
+[ -f "$W/.onestep/TASK.md" ] && pass "เขียน .onestep/TASK.md ในโฟลเดอร์ทดสอบ" || { fail "ไม่เขียน TASK.md"; FAILED=1; }
+rm -rf "$W"
 case "$OUT" in
   "พร้อมทำงาน"*) pass "onestep.sh ตอบ: $OUT" ;;
   *) fail "onestep.sh ไม่ตอบพร้อมทำงาน: $OUT"; FAILED=1 ;;

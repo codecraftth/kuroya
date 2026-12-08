@@ -1,5 +1,7 @@
 # INSTALL — onestep (สกิลทำงานเองจนจบ)
 
+> `/path/to/project` และ `./kuroya` เป็น **ตัวอย่าง** — แทนที่ด้วยพาธจริงของเครื่องคุณ
+
 ## แบบเร็ว (มี repo แล้ว)
 ```bash
 cd kuroya && bash .agents/skills/onestep/demo.sh
