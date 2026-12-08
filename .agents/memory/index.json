@@ -170,8 +170,21 @@
       "created": "2026-12-08T03:35 UTC",
       "updated": "2026-12-08T03:35 UTC",
       "hits": 1
+    },
+    {
+      "id": 14,
+      "tag": "command",
+      "text": "การทดสอบชุดสกิลในแชทอื่นอยู่ใน TRY-IT.md (5 ขั้น + เกณฑ์ผ่าน: ต้องตอบ cache main-nav-v124, gotcha #4/#7, todo #10)",
+      "keys": [
+        "try",
+        "test"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:38 UTC",
+      "updated": "2026-12-08T03:38 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 14,
+  "next_id": 15,
   "sessions": []
 }

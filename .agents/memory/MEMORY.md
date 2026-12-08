@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:35 UTC · facts: 13 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T03:38 UTC · facts: 14 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `94b346d feat(agent): ความจำของ agent ที่อยู่ใน repo (.agents/memory + agent_memory.py)`
+- commit ล่าสุด: `af7aa4f feat(skill): ชุดสกิลแจกจ่าย + โหมด portable สำหรับแชท/agent อื่น`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -27,6 +27,7 @@
 ## คำสั่งที่ใช้บ่อย
 
 - **#5** bump เวอร์ชัน: python3 scripts/bump_version.py --slug <ชื่อ>-v<N> --apply แล้วตามด้วย --check (แก้ 5 จุด: sw.js CURRENT+OLD, สคริปต์ออฟไลน์, manifest, index.html) `[bump, version]` _(อัปเดต 2026-12-08)_
+- **#14** การทดสอบชุดสกิลในแชทอื่นอยู่ใน TRY-IT.md (5 ขั้น + เกณฑ์ผ่าน: ต้องตอบ cache main-nav-v124, gotcha #4/#7, todo #10) `[try, test]` _(อัปเดต 2026-12-08)_
 
 ## งานค้าง
 

@@ -13,3 +13,4 @@
 - 2026-12-08T03:35 UTC — learn [fact] ชุดสกิลแจกได้ที่ distribute/codecraft-skill.zip (สร้างใหม่ด้วย scripts/distribute_skill.py) วางทับที่ root repo ปลายทางแล้วสั่ง agent อ่าน AGENTS.md + agent_memory.py brief (id #13)
 - 2026-12-08T03:35 UTC — verify PASS
 - 2026-12-08T03:35 UTC — verify PASS
+- 2026-12-08T03:38 UTC — learn [command] การทดสอบชุดสกิลในแชทอื่นอยู่ใน TRY-IT.md (5 ขั้น + เกณฑ์ผ่าน: ต้องตอบ cache main-nav-v124, gotcha #4/#7, todo #10) (id #14)

@@ -29,6 +29,7 @@ SCRIPTS = ["agent_memory.py", "check_links.py", "bump_version.py", "serve_codecr
 FILES = [
     (SKILL_DIR / "SKILL.md", "SKILL.md"),
     (SKILL_DIR / "README.md", "README.md"),
+    (SKILL_DIR / "TRY-IT.md", "TRY-IT.md"),
     (ROOT / "AGENTS.md", "AGENTS.md"),
     (MEM_DIR / "index.json", ".agents/memory/index.json"),
     (MEM_DIR / "MEMORY.md", ".agents/memory/MEMORY.md"),
@@ -53,6 +54,7 @@ README = """CODECRAFT Skill (for AI agents)
    python3 scripts/bump_version.py --check
 
 รายละเอียดทั้งหมดอยู่ใน README.md
+วิธีลองทีละขั้น (พร้อมเกณฑ์ผ่าน): TRY-IT.md
 """
 
 
