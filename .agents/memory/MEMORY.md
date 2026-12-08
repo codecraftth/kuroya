@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:50 UTC · facts: 35 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T05:00 UTC · facts: 36 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `8061f2e fix(skill): demo.sh ทนทานขึ้น — เทสต์ code.py check ด้วย path จริง, ยอมรับ exit 0/3 กับไฟล์ถูก, แยก sandbox ที่ไม่มี git`
+- commit ล่าสุด: `792ab5e fix(skill): code.py check — pytest exit 5/4/3 (no tests) ไม่นับเป็น fail, เสนอ pytest เฉพาะเมื่อมีเทสต์จริง, เลือกคำสั่งตาม pytest ใน PATH`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -30,6 +30,7 @@
 - **#9** UI เป็นไทยเป็นหลัก มีปุ่มสลับ TH/EN (ccLang ใน glow1-v47-preferences.js) ข้อความใหม่ต้องมีคู่แปลใน CC_EN (v47-en-dict.js), cc-english-v90.js หรือ cc-profile-english-v15.js `[i18n, english]` _(อัปเดต 2026-12-08)_
 - **#26** มีระบบ generate สกิลแล้ว: scripts/new_skill.py <slug> ... --pack สร้าง SKILL/README/install/go/demo + zip, และ --refresh สร้าง .agents/skills/REGISTRY.md (ตาราง+คำสั่งทุกสกิล) รูปแบบคำสั่งคงที่ เปลี่ยนแค่ slug/script `[registry, newskill]` _(อัปเดต 2026-12-08)_
 - **#28** ผู้ใช้สั่ง: ทำเฉพาะสิ่งที่สั่ง ห้ามสร้างสกิล/ไฟล์เพิ่มเองโดยไม่ขอ (ลบ anime-notebook, deploy-notes, TRY-IT/COMMAND/RUNBOOK ออกแล้ว) เหลือสกิลเดียว: codecraft `[scope, permission]` _(อัปเดต 2026-12-08)_
+- **#36** demo.sh ต้องทดสอบ code.py แบบ deterministic: ใช้ check --syntax-only --paths <ไฟล์> เท่านั้น (ไม่ให้แตะ lint/test ของเครื่อง — เคยพังเพราะ pytest exit 5 ใน mktemp) `[demo, syntax-only]` _(อัปเดต 2026-12-08)_
 
 ## คำสั่งที่ใช้บ่อย
 

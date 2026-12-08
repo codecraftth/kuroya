@@ -39,6 +39,8 @@ python3 .agents/skills/kuroya/code.py review            # ตรวจ diff: ไ
 
 - `check` เลือกคำสั่งเองจาก `package.json` · `Makefile` · `pyproject.toml` · `go.mod` · `Cargo.toml`
   ถ้าโปรเจกต์ไม่มีเลย จะตรวจ syntax ของไฟล์ที่แก้ (`py_compile` / `bash -n` / `node --check` / `json.tool`)
+- `check` มี `--syntax-only` (ตรวจ syntax เท่านั้น) และ `--paths <ไฟล์...>` — ผลแน่นอนไม่ขึ้นกับเครื่องมือในเครื่อง
+- pytest exit 5 (ไม่มีเทสต์) / 4 / 3 ไม่นับว่าล้ม — ขึ้น `⚠️` แล้วผ่าน
 - `review --only src/` = เตือนถ้าไปแก้ไฟล์นอกขอบเขต · `--warn` = เตือนแต่ไม่ทำให้ exit ไม่เป็น 0
 - ทุกคำสั่งมี `--json` ให้ต่อ pipeline ได้
 

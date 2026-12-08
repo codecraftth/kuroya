@@ -21,6 +21,7 @@ cd /path/to/project && bash .agents/skills/kuroya/demo.sh
 | ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
 | วางแผนงาน | `python3 .agents/skills/kuroya/code.py plan "งาน..."` |
 | ตรวจ lint/test | `python3 .agents/skills/kuroya/code.py check` |
+| ตรวจ syntax เท่านั้น | `python3 .agents/skills/kuroya/code.py check --syntax-only` |
 | ตรวจ diff ก่อนส่ง | `python3 .agents/skills/kuroya/code.py review` |
 
 ## ไฟล์ในชุด

@@ -29,6 +29,7 @@ mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/kuroya /path/to
 | ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
 | วางแผน (+หาไฟล์ที่เกี่ยว) | `python3 .agents/skills/kuroya/code.py plan` |
 | รัน lint/test | `python3 .agents/skills/kuroya/code.py check` |
+| ตรวจ syntax เท่านั้น | `python3 .agents/skills/kuroya/code.py check --syntax-only` |
 | ตรวจ diff ก่อนส่ง | `python3 .agents/skills/kuroya/code.py review` |
 | ความจำ | `python3 .agents/skills/kuroya/memory.py brief\|learn\|recall\|forget\|stats` |
 | ส่งงานกลับ | `git diff > /tmp/change.patch` (ห้าม push) |

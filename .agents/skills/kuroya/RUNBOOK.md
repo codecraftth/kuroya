@@ -24,7 +24,8 @@ python3 .agents/skills/kuroya/code.py review
 ```
 - `scan` = ภาษาอะไร + มี lint/test อะไรให้รัน
 - `plan` = หาไฟล์ที่เกี่ยว + 6 ขั้นตอน → `.agent/PLAN.md` (ไม่ใส่ข้อความ = อ่านงานจาก `.agent/TASK.md`)
-- `check` = รัน lint/test/typecheck (ไม่มีก็ตรวจ syntax ไฟล์ py/sh/js/json ให้) · `--only test` · `--dry-run`
+- `check` = รัน lint/test/typecheck (ไม่มีก็ตรวจ syntax ไฟล์ py/sh/js/json ให้) · `--only test` · `--dry-run` · `--syntax-only` (ตรวจ syntax เท่านั้น ไม่พึ่งเครื่องมือของเครื่อง) · `--paths a.py b.js`
+- ถ้า pytest คืน exit 5/4/3 (ไม่มีเทสต์/ใช้ผิดวิธี) หรือเครื่องมือยังไม่ติดตั้ง → `check` ขึ้น `⚠️` ไม่นับว่าล้ม
 - `review` = เตือน `console.log/debugger/print/pdb`, ไฟล์นอกขอบเขต (`--only src/`), ไฟล์เปลี่ยน >400 บรรทัด, TODO ใหม่
 
 ## 3) ความจำของ agent

@@ -266,6 +266,8 @@ def cmd_plan(args) -> int:
 # ─────────────────────────── check ───────────────────────────
 def cmd_check(args) -> int:
     root = project_root()
+    if args.syntax_only:
+        return syntax_check(root, args)
     info = detect(root)
     cmds = info["commands"]
     if args.only:
@@ -325,8 +327,9 @@ def changed_files(root: Path) -> list[Path]:
 
 
 def syntax_check(root: Path, args) -> int:
-    """ไม่มี lint/test → ตรวจ syntax ของไฟล์ที่แก้ (py/sh/js/json)"""
-    files = changed_files(root)
+    """ตรวจ syntax ของไฟล์ที่แก้ (py/sh/js/json) — ไม่พึ่ง git ไม่พึ่ง lint/test"""
+    targets = getattr(args, "paths", None) or []
+    files = [root / t for t in targets] if targets else changed_files(root)
     if not files:
         print("⚠️  ไม่พบ lint/test และไม่พบไฟล์ที่เพิ่งแก้ (15 นาทีล่าสุด / git status ว่าง)")
         print("    รันเองได้: python3 -m py_compile <file.py> · bash -n <file.sh> · node --check <file.js>")
@@ -454,6 +457,10 @@ def main() -> int:
     p_check = sub.add_parser("check", help="รัน lint/test/typecheck ที่ตรวจพบ")
     p_check.add_argument("--only", default="", help="รันเฉพาะคำสั่งที่มีคำนี้")
     p_check.add_argument("--dry-run", action="store_true", help="แสดงว่าจะรันอะไร")
+    p_check.add_argument("--paths", nargs="*", default=[],
+                         help="ตรวจเฉพาะไฟล์ที่ระบุ (ใช้กับ --syntax-only)")
+    p_check.add_argument("--syntax-only", action="store_true",
+                         help="ตรวจ syntax ไฟล์ที่แก้เท่านั้น (ไม่พึ่ง lint/test ของเครื่อง)")
 
     p_rev = sub.add_parser("review", help="ตรวจ diff ก่อนส่งงาน")
     p_rev.add_argument("--only", nargs="*", default=[], help="จำกัดขอบเขต เช่น src/ docs/")

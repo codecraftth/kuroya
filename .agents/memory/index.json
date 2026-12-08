@@ -460,8 +460,21 @@
       "created": "2026-12-08T04:50 UTC",
       "updated": "2026-12-08T04:50 UTC",
       "hits": 1
+    },
+    {
+      "id": 36,
+      "tag": "convention",
+      "text": "demo.sh ต้องทดสอบ code.py แบบ deterministic: ใช้ check --syntax-only --paths <ไฟล์> เท่านั้น (ไม่ให้แตะ lint/test ของเครื่อง — เคยพังเพราะ pytest exit 5 ใน mktemp)",
+      "keys": [
+        "demo",
+        "syntax-only"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T05:00 UTC",
+      "updated": "2026-12-08T05:00 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 36,
+  "next_id": 37,
   "sessions": []
 }

@@ -41,26 +41,21 @@ fi
 
 head1 "3/4 ตัวช่วยเขียนโค้ด (code.py)"
 CP="$DIR/code.py"; PYF="$(command -v python3 || command -v python || true)"
-codecheck() {   # รัน code.py check ในโฟลเดอร์ $1 → คืน exit code
-  ( cd "$1" && "$PYF" "$CP" check >/dev/null 2>&1 ); echo $?
-}
 if [ -n "$PYF" ]; then
   CTMP="$(mktemp -d)"
   printf 'x = 1\n' > "$CTMP/ok.py"
+  printf 'def broken(:\n' > "$CTMP/bad.py"
+  # ใช้ --syntax-only --paths → ผลแน่นอน ไม่ขึ้นกับว่าเครื่องมี pytest/ruff/npm อะไร
   ( cd "$CTMP" && "$PYF" "$CP" scan --json >/dev/null 2>&1 ) \
     && pass "scan อ่านโปรเจกต์ได้" || { fail "scan ไม่ทำงาน"; FAILED=1; }
   ( cd "$CTMP" && "$PYF" "$CP" plan "งานสาธิต" >/dev/null 2>&1 && [ -f .agent/PLAN.md ] ) \
     && pass "plan เขียน .agent/PLAN.md" || { fail "plan ไม่ทำงาน"; FAILED=1; }
 
-  # ไฟล์ที่ถูกต้อง: ต้องผ่าน (ยอมรับ exit 0 หรือ 3 = ไม่มีไฟล์ให้ตรวจ/ไม่มีเครื่องมือ)
-  RC_OK="$(codecheck "$CTMP")"
-  [ "$RC_OK" -eq 0 ] || [ "$RC_OK" -eq 3 ] \
-    && pass "check: ไฟล์ถูก = ผ่าน (exit $RC_OK)" \
+  ( cd "$CTMP" && "$PYF" "$CP" check --syntax-only --paths ok.py >/dev/null 2>&1 ); RC_OK=$?
+  [ "$RC_OK" -eq 0 ] && pass "check: ไฟล์ถูก = ผ่าน (exit 0)" \
     || { fail "check ผิดพลาดกับไฟล์ที่ถูก (exit $RC_OK)"; FAILED=1; }
 
-  # ไฟล์เสีย: ต้องจับได้ (exit 1)
-  printf 'def broken(:\n' > "$CTMP/bad.py"
-  RC_BAD="$(codecheck "$CTMP")"
+  ( cd "$CTMP" && "$PYF" "$CP" check --syntax-only --paths bad.py >/dev/null 2>&1 ); RC_BAD=$?
   [ "$RC_BAD" -eq 1 ] && pass "check: จับ syntax ผิดได้ (exit 1)" \
     || { fail "check ไม่จับไฟล์เสีย (exit $RC_BAD)"; FAILED=1; }
   rm -rf "$CTMP"
