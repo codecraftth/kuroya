@@ -197,6 +197,83 @@ git clone --depth 1 -b <branch> <repo>.git ./<dir> && cd <dir> && bash .agents/s
 """
 
 
+
+REPO_URL = "https://github.com/codecraftth/kuroya.git"
+REGISTRY = SKILLS / "REGISTRY.md"
+REQUIRED_FILES = ("SKILL.md", "README.md", "install.sh", "go.sh", "demo.sh")
+
+
+def current_branch() -> str:
+    """branch ที่มีสกิลอยู่จริง (ใช้ในคำสั่ง clone)"""
+    import subprocess
+
+    try:
+        name = subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        name = ""
+    if not name or name == "HEAD":
+        name = "main"
+    return name
+
+
+def command_lines(slug: str) -> list[str]:
+    """คำสั่งมาตรฐานของสกิล — รูปแบบเดียวทุกสกิล (ต่างกันแค่ slug/script)"""
+    branch = current_branch()
+    base = f"git clone --depth 1 -b {branch} {REPO_URL} ./kuroya && cd kuroya && bash .agents/skills/{slug}"
+    return [
+        f"{base}/demo.sh",
+        f"{base}/install.sh",
+        f'{base}/go.sh "งาน: <ระบุงาน>"',
+    ]
+
+
+def write_registry() -> None:
+    """สร้างตารางสกิลทั้งหมด + คำสั่ง ให้รูปแบบคงที่เสมอ"""
+    rows = []
+    for folder in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+        scripts = [f for f in REQUIRED_FILES[2:] if (folder / f).exists()]
+        if not (folder / "SKILL.md").exists():
+            continue
+        status = "ครบ" if all((folder / f).exists() for f in REQUIRED_FILES) else "ไม่ครบ: " + ", ".join(
+            f for f in REQUIRED_FILES if not (folder / f).exists()
+        )
+        rows.append((folder.name, status, ", ".join(scripts) or "-"))
+
+    lines = [
+        "# REGISTRY — สกิลทั้งหมดใน repo นี้",
+        "",
+        "> สร้างอัตโนมัติด้วย `python3 scripts/new_skill.py --refresh` (หรือทุกครั้งที่สร้างสกิลใหม่)",
+        "> **ห้ามแก้มือ** — รูปแบบคำสั่งคงที่: clone → cd → bash .agents/skills/<slug>/<script>.sh",
+        "",
+        f"- branch ที่ใช้: `{current_branch()}`",
+        f"- จำนวนสกิล: {len(rows)}",
+        "",
+        "| สกิล | สถานะ | สคริปต์ |",
+        "|---|---|---|",
+    ]
+    lines += [f"| `{name}` | {status} | {scripts} |" for name, status, scripts in rows]
+    lines += ["", "## คำสั่งของแต่ละสกิล", ""]
+    for name, _, _ in rows:
+        demo, install, go = command_lines(name)
+        lines += [
+            f"### {name}",
+            "```bash",
+            "# ทดสอบ + สาธิต + คืนสภาพ",
+            demo,
+            "",
+            "# ติดตั้ง + ตรวจ",
+            install,
+            "",
+            "# ตั้งงานให้ agent",
+            go,
+            "```",
+            "",
+        ]
+    REGISTRY.parent.mkdir(parents=True, exist_ok=True)
+    REGISTRY.write_text("\n".join(lines), encoding="utf-8")
+
 def slugify(text: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s or "skill"
@@ -204,7 +281,8 @@ def slugify(text: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", help="ชื่อสกิล (a-z0-9-), เช่น anime-notebook")
+    ap.add_argument("name", nargs="?", help="ชื่อสกิล (a-z0-9-), เช่น anime-notebook")
+    ap.add_argument("--refresh", action="store_true", help="สร้าง REGISTRY.md ใหม่จากสกิลที่มีอยู่")
     ap.add_argument("--title", default="")
     ap.add_argument("--desc", default="TODO: อธิบายสกิลนี้")
     ap.add_argument("--paths", default="TODO", help="ไฟล์ที่สกิลนี้ดูแล คั่นด้วย ,")
@@ -212,6 +290,13 @@ def main() -> int:
     ap.add_argument("--check-script", default="", help="สคริปต์ตรวจ เช่น scripts/check_links.py")
     ap.add_argument("--pack", action="store_true", help="สร้าง <slug>.zip ด้วย")
     args = ap.parse_args()
+
+    if args.refresh:
+        write_registry()
+        print(f"อัปเดต {REGISTRY.relative_to(ROOT)} แล้ว")
+        return 0
+    if not args.name:
+        ap.error("ต้องระบุชื่อสกิล หรือใช้ --refresh")
 
     slug = slugify(args.name)
     title = args.title or slug.replace("-", " ").title()
@@ -258,8 +343,11 @@ def main() -> int:
                 zf.write(target / name, name)
         print(f"แพ็กแล้ว: {zip_path.relative_to(ROOT)}")
 
-    print("\nคำสั่งบรรทัดเดียว:")
-    print(f"  ... && bash .agents/skills/{slug}/demo.sh")
+    write_registry()
+    print(f"\nอัปเดต {REGISTRY.relative_to(ROOT)} แล้ว")
+    print("\nคำสั่งบรรทัดเดียว (คัดลอกได้เลย):")
+    for line in command_lines(slug):
+        print(f"  {line}")
     return 0
 
 

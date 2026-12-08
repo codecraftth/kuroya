@@ -75,6 +75,18 @@ python3 scripts/new_skill.py portfolio --title "Portfolio" --desc "หน้า 
 for s in .agents/skills/*/; do [ -f "$s/install.sh" ] && { echo "== $s"; bash "$s/install.sh" >/dev/null && echo "  ✓ ok" || echo "  ✗ fail"; }; done
 ```
 
+## สิ่งที่ "คงที่" และสิ่งที่ "เปลี่ยนได้" เมื่อมีสกิลใหม่
+
+| คงที่เสมอ (ห้ามเปลี่ยน) | เปลี่ยนได้ตามสกิล |
+|---|---|
+| `git clone --depth 1 -b <branch> <repo>.git ./kuroya && cd kuroya && bash` | `<slug>` (ชื่อสกิล) |
+| โครงสร้าง `bash .agents/skills/<slug>/<script>.sh` | `<script>` ในชุด `demo.sh` / `install.sh` / `go.sh` |
+| ชื่อสคริปต์ 3 ตัวในทุกสกิล | เนื้อใน `SKILL.md`, ไฟล์ที่ตรวจ, งานใน `go.sh` |
+| กติกา: ห้าม push, ส่งกลับเป็น `git diff` | ค่า `<branch>` — เปลี่ยนเป็น `main` เมื่อ merge แล้ว |
+
+> ทุกครั้งที่มีสกิลใหม่: `REGISTRY.md` จะถูกสร้างใหม่ให้อัตโนมัติ
+> ( ลำดับเดียวกัน, คำสั่ง format เดียวกัน) → ตรวจได้ที่ [REGISTRY.md](REGISTRY.md)
+
 ## กติกาเมื่อเขียนสกิลใหม่
 1. ชื่อโฟลเดอร์ = slug (a-z0-9-)
 2. ต้องมีสคริปต์ครบ 3: `install.sh`, `go.sh`, `demo.sh` + `SKILL.md`

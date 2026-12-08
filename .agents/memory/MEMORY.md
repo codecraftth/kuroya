@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:04 UTC · facts: 25 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:10 UTC · facts: 26 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `de7ba94 feat(skill): demo.sh — ติดตั้ง+เทส+สาธิต+ย้อนกลับ ในคำสั่งเดียว`
+- commit ล่าสุด: `e795874 feat(skills): รูปแบบคำสั่งมาตรฐานกลาง + new_skill.py + สกิล anime-notebook + COMMANDS.md`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -25,6 +25,7 @@
 - **#2** เว็บหลัก CODECRAFT เป็น static site ใน codecraft/ ไม่มี build step: push แล้วเห็นเลย แต่ service worker ทำให้ต้อง bump cache ทุกครั้งที่แก้ JS/CSS `[static, sw]` _(อัปเดต 2026-12-08)_
 - **#6** ห้ามย้าย/ลบไฟล์ใน codecraft/ (path relative ทั้งหมด) และห้ามลบ manifest/สคริปต์เวอร์ชันเก่า เพราะเป็นประวัติที่ sw.js และ manifest อ้างถึง `[files, inventory]` _(อัปเดต 2026-12-08)_
 - **#9** UI เป็นไทยเป็นหลัก มีปุ่มสลับ TH/EN (ccLang ใน glow1-v47-preferences.js) ข้อความใหม่ต้องมีคู่แปลใน CC_EN (v47-en-dict.js), cc-english-v90.js หรือ cc-profile-english-v15.js `[i18n, english]` _(อัปเดต 2026-12-08)_
+- **#26** มีระบบ generate สกิลแล้ว: scripts/new_skill.py <slug> ... --pack สร้าง SKILL/README/install/go/demo + zip, และ --refresh สร้าง .agents/skills/REGISTRY.md (ตาราง+คำสั่งทุกสกิล) รูปแบบคำสั่งคงที่ เปลี่ยนแค่ slug/script `[registry, newskill]` _(อัปเดต 2026-12-08)_
 
 ## คำสั่งที่ใช้บ่อย
 

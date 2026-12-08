@@ -329,8 +329,21 @@
       "created": "2026-12-08T04:04 UTC",
       "updated": "2026-12-08T04:04 UTC",
       "hits": 1
+    },
+    {
+      "id": 26,
+      "tag": "convention",
+      "text": "มีระบบ generate สกิลแล้ว: scripts/new_skill.py <slug> ... --pack สร้าง SKILL/README/install/go/demo + zip, และ --refresh สร้าง .agents/skills/REGISTRY.md (ตาราง+คำสั่งทุกสกิล) รูปแบบคำสั่งคงที่ เปลี่ยนแค่ slug/script",
+      "keys": [
+        "registry",
+        "newskill"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:10 UTC",
+      "updated": "2026-12-08T04:10 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 26,
+  "next_id": 27,
   "sessions": []
 }
