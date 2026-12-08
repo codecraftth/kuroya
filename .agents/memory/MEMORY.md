@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:30 UTC · facts: 32 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:31 UTC · facts: 33 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `99f1fd7 chore(memory): บันทึกนิยามสกิล kuroya (workspace ไม่ผูกเว็บ)`
+- commit ล่าสุด: `8e76b44 refactor(skill): zip/สกิลเป็นพกพาล้วน (9 ไฟล์ 11KB) — ไม่พ่วงไฟล์เฉพาะ repo, ใช้กับโปรเจกต์ไหนก็ได้`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -59,4 +59,5 @@
 - **#30** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T04:25 UTC `[verify]` _(อัปเดต 2026-12-08)_
 - **#31** สกิล kuroya = workspace skill ล้วน ไม่ผูกกับเว็บ: install ตรวจ git/python/ไฟล์กลาง/พื้นที่, demo เทส py_compile+memory+shell syntax + สาธิตเขียนไฟล์ชั่วคราว, ไม่มีคำว่า cache/manifest/เมนู แล้ว `[skill, kuroya]` _(อัปเดต 2026-12-08)_
 - **#32** สกิล kuroya = portable: มี memory.py เก็บที่ .agent/ ของแต่ละโปรเจกต์, install/go/demo ไม่พึ่งสคริปต์ repo นี้, ย้ายโฟลเดอร์ไปโปรเจกต์อื่นแล้วใช้ได้ทันที `[portable, skill]` _(อัปเดต 2026-12-08)_
+- **#33** สกิล kuroya = portable: zip 9 ไฟล์ 11KB (SKILL/README/INSTALL/ONE-LINER/memory.py/install/go/demo) แตกแล้วใช้ได้ทุกโปรเจกต์ ไม่พึ่ง repo; ข้อมูลอยู่ .agent/ `[portable, zip]` _(อัปเดต 2026-12-08)_
 

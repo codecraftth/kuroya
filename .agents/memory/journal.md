@@ -33,3 +33,4 @@
 - 2026-12-08T04:25 UTC — verify PASS
 - 2026-12-08T04:26 UTC — learn [fact] สกิล kuroya = workspace skill ล้วน ไม่ผูกกับเว็บ: install ตรวจ git/python/ไฟล์กลาง/พื้นที่, demo เทส py_compile+memory+shell syntax + สาธิตเขียนไฟล์ชั่วคราว, ไม่มีคำว่า cache/manifest/เมนู แล้ว (id #31)
 - 2026-12-08T04:30 UTC — learn [fact] สกิล kuroya = portable: มี memory.py เก็บที่ .agent/ ของแต่ละโปรเจกต์, install/go/demo ไม่พึ่งสคริปต์ repo นี้, ย้ายโฟลเดอร์ไปโปรเจกต์อื่นแล้วใช้ได้ทันที (id #32)
+- 2026-12-08T04:31 UTC — learn [fact] สกิล kuroya = portable: zip 9 ไฟล์ 11KB (SKILL/README/INSTALL/ONE-LINER/memory.py/install/go/demo) แตกแล้วใช้ได้ทุกโปรเจกต์ ไม่พึ่ง repo; ข้อมูลอยู่ .agent/ (id #33)

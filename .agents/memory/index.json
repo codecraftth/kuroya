@@ -420,8 +420,21 @@
       "created": "2026-12-08T04:30 UTC",
       "updated": "2026-12-08T04:30 UTC",
       "hits": 1
+    },
+    {
+      "id": 33,
+      "tag": "fact",
+      "text": "สกิล kuroya = portable: zip 9 ไฟล์ 11KB (SKILL/README/INSTALL/ONE-LINER/memory.py/install/go/demo) แตกแล้วใช้ได้ทุกโปรเจกต์ ไม่พึ่ง repo; ข้อมูลอยู่ .agent/",
+      "keys": [
+        "portable",
+        "zip"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:31 UTC",
+      "updated": "2026-12-08T04:31 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 33,
+  "next_id": 34,
   "sessions": []
 }

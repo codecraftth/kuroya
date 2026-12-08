@@ -32,7 +32,7 @@ README = """kuroya — portable skill
 =========================
 แตก zip นี้ที่ root ของ "โปรเจกต์ใดก็ได้" แล้วใช้ได้ทันที (ไม่ต้องมี repo นี้):
 
-  mkdir -p .agents/skills
+  mkdir -p .agents/skills/kuroya
   unzip kuroya-skill.zip -d .agents/skills/kuroya
   bash .agents/skills/kuroya/demo.sh
 
