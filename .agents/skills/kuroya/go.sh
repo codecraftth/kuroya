@@ -3,7 +3,7 @@
 #   bash .agents/skills/kuroya/go.sh "งาน: ..."
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$DIR/../.." && pwd)"
+ROOT="$(cd "$DIR/../../.." && pwd)"   # .agents/skills/<slug> → project root
 TASK="${*:-}"
 cd "$ROOT" || exit 1
 bash "$DIR/install.sh" --quiet || exit 1

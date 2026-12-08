@@ -3,7 +3,7 @@
 #   bash .agents/skills/kuroya/install.sh [--quiet]
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$DIR/../.." && pwd)"          # <project>/.agents/skills/kuroya → <project>
+ROOT="$(cd "$DIR/../../.." && pwd)"   # .agents/skills/<slug> → project root
 QUIET=0; [ "${1:-}" = "--quiet" ] && QUIET=1
 PY="$(command -v python3 || command -v python || true)"
 cd "$ROOT" || { echo "✗ cd $ROOT ไม่ได้"; exit 1; }

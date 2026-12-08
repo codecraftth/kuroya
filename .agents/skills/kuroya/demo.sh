@@ -3,7 +3,7 @@
 #   bash .agents/skills/kuroya/demo.sh [--keep] [--json]
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$DIR/../.." && pwd)"
+ROOT="$(cd "$DIR/../../.." && pwd)"   # .agents/skills/<slug> → project root
 SKILL_NAME="$(basename "$DIR")"
 KEEP=0; JSON=0
 for a in "$@"; do case "$a" in --keep) KEEP=1;; --json) JSON=1;; esac; done
