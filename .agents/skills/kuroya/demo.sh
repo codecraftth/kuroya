@@ -120,11 +120,7 @@ fi
 printf '\n'
 if [ "$FAILED" -eq 0 ]; then
   printf '%s✅ ทุกอย่างผ่าน: ติดตั้งเอง · เทสเอง · สาธิตเอง · คืนสภาพเอง%s\n' "$GRN" "$RST"
-  cat <<'TXT'
-
-ต่อไป: ระบุงานจริงแล้วให้ agent ทำ
-  bash .agents/skills/${SLUG}/go.sh "งาน: เพิ่มเมนู ผลการเรียน ต่อจาก แบบทดสอบและประเมิน"
-TXT
+  printf '\nต่อไป: ระบุงานจริงแล้วให้ agent ทำ\n  bash .agents/skills/%s/go.sh "งาน: ..."\n' "$SLUG"
   exit 0
 fi
 printf '%s❌ มีข้อที่ไม่ผ่าน — ดู ✗ ด้านบน%s\n' "$RED" "$RST"
