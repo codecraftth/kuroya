@@ -1,0 +1,41 @@
+# MEMORY — CODECRAFT (repo kuroya)
+
+> ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
+> แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
+
+อัปเดต: 2026-12-08T03:33 UTC · facts: 11 · branch: `arena/57222170-kuroya`
+
+## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
+
+- cache/manifest: `main-nav-v124` (manifest ครบ)
+- index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
+- สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
+- บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
+- commit ล่าสุด: `9902857 chore(codecraft): เพิ่มสกิล/คู่มือ agent, สคริปต์ตรวจสอบ และแก้ deploy workflow (v124)`
+
+## กับดัก (เจอมาแล้ว)
+
+- **#4** ccTranslate (glow1-v47-preferences.js) ไม่แปล node ที่เป็น container: ชื่อกลุ่มเมนูหลายคำ (เรียนรู้/ฝึกทักษะ/ประเมินผล/บัญชี) และ label ใน navItem ถูกข้าม → ต้องมี cc-nav-groups-v1.js คอยแปล `[english, nav, ccTranslate]` _(อัปเดต 2026-12-08)_
+- **#7** pages.yml เดิม trigger จาก branch เก่า arena/6187de3a-kuroya ทำให้ push แล้วไม่ deploy แก้เป็น branches: [main] + job validate แล้ว (commit 9902857) `[deploy, pages]` _(อัปเดต 2026-12-08)_
+
+## ข้อตกลง/กติกา
+
+- **#2** เว็บหลัก CODECRAFT เป็น static site ใน codecraft/ ไม่มี build step: push แล้วเห็นเลย แต่ service worker ทำให้ต้อง bump cache ทุกครั้งที่แก้ JS/CSS `[static, sw]` _(อัปเดต 2026-12-08)_
+- **#6** ห้ามย้าย/ลบไฟล์ใน codecraft/ (path relative ทั้งหมด) และห้ามลบ manifest/สคริปต์เวอร์ชันเก่า เพราะเป็นประวัติที่ sw.js และ manifest อ้างถึง `[files, inventory]` _(อัปเดต 2026-12-08)_
+- **#9** UI เป็นไทยเป็นหลัก มีปุ่มสลับ TH/EN (ccLang ใน glow1-v47-preferences.js) ข้อความใหม่ต้องมีคู่แปลใน CC_EN (v47-en-dict.js), cc-english-v90.js หรือ cc-profile-english-v15.js `[i18n, english]` _(อัปเดต 2026-12-08)_
+
+## คำสั่งที่ใช้บ่อย
+
+- **#5** bump เวอร์ชัน: python3 scripts/bump_version.py --slug <ชื่อ>-v<N> --apply แล้วตามด้วย --check (แก้ 5 จุด: sw.js CURRENT+OLD, สคริปต์ออฟไลน์, manifest, index.html) `[bump, version]` _(อัปเดต 2026-12-08)_
+
+## งานค้าง
+
+- **#10** งานค้าง: ผู้ใช้ยังไม่ระบุว่าจะเพิ่ม/ลบ/สลับเมนูตัวไหน (คุยค้างไว้ตั้งแต่ต้น session) `[menu, pending]` _(อัปเดต 2026-12-08)_
+
+## ข้อเท็จจริงของ repo
+
+- **#1** cache ปัจจุบันของเว็บ: codecraft-offline-main-nav-v124 (manifest offline-manifest-main-nav-v124.json) `[cache, v124]` _(อัปเดต 2026-12-08)_
+- **#3** แก้เมนู/sidebar/topbar/router ให้แก้ที่ codecraft/assets/packed-main-v1/cc-compact-app-v90.js (layout(), navItem(), render(), go(), routePages) `[menu, sidebar, router]` _(อัปเดต 2026-12-08)_
+- **#8** บทเรียนรวม 43 บท: 7 บทใน v41-data.js + lessons.push() จาก v41-language-lessons.js / v41-c-family-lessons.js / v56-lesson-data.js `[lessons, data]` _(อัปเดต 2026-12-08)_
+- **#11** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T03:33 UTC `[verify]` _(อัปเดต 2026-12-08)_
+

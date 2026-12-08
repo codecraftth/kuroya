@@ -6,13 +6,30 @@
 > คู่มือแบบละเอียด (ขั้นตอนทีละสเต็ป) อยู่ที่
 > [`.agents/skills/codecraft/SKILL.md`](.agents/skills/codecraft/SKILL.md)
 
+## เริ่มงานทุกครั้ง: อ่านความจำก่อน
+
+```bash
+python3 scripts/agent_memory.py brief     # สถานะ repo + ความจำทั้งหมด (~1 หน้าจอ)
+python3 scripts/agent_memory.py verify    # รันตรวจแล้วบันทึกผลลงความจำ
+```
+
+- ความจำจริงอยู่ที่ `.agents/memory/index.json` (`.agents/memory/MEMORY.md` เป็นสำเนาที่генerate ไว้ให้อ่าน)
+- เรียนรู้สิ่งใหม่ระหว่างทำงาน → `python3 scripts/agent_memory.py learn "..." --tag gotcha --key <คำค้น>`
+- งานค้างให้ลง `--tag todo` แล้วมา `forget <id>` เมื่อทำเสร็จ
+- **ห้ามแก้ `MEMORY.md` มือ** (จะถูกเขียนทับ) — ให้ `learn` เท่านั้น
+
+> ข้อจำกัดที่ต้องรู้: ผม (agent) เริ่ม session ใหม่ด้วยความจำว่าง
+> ไฟล์ใน repo คือความจำที่แท้จริง — ถ้าไม่ถูกอ่าน/ไม่ถูกรัน มันจะไม่มีผล
+> จึงมี `AGENTS.md` (ตัวชี้ทาง) + `scripts/agent_memory.py brief` (คำสั่งเดียวจบ)
+
 ## repo นี้มีอะไร
 
 | ส่วน | รายละเอียด |
 |---|---|
 | `codecraft/` | **เว็บหลัก CODECRAFT v123** — static site ไม่มี build step, `codecraft/` ต้องเป็น root ของ host |
 | `app.py` + `data/` | Streamlit app เล็ก ๆ (Anime Notebook) แยกจากเว็บหลักโดยสิ้นเชิง |
-| `scripts/` | เครื่องมือช่วย: ตรวจ asset, bump เวอร์ชัน, เสิร์ฟดูตัวอย่าง |
+| `scripts/` | เครื่องมือช่วย: ตรวจ asset, bump เวอร์ชัน, เสิร์ฟดูตัวอย่าง, จัดการความจำ agent |
+| `.agents/memory/` | ความจำของ agent (facts/gotchas/todos) — อ่านด้วย `agent_memory.py brief` |
 | `.github/workflows/pages.yml` | deploy `codecraft/` ขึ้น GitHub Pages |
 
 ## กติกาที่ห้ามละเมิด

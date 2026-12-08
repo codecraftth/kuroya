@@ -1,0 +1,11 @@
+- 2026-12-08T03:33 UTC — learn [fact] cache ปัจจุบันของเว็บ: codecraft-offline-main-nav-v124 (manifest offline-manifest-main-nav-v124.json) (id #1)
+- 2026-12-08T03:33 UTC — learn [convention] เว็บหลัก CODECRAFT เป็น static site ใน codecraft/ ไม่มี build step: push แล้วเห็นเลย แต่ service worker ทำให้ต้อง bump cache ทุกครั้งที่แก้ JS/CSS (id #2)
+- 2026-12-08T03:33 UTC — learn [fact] แก้เมนู/sidebar/topbar/router ให้แก้ที่ codecraft/assets/packed-main-v1/cc-compact-app-v90.js (layout(), navItem(), render(), go(), routePages) (id #3)
+- 2026-12-08T03:33 UTC — learn [gotcha] ccTranslate (glow1-v47-preferences.js) ไม่แปล node ที่เป็น container: ชื่อกลุ่มเมนูหลายคำ (เรียนรู้/ฝึกทักษะ/ประเมินผล/บัญชี) และ label ใน navItem ถูกข้าม → ต้องมี cc-nav-groups-v1.js คอยแปล (id #4)
+- 2026-12-08T03:33 UTC — learn [command] bump เวอร์ชัน: python3 scripts/bump_version.py --slug <ชื่อ>-v<N> --apply แล้วตามด้วย --check (แก้ 5 จุด: sw.js CURRENT+OLD, สคริปต์ออฟไลน์, manifest, index.html) (id #5)
+- 2026-12-08T03:33 UTC — learn [convention] ห้ามย้าย/ลบไฟล์ใน codecraft/ (path relative ทั้งหมด) และห้ามลบ manifest/สคริปต์เวอร์ชันเก่า เพราะเป็นประวัติที่ sw.js และ manifest อ้างถึง (id #6)
+- 2026-12-08T03:33 UTC — learn [gotcha] pages.yml เดิม trigger จาก branch เก่า arena/6187de3a-kuroya ทำให้ push แล้วไม่ deploy แก้เป็น branches: [main] + job validate แล้ว (commit 9902857) (id #7)
+- 2026-12-08T03:33 UTC — learn [fact] บทเรียนรวม 43 บท: 7 บทใน v41-data.js + lessons.push() จาก v41-language-lessons.js / v41-c-family-lessons.js / v56-lesson-data.js (id #8)
+- 2026-12-08T03:33 UTC — learn [convention] UI เป็นไทยเป็นหลัก มีปุ่มสลับ TH/EN (ccLang ใน glow1-v47-preferences.js) ข้อความใหม่ต้องมีคู่แปลใน CC_EN (v47-en-dict.js), cc-english-v90.js หรือ cc-profile-english-v15.js (id #9)
+- 2026-12-08T03:33 UTC — learn [todo] งานค้าง: ผู้ใช้ยังไม่ระบุว่าจะเพิ่ม/ลบ/สลับเมนูตัวไหน (คุยค้างไว้ตั้งแต่ต้น session) (id #10)
+- 2026-12-08T03:33 UTC — verify PASS

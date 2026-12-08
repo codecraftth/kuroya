@@ -15,9 +15,19 @@ description: >
 ## 0. Checklist 30 วินาทีก่อนเริ่ม
 
 ```bash
-git branch --show-current          # ★ ต้องเป็น branch ของ session เท่านั้น
-python3 scripts/check_links.py     # สถานะเริ่มต้นควรผ่าน
+git branch --show-current                  # ★ ต้องเป็น branch ของ session เท่านั้น
+python3 scripts/agent_memory.py brief      # ★ อ่านความจำ: สถานะ + กับดัก + งานค้าง
+python3 scripts/check_links.py             # สถานะเริ่มต้นควรผ่าน
 ```
+
+## 0.1 วงจรความจำ (ทำทุก session)
+
+1. **ต้นงาน** — `agent_memory.py brief` (ได้ทั้งสถานะ repo และกับดักที่เคยเจอ)
+2. **เจอสิ่งใหม่** — `learn "..." --tag gotcha|convention|decision|command --key <คำค้น>`
+3. **เจอ drift** — ถ้า `brief` เตือนว่าความจำล้าสมัย (เช่น cache name ไม่ตรง) ให้ `learn` ทับด้วยค่าใหม่
+4. **ปิดงาน** — `agent_memory.py verify` (บันทึกผลว่าตรวจผ่านเมื่อไร)
+
+รายการ tag: `fact`, `convention`, `gotcha`, `decision`, `command`, `todo`
 
 อ่าน `codecraft/docs/FILE-INVENTORY.md` ถ้าต้องย้ายไฟล์ (สรุป: **อย่าย้าย**)
 
@@ -136,4 +146,6 @@ python3 scripts/check_links.py                               # ต้อง ✓
 - [ ] `scripts/check_links.py` ผ่าน
 - [ ] `scripts/bump_version.py --check` ผ่าน
 - [ ] ไม่มีการย้าย/ลบไฟล์เดิมใน `codecraft/`
-- [ ] commit message บอกเวอร์ชัน เช่น `feat(nav): เพิ่มเมนูผลการเรียน (v124)`
+- [ ] commit message บอกเวอร์ชัน เช่น `feat(nav): เพิ่มเมนูผลการเรียน (v125)`
+- [ ] `python3 scripts/agent_memory.py learn "..."` สิ่งที่เรียนรู้ + `verify`
+- [ ] ปิด `todo` ที่ทำเสร็จแล้ว (`agent_memory.py forget <id>`)
