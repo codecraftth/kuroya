@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:43 UTC · facts: 17 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T03:45 UTC · facts: 18 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `3885f20 docs(skill): บันทึกตำแหน่งไฟล์ zip บน Google Drive ลงความจำ agent`
+- commit ล่าสุด: `f6e5cb5 chore(skill): commit zip ไว้ใน repo เพื่อให้ติดตั้งด้วยคำสั่งเดียว (raw.githubusercontent)`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -29,6 +29,7 @@
 - **#5** bump เวอร์ชัน: python3 scripts/bump_version.py --slug <ชื่อ>-v<N> --apply แล้วตามด้วย --check (แก้ 5 จุด: sw.js CURRENT+OLD, สคริปต์ออฟไลน์, manifest, index.html) `[bump, version]` _(อัปเดต 2026-12-08)_
 - **#14** การทดสอบชุดสกิลในแชทอื่นอยู่ใน TRY-IT.md (5 ขั้น + เกณฑ์ผ่าน: ต้องตอบ cache main-nav-v124, gotcha #4/#7, todo #10) `[try, test]` _(อัปเดต 2026-12-08)_
 - **#16** คำสั่งสำเร็จรูปสำหรับวางในแชทอื่นอยู่ที่ .agents/skills/codecraft/COMMAND.md (แบบ A เต็มรูปแบบ / B ไม่ต้องรันโค้ด / C สั้นสุด) `[command, chat]` _(อัปเดต 2026-12-08)_
+- **#18** ติดตั้งชุดสกิลด้วยคำสั่งเดียว: cd <repo> && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief (zip ถูก commit ไว้ใน repo แล้ว) — คู่มือทุกแพลตฟอร์มใน INSTALL.md `[install, unzip]` _(อัปเดต 2026-12-08)_
 
 ## งานค้าง
 

@@ -223,8 +223,21 @@
       "created": "2026-12-08T03:43 UTC",
       "updated": "2026-12-08T03:43 UTC",
       "hits": 1
+    },
+    {
+      "id": 18,
+      "tag": "command",
+      "text": "ติดตั้งชุดสกิลด้วยคำสั่งเดียว: cd <repo> && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief (zip ถูก commit ไว้ใน repo แล้ว) — คู่มือทุกแพลตฟอร์มใน INSTALL.md",
+      "keys": [
+        "install",
+        "unzip"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:45 UTC",
+      "updated": "2026-12-08T03:45 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 18,
+  "next_id": 19,
   "sessions": []
 }
