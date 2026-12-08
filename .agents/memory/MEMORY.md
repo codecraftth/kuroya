@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:26 UTC · facts: 31 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:30 UTC · facts: 32 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `954f50a refactor(skill): kuroya = workspace skill ล้วน (ไม่ผูกเว็บ) — install ตรวจ workspace, demo เทสเครื่องมือกลาง, เอกสารใหม่ทั้งหมด`
+- commit ล่าสุด: `99f1fd7 chore(memory): บันทึกนิยามสกิล kuroya (workspace ไม่ผูกเว็บ)`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -58,4 +58,5 @@
 - **#29** สกิลเปลี่ยนชื่อเป็น kuroya แล้ว: .agents/skills/kuroya/ (zip=kuroya-skill.zip) คำสั่งเดียวพร้อมใช้ทันที: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh — สร้าง .agents/TASK.md + สรุปพร้อมใช้ ไม่ต้องพิมพ์คำสั่งเพิ่ม `[rename, commands]` _(อัปเดต 2026-12-08)_
 - **#30** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T04:25 UTC `[verify]` _(อัปเดต 2026-12-08)_
 - **#31** สกิล kuroya = workspace skill ล้วน ไม่ผูกกับเว็บ: install ตรวจ git/python/ไฟล์กลาง/พื้นที่, demo เทส py_compile+memory+shell syntax + สาธิตเขียนไฟล์ชั่วคราว, ไม่มีคำว่า cache/manifest/เมนู แล้ว `[skill, kuroya]` _(อัปเดต 2026-12-08)_
+- **#32** สกิล kuroya = portable: มี memory.py เก็บที่ .agent/ ของแต่ละโปรเจกต์, install/go/demo ไม่พึ่งสคริปต์ repo นี้, ย้ายโฟลเดอร์ไปโปรเจกต์อื่นแล้วใช้ได้ทันที `[portable, skill]` _(อัปเดต 2026-12-08)_
 

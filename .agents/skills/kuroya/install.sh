@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# kuroya — ตรวจความพร้อมของ workspace (ไม่ผูกกับเว็บ)
+# kuroya — ตรวจความพร้อมของสกิล (ใช้ได้กับโปรเจกต์ใดก็ได้ ไม่ต้องมี repo นี้)
 #   bash .agents/skills/kuroya/install.sh [--quiet]
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$DIR/../../.." && pwd)"
+ROOT="$(cd "$DIR/../.." && pwd)"          # <project>/.agents/skills/kuroya → <project>
 QUIET=0; [ "${1:-}" = "--quiet" ] && QUIET=1
 PY="$(command -v python3 || command -v python || true)"
 cd "$ROOT" || { echo "✗ cd $ROOT ไม่ได้"; exit 1; }
@@ -13,43 +13,41 @@ ok()  { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 bad() { printf '  \033[31m✗\033[0m %s\n' "$*"; }
 FAILED=0
 
-say "════ kuroya · workspace check @ $ROOT ════"
+say "════ kuroya · พร้อมใช้หรือยัง @ $ROOT ════"
 
-# 1) git repo
-if git rev-parse --git-dir >/dev/null 2>&1; then
-  ok "git repo (branch: $(git rev-parse --abbrev-ref HEAD 2>/dev/null))"
-else
-  bad "ไม่ใช่ git repo"; FAILED=1
-fi
+# 1) python (จำเป็นสำหรับความจำ)
+if [ -n "$PY" ]; then ok "python: $PY ($("$PY" -V 2>&1))"
+else bad "ไม่พบ python3 — ใช้ได้แค่ไฟล์ข้อความ"; FAILED=1; fi
 
-# 2) ไฟล์กลางของ workspace
-for f in AGENTS.md .agents/memory/index.json; do
-  [ -f "$f" ] && ok "$f" || { bad "ขาด $f (แตก kuroya-skill.zip ที่ root repo)"; FAILED=1; }
+# 2) ไฟล์ที่สกิลต้องใช้ (อยู่ในโฟลเดอร์สกิลเอง)
+for f in SKILL.md memory.py; do
+  [ -f "$DIR/$f" ] && ok "$(basename "$DIR")/$f" || { bad "ขาด $f"; FAILED=1; }
+done
+for s in install.sh go.sh demo.sh; do
+  [ -f "$DIR/$s" ] && ok "$(basename "$DIR")/$s" || { bad "ขาด $s"; FAILED=1; }
 done
 
-# 3) สคริปต์ที่ใช้บ่อย (ไม่บังคับทั้งหมด)
-[ -n "$PY" ] && ok "python: $PY" || { bad "ไม่มี python3"; FAILED=1; }
-for s in scripts/agent_memory.py; do
-  [ -f "$s" ] && ok "$s" || { bad "ขาด $s"; FAILED=1; }
-done
-
-# 4) พื้นที่ทำงาน
-LIMIT="${WORKSPACE_LIMIT_MB:-128}"
-USED=$(du -sm "$ROOT" 2>/dev/null | cut -f1 || echo "")
-if [ -n "$USED" ]; then
-  if [ "$USED" -gt "$LIMIT" ]; then
-    printf '  \033[33m⚠ %s MB > %s MB — ระวัง workspace over budget\033[0m\n' "$USED" "$LIMIT"
-    echo "    ถ้าเป็น clone เพื่อทดสอบ ให้ลบ: rm -rf /tmp/kuroya /tmp/*/kuroya"
+# 3) ความจำใช้งานได้จริง (ทดสอบเขียน/อ่านแบบไม่ทิ้งไฟล์)
+if [ -n "$PY" ]; then
+  TMP="$(mktemp -d)"
+  if ( cd "$TMP" && mkdir -p .agents/skills && cp -r "$DIR" .agents/skills/ \
+        && "$PY" .agents/skills/kuroya/memory.py learn "install check" --tag fact >/dev/null \
+        && "$PY" .agents/skills/kuroya/memory.py recall install >/dev/null ); then
+    ok "memory.py ทำงานได้ (learn/recall)"
   else
-    ok "พื้นที่ ${USED} MB / ${LIMIT} MB"
+    bad "memory.py ใช้งานไม่ได้"; FAILED=1
   fi
+  rm -rf "$TMP"
 fi
 
-# 5) ไฟล์ค้างที่ไม่ได้ตั้งใจ
-DIRTY=$(git status --porcelain | wc -l | tr -d ' ')
-if [ "$DIRTY" -eq 0 ]; then ok "working tree สะอาด"
-else printf '  \033[33m• มีไฟล์ค้าง %s รายการ (ตรวจด้วย git status)\033[0m\n' "$DIRTY"; fi
+# 4) พื้นที่ว่าง
+FREE=$(df -m "$ROOT" 2>/dev/null | awk 'NR==2 {print $4}')
+[ -n "${FREE:-}" ] && { [ "$FREE" -gt 50 ] && ok "พื้นที่ว่าง ${FREE} MB" || { bad "พื้นที่ว่างเหลือ ${FREE} MB"; FAILED=1; }; }
+
+# 5) git (ไม่บังคับ)
+if git rev-parse --git-dir >/dev/null 2>&1; then ok "git repo ($(git rev-parse --abbrev-ref HEAD 2>/dev/null))"
+else say "  (ไม่ใช่ git repo — ใช้ได้ แต่จะไม่ได้ patch/ประวัติ)"; fi
 
 printf '\n'
-[ "$FAILED" -eq 0 ] && { printf '\033[32m✅ workspace พร้อม\033[0m\n'; exit 0; }
+[ "$FAILED" -eq 0 ] && { printf '\033[32m✅ พร้อมใช้ — ย้ายโฟลเดอร์นี้ไปโปรเจกต์ไหนก็ได้\033[0m\n'; exit 0; }
 printf '\033[31m❌ ยังไม่พร้อม — ดูข้อ ✗ ด้านบน\033[0m\n'; exit 1

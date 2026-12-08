@@ -407,8 +407,21 @@
       "created": "2026-12-08T04:26 UTC",
       "updated": "2026-12-08T04:26 UTC",
       "hits": 1
+    },
+    {
+      "id": 32,
+      "tag": "fact",
+      "text": "สกิล kuroya = portable: มี memory.py เก็บที่ .agent/ ของแต่ละโปรเจกต์, install/go/demo ไม่พึ่งสคริปต์ repo นี้, ย้ายโฟลเดอร์ไปโปรเจกต์อื่นแล้วใช้ได้ทันที",
+      "keys": [
+        "portable",
+        "skill"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:30 UTC",
+      "updated": "2026-12-08T04:30 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 32,
+  "next_id": 33,
   "sessions": []
 }

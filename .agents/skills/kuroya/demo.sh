@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# kuroya — ทดสอบ workspace + สาธิต + คืนสภาพ (ไม่ผูกกับเว็บ)
+# kuroya — ทดสอบสกิลแบบพกพา: ติดตั้ง/ความจำ/สาธิต/คืนสภาพ (ไม่ต้องมีrepo นี้)
 #   bash .agents/skills/kuroya/demo.sh [--keep] [--json]
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$DIR/../../.." && pwd)"
+ROOT="$(cd "$DIR/../.." && pwd)"
 SKILL_NAME="$(basename "$DIR")"
 KEEP=0; JSON=0
 for a in "$@"; do case "$a" in --keep) KEEP=1;; --json) JSON=1;; esac; done
@@ -15,66 +15,70 @@ head1() { [ "$JSON" -eq 1 ] || printf '\n%s════ %s ════%s\n' "$B
 pass() { [ "$JSON" -eq 1 ] || printf '  %s✓%s %s\n' "$GRN" "$RST" "$*"; }
 fail() { [ "$JSON" -eq 1 ] || printf '  %s✗%s %s\n' "$RED" "$RST" "$*"; }
 FAILED=0
-before() { git status --porcelain | sed 's/^...//' | sort; }
+before() { git status --porcelain 2>/dev/null | sed 's/^...//' | sort; }
 BEFORE="$(before)"
-BEFORE_UNTRACKED="$(git ls-files --others --exclude-standard | sort)"
 
-head1 "1/3 ตรวจ workspace"
-bash "$DIR/install.sh" --quiet >/dev/null 2>&1 && pass "install: workspace พร้อม" || { fail "install ไม่ผ่าน"; FAILED=1; }
+head1 "1/3 ตรวจความพร้อม"
+bash "$DIR/install.sh" --quiet >/dev/null 2>&1 && pass "install: พร้อมใช้" || { fail "install ไม่ผ่าน"; FAILED=1; }
 
-head1 "2/3 เทสเครื่องมือกลาง"
+head1 "2/3 ทดสอบความจำ (แยกโฟลเดอร์ชั่วคราว ไม่แตะโปรเจกต์จริง)"
 if [ -n "$PY" ]; then
-  "$PY" -m py_compile scripts/*.py 2>/dev/null && pass "python compile (scripts/*.py)" || { fail "python compile"; FAILED=1; }
-  "$PY" scripts/agent_memory.py brief >/dev/null 2>&1 && pass "agent_memory brief" || { fail "agent_memory brief"; FAILED=1; }
-  "$PY" scripts/agent_memory.py verify >/dev/null 2>&1 && pass "agent_memory verify (บันทึกผล)" || { fail "verify"; FAILED=1; }
-  # verify เขียนไฟล์ความจำ → อัปเดต snapshot เพื่อไม่ให้นับเป็น diff จากสาธิต
-  BEFORE="$(before)"; BEFORE_UNTRACKED="$(git ls-files --others --exclude-standard | sort)"
+  TMP="$(mktemp -d)"
+  mkdir -p "$TMP/.agents/skills" && cp -r "$DIR" "$TMP/.agents/skills/"
+  if ( cd "$TMP" && "$PY" .agents/skills/kuroya/memory.py learn "demo fact" --tag fact >/dev/null \
+        && "$PY" .agents/skills/kuroya/memory.py recall demo >/dev/null \
+        && "$PY" .agents/skills/kuroya/memory.py brief >/dev/null ); then
+    pass "learn / recall / brief ทำงาน"
+  else
+    fail "memory.py ทำงานผิด"; FAILED=1
+  fi
+  rm -rf "$TMP"
+  bash -n "$DIR/demo.sh" && pass "syntax: demo.sh" || { fail "syntax demo.sh"; FAILED=1; }
+  bash -n "$DIR/go.sh" && pass "syntax: go.sh" || { fail "syntax go.sh"; FAILED=1; }
 else
-  fail "ไม่มี python — ข้ามการเทส"; FAILED=1
+  fail "ไม่มี python"; FAILED=1
 fi
-for sh in "$DIR"/*.sh; do bash -n "$sh" && pass "syntax: $(basename "$sh")" || { fail "syntax: $sh"; FAILED=1; }; done
 
-head1 "3/3 สาธิต + คืนสภาพ"
-DEMO_FILE=".agents/skills/$SKILL_NAME/.demo-check.txt"
-printf 'demo %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$DEMO_FILE"
-[ -f "$DEMO_FILE" ] && pass "เขียนไฟล์ทดสอบชั่วคราวได้" || { fail "เขียนไฟล์ไม่ได้"; FAILED=1; }
+# ถ้าอยู่ใน repo จริง ใช้ repo นั้น; ถ้าไม่ใช่ ให้สาธิตในโฟลเดอร์ชั่วคราว
+TOP="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [ -n "$TOP" ] && [ "$(cd "$TOP" && pwd)" = "$(cd "$ROOT" && pwd)" ]; then
+  WORK="$ROOT"; SANDBOX=0
+else
+  WORK="$(mktemp -d)"; SANDBOX=1
+fi
+cd "$WORK" || exit 1
+head1 "3/3 สาธิตในโปรเจกต์ + คืนสภาพ (${WORK})"
+DEMO=".agent/.demo-check.txt"
+mkdir -p .agent && printf 'demo\n' > "$DEMO"
+[ -f "$DEMO" ] && pass "เขียนไฟล์ทดสอบในโปรเจกต์ได้" || { fail "เขียนไม่ได้"; FAILED=1; }
 if [ "$KEEP" -eq 1 ]; then
-  echo "  (--keep) เก็บไฟล์ตัวอย่างไว้"
+  echo "  (--keep) เก็บไฟล์ไว้"
 else
-  rm -f "$DEMO_FILE"
-  comm -13 <(printf '%s\n' "$BEFORE_UNTRACKED") <(git ls-files --others --exclude-standard | sort) \
-    | while IFS= read -r f; do [ -n "$f" ] && [ -f "$f" ] && rm -f "$f"; done
-  [ "$(before)" = "$BEFORE" ] && pass "คืนสภาพแล้ว (working tree เหมือนเดิม)" || { fail "สถานะไม่ตรง"; FAILED=1; }
+  rm -f "$DEMO"
+  if [ "$SANDBOX" = "1" ]; then
+    LEFT=$(find . -type f -not -path "./.agents/*" | wc -l | tr -d ' ')
+    [ "$LEFT" -eq 0 ] && pass "คืนสภาพแล้ว (sandbox ว่าง)" || { fail "ยังมีไฟล์ค้าง $LEFT"; FAILED=1; }
+  else
+    [ "$(before)" = "$BEFORE" ] && pass "คืนสภาพแล้ว" || { fail "สถานะไม่ตรง"; FAILED=1; }
+  fi
 fi
 
-# ---------------- พร้อมใช้ทันที
-if [ ! -f .agents/TASK.md ]; then
-  mkdir -p .agents
-  cat > .agents/TASK.md <<'TASK'
-# งานที่ต้องทำ
-
-<!-- เขียนงานตรงนี้ 1-3 บรรทัด -->
-
-## วิธีทำงาน
-- อ่าน .agents/skills/kuroya/SKILL.md
-- อ่านไฟล์จริงก่อนแก้ เปลี่ยนให้น้อยที่สุด
-- ทดสอบสิ่งที่แก้
-- ห้าม push — ส่งกลับเป็น: git diff > /tmp/kuroya-change.patch
-TASK
-  pass "สร้าง .agents/TASK.md (เทมเพลต)"
+if [ "$SANDBOX" = "0" ] && [ ! -f .agent/TASK.md ]; then
+  mkdir -p .agent
+  printf '# งานที่ต้องทำ\n\n<!-- เขียนงานตรงนี้ -->\n\n## วิธีทำงาน\n- อ่าน .agents/skills/kuroya/SKILL.md\n- ห้าม push — ส่งกลับเป็น git diff\n' > .agent/TASK.md
+  pass "สร้าง .agent/TASK.md (เทมเพลต)"
 fi
 
 STATUS="ready"; [ "$FAILED" -ne 0 ] && STATUS="failed"
 if [ "$JSON" -eq 1 ]; then
-  printf '{"status":"%s","repo":"%s","branch":"%s","task":".agents/TASK.md","failed":%d}\n' \
-    "$STATUS" "$ROOT" "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" "$FAILED"
+  printf '{"status":"%s","project":"%s","task":".agent/TASK.md","failed":%d}\n' "$STATUS" "$ROOT" "$FAILED"
 else
   printf '\n%s════ พร้อมใช้งาน ════%s\n' "$BOLD" "$RST"
-  printf '  repo   : %s\n' "$ROOT"
-  printf '  branch : %s\n' "$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '-')"
-  printf '  งาน    : .agents/TASK.md\n'
+  printf '  project: %s\n' "${TOP:-$ROOT}"
+  printf '  งาน    : .agent/TASK.md\n'
   printf '\n  %sไม่ต้องพิมพ์คำสั่งเพิ่ม — บอก agent ว่า:%s\n' "$GRN" "$RST"
-  printf '    "อ่าน .agents/TASK.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"\n'
+  printf '    "อ่าน .agent/TASK.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"\n'
   printf '\n  ตั้งงานใหม่: bash .agents/skills/%s/go.sh "งาน: ..."\n' "$SKILL_NAME"
 fi
+[ "${SANDBOX:-0}" = "1" ] && rm -rf "$WORK"
 [ "$FAILED" -eq 0 ] && exit 0 || exit 1

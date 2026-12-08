@@ -1,30 +1,36 @@
-# kuroya — workspace skill
+# kuroya — สกิลพกพา (portable skill)
 
-สกิลกลางสำหรับทำงานกับ repo นี้ **ไม่ผูกกับเว็บหรือแอปใดแอปหนึ่ง**
+ใช้ได้กับ **โปรเจกต์ใดก็ได้** ไม่ผูกกับเว็บหรือ repo นี้
 
-## ใช้ทำอะไร
-- สำรวจ repo และหาว่าไฟล์ที่ต้องแก้อยู่ไหน
-- แก้ไฟล์ข้อความ / เอกสาร / สคริปต์ อย่างปลอดภัย
-- ตรวจความพร้อมก่อนส่งงาน
-- เก็บสิ่งที่เรียนรู้ลงความจำของ agent
-- เตรียม patch ส่งกลับ (ไม่ push)
-
-## 3 คำสั่งหลัก
+## ติดตั้งในโปรเจกต์อื่น
 ```bash
-bash .agents/skills/kuroya/install.sh    # ตรวจความพร้อมของ workspace
-bash .agents/skills/kuroya/go.sh "งาน: ..."   # ตั้งงานไว้ให้ agent อ่าน
-bash .agents/skills/kuroya/demo.sh       # ทดสอบ + สาธิต + คืนสภาพ
+mkdir -p /path/to/project/.agents/skills
+cp -r .agents/skills/kuroya /path/to/project/.agents/skills/
+cd /path/to/project && bash .agents/skills/kuroya/demo.sh
 ```
 
-## ไฟล์ในชุดนี้
-| ไฟล์ | หน้าที่ |
+## คำสั่ง
+| ทำอะไร | คำสั่ง |
 |---|---|
-| `SKILL.md` | วิธีทำงาน (อ่านก่อนลงมือ) |
-| `install.sh` | ตรวจว่า workspace พร้อม (ไฟล์/สคริปต์/พื้นที่) |
-| `go.sh` | เขียน `.agents/TASK.md` ให้ agent รับงาน |
-| `demo.sh` | ทดสอบระบบ + สาธิต + คืนสภาพ + สรุปพร้อมใช้ |
-| `kuroya-skill.zip` | แพ็กแจกจ่าย |
+| ตรวจ + ทดสอบ + สร้าง TASK | `bash .agents/skills/kuroya/demo.sh` |
+| ตรวจอย่างเดียว | `bash .agents/skills/kuroya/install.sh` |
+| ดูบริบท/ความจำ | `python3 .agents/skills/kuroya/memory.py brief` |
+| จำสิ่งใหม่ | `python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha` |
+| ค้นความจำ | `python3 .agents/skills/kuroya/memory.py recall <คำ>` |
+| ตั้งงาน | `bash .agents/skills/kuroya/go.sh "งาน: ..."` |
 
-## ขอบเขต
-สกิลนี้ **ไม่รู้เรื่องโครงสร้างเว็บ/แอป** — ถ้างานต้องเข้าใจโปรเจกต์เฉพาะ
-ให้อ่านเอกสารของโปรเจกต์นั้นเอง (เช่น `AGENTS.md` หรือ `README.md`)
+## ไฟล์ในชุด
+```
+SKILL.md   วิธีทำงาน (อ่านก่อน)
+README.md  ไฟล์นี้
+INSTALL.md วิธีติดตั้ง/ถอน
+ONE-LINER.md คำสั่งย่อ
+memory.py  ความจำของ agent (ไม่ต้องพึ่งไฟล์อื่น)
+install.sh ตรวจความพร้อม
+go.sh      ตั้งงาน → .agent/TASK.md
+demo.sh    ทดสอบ+สาธิต+คืนสภาพ
+```
+
+## ข้อมูลที่สร้างตอนใช้
+`.agent/memory.json` · `.agent/MEMORY.md` · `.agent/journal.md` · `.agent/TASK.md`
+(จะอยู่ในโปรเจกต์ที่คุณใช้สกิล ไม่ปนข้ามโปรเจกต์)

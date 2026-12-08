@@ -1,85 +1,81 @@
 ---
 name: kuroya
 description: >
-  จัดการ workspace ของ repo kuroya ระดับทั่วไป — อ่านบริบท repo เร็ว ๆ,
-  ทำงานกับไฟล์ข้อความ/สคริปต์/เอกสาร, ตรวจความพร้อมก่อนส่งงาน,
-  เก็บสิ่งที่เรียนรู้ลงความจำของ agent และสร้าง patch ส่งกลับ
-  ไม่ผูกกับเว็บหรือเทคโนโลยีใดเทคโนโลยีหนึ่ง — ใช้ได้กับทุกโฟลเดอร์ใน repo
+  สกิลพกพาสำหรับทำงานกับโปรเจกต์ใดก็ได้ (ไม่ผูกกับเว็บหรือ repo นี้) —
+  สำรวจโปรเจกต์, ทำงานกับไฟล์/เอกสาร/สคริปต์อย่างปลอดภัย, จำบริบทข้าม session
+  ด้วย memory.py, ตั้งงานให้ agent ด้วย go.sh และส่งงานกลับเป็น patch
 ---
 
-# SKILL: kuroya (workspace skill)
+# SKILL: kuroya (portable workspace skill)
 
-สกิลนี้คือ "วิธีทำงานกับ repo นี้" แบบกลาง ๆ ไม่ใช่คู่มือของเว็บหรือแอปใดแอปหนึ่ง
-ใช้เมื่อต้อง: สำรวจ repo, แก้ไฟล์ข้อความ/สคริปต์, เพิ่มเอกสาร, ตรวจความพร้อม,
-หรือเตรียม patch ส่งกลับ
+**ใช้ได้กับโปรเจกต์ไหนก็ได้** — คัดลอกโฟลเดอร์ `.agents/skills/kuroya/` ไปวางที่ root
+ของโปรเจกต์อื่นแล้วใช้ได้ทันที ไม่ต้องมีไฟล์หรือสคริปต์อื่นของ repo นี้
 
-## 0. เริ่มงาน (3 คำสั่ง)
+## 0. ติดตั้ง / ตรวจความพร้อม
 
 ```bash
-python3 scripts/agent_memory.py brief      # บริบท + ความจำ + สถานะ repo
-git status --short && git log --oneline -5 # สถานะงานล่าสุด
-git ls-files | head -50                    # ดูว่ามีอะไรใน repo
+bash .agents/skills/kuroya/demo.sh      # ตรวจ + ทดสอบ + สร้าง .agent/TASK.md
+# หรือแค่ตรวจ
+bash .agents/skills/kuroya/install.sh
 ```
 
-## 1. กติกากลาง (ใช้กับทุกส่วนของ repo)
+## 1. เริ่มงานทุกครั้ง
 
-1. **อ่านก่อนแก้** — เปิดไฟล์จริงดูบริบท อย่าเดาโครงสร้าง
-2. **แก้ให้น้อยที่สุด** — เปลี่ยนเฉพาะที่จำเป็น ไม่จัดรูปแบบทั้งไฟล์
-3. **อย่าลบไฟล์ที่ไม่ได้สั่ง** และอย่าย้ายไฟล์ (path อาจถูกอ้างที่อื่น)
-4. **ทดสอบสิ่งที่แก้** ก่อนบอกว่าเสร็จ (รันสคริปต์/เปิดไฟล์/ตรวจผลลัพธ์)
-5. **ห้าม push** — ส่งงานกลับเป็น patch
-6. **บันทึกการเรียนรู้** ลง `.agents/memory/` เพื่อให้ session ถัดไปไม่ต้องเริ่มใหม่
+```bash
+python3 .agents/skills/kuroya/memory.py brief   # บริบท + ความจำ + งานปัจจุบัน
+git status --short 2>/dev/null                  # ถ้าเป็น git repo
+```
 
-## 2. งานที่ทำได้ทันที (ไม่ต้องรู้โครงสร้างเว็บ)
+## 2. ความจำของ agent (เก็บที่ `.agent/`)
+
+```bash
+python3 .agents/skills/kuroya/memory.py learn "ข้อความ" --tag gotcha --key <คำค้น>
+python3 .agents/skills/kuroya/memory.py recall <คำค้น>
+python3 .agents/skills/kuroya/memory.py forget <id>
+python3 .agents/skills/kuroya/memory.py stats
+```
+
+- tag: `fact` · `convention` · `gotcha` · `decision` · `command` · `todo`
+- เก็บใน `.agent/memory.json` (แหล่งจริง) + `.agent/MEMORY.md` (อ่านง่าย) + `.agent/journal.md`
+- ทำงานได้โดยไม่ต้องมี git และไม่ต้องมีสคริปต์อื่น
+
+## 3. ตั้งงานให้ agent
+
+```bash
+bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
+```
+สร้าง `.agent/TASK.md` → บอก agent: *"อ่าน .agent/TASK.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"*
+
+## 4. กติกากลาง (ใช้กับทุกโปรเจกต์)
+
+1. **อ่านก่อนแก้** — เปิดไฟล์จริงดูบริบท อย่าเดา
+2. **เปลี่ยนให้น้อยที่สุด** — ไม่จัดรูปแบบทั้งไฟล์ ไม่แตะไฟล์นอกขอบเขต
+3. **อย่าลบ/ย้ายไฟล์ที่ไม่ได้สั่ง**
+4. **ทดสอบสิ่งที่แก้** ก่อนบอกว่าเสร็จ
+5. **ห้าม push** — ส่งกลับเป็น patch
+6. **บันทึกการเรียนรู้** ลง `.agent/` เพื่อ session ถัดไป
+
+## 5. งานทั่วไปที่ทำได้ทันที
 
 | งาน | วิธี |
 |---|---|
-| ดูภาพรวม repo | `git ls-files | sed 's|/.*||' | sort | uniq -c | sort -rn` |
-| หาไฟล์ที่เกี่ยว | `grep -rli "<คำค้น>" --exclude-dir=.git .` |
-| อ่านเอกสารเดิม | `AGENTS.md`, `.agents/memory/MEMORY.md`, `README.md` |
-| เพิ่ม/แก้เอกสาร | แก้ `.md` แล้วตรวจลิงก์/คำสั่งที่อ้างถึง |
-| แก้สคริปต์ | แก้ใน `scripts/` แล้วรัน `python3 -m py_compile` + รันจริง 1 ครั้ง |
-| เพิ่มสกิลใหม่ | `python3 scripts/new_skill.py <slug> --title "..." --paths "..." --pack` |
-| ตรวจสถานะ | `python3 scripts/agent_memory.py verify` |
+| ดูภาพรวมโปรเจกต์ | `git ls-files \| sed 's\|/.*\|\|' \| sort \| uniq -c \| sort -rn` (หรือ `find . -maxdepth 2`) |
+| หาไฟล์ | `grep -rli "<คำ>" --exclude-dir=.git .` |
+| แก้เอกสาร | แก้ `.md` แล้วตรวจคำสั่ง/ลิงก์ที่อ้างถึง |
+| แก้สคริปต์ | รัน `python3 -m py_compile <file>` / `bash -n <file>` + รันจริง 1 ครั้ง |
+| ก่อนส่งงาน | `git diff --stat` ต้องเห็นเฉพาะไฟล์ที่ตั้งใจ |
 
-## 3. วงจรทำงาน (ทำทุกครั้ง)
-
-```
-brief → เลือกงาน → อ่านไฟล์จริง → แก้ให้น้อยที่สุด → ทดสอบ
-      → learn (ถ้าเจอสิ่งใหม่) → git diff > /tmp/kuroya-change.patch → รายงาน
-```
-
-ตรวจก่อนส่งงาน:
+## 6. ส่งงานกลับ
 
 ```bash
-python3 -m py_compile scripts/*.py        # ถ้าแก้ python
-bash -n .agents/skills/kuroya/*.sh        # ถ้าแก้ shell
-git diff --stat                           # ต้องเห็นเฉพาะไฟล์ที่ตั้งใจ
-python3 scripts/agent_memory.py verify    # ถ้ามีสคริปต์ตรวจของ repo
+git diff > /tmp/change.patch
 ```
-
-## 4. ส่งงานกลับ
-
-```bash
-git status --short
-git diff > /tmp/kuroya-change.patch
-wc -l /tmp/kuroya-change.patch
-```
-
 รายงาน 4 บรรทัด: แก้อะไร/ไฟล์ไหน · ทดสอบอะไรผ่าน · patch อยู่ที่ไหน · อะไรยังไม่ได้ทำ
 
-## 5. ความจำของ agent
+## 7. ย้ายไปโปรเจกต์อื่น
 
 ```bash
-python3 scripts/agent_memory.py brief
-python3 scripts/agent_memory.py learn "..." --tag gotcha|convention|command|todo
-python3 scripts/agent_memory.py recall <คำค้น>
+cp -r .agents/skills/kuroya /path/to/other-project/.agents/skills/
+cd /path/to/other-project && bash .agents/skills/kuroya/demo.sh
 ```
-
-## 6. นิยามงานเสร็จ
-
-- [ ] อ่านบริบทจริงก่อนแก้ (ไม่เดา)
-- [ ] เปลี่ยนน้อยที่สุด ไม่แตะไฟล์นอกขอบเขต
-- [ ] ทดสอบแล้ว (คำสั่ง/ไฟล์/ผลลัพธ์)
-- [ ] `bash .agents/skills/kuroya/install.sh` ผ่าน
-- [ ] ส่ง patch + รายงานครบ 4 ข้อ
+สกิลจะเริ่มจำบริบทของโปรเจกต์นั้นใหม่ (ไฟล์ `.agent/` ใหม่) โดยไม่ปนกับโปรเจกต์เดิม
