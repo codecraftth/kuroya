@@ -23,6 +23,7 @@ FILES = [
     (SKILL_DIR / "README.md", "README.md"),
     (SKILL_DIR / "INSTALL.md", "INSTALL.md"),
     (SKILL_DIR / "ONE-LINER.md", "ONE-LINER.md"),
+    (SKILL_DIR / "RUNBOOK.md", "RUNBOOK.md"),
     (SKILL_DIR / "memory.py", "memory.py"),
     (SKILL_DIR / "code.py", "code.py"),
     (SKILL_DIR / "install.sh", "install.sh"),

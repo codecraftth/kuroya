@@ -196,10 +196,19 @@ def find_refs(root: Path, words: list[str], limit: int = 15) -> list[tuple[str, 
 
 def cmd_plan(args) -> int:
     root = project_root()
-    task = " ".join(args.task).strip()
+    task = " ".join(args.task or []).strip()
     if not task:
-        print("ใช้: code.py plan \"งานที่ต้องทำ\"", file=sys.stderr)
-        return 2
+        # ไม่ระบุงาน → อ่านจาก .agent/TASK.md (ที่ demo.sh / go.sh สร้างไว้)
+        task_file = root / ".agent" / "TASK.md"
+        if task_file.exists():
+            body = task_file.read_text(encoding="utf-8", errors="ignore")
+            body = re.sub(r"(?s)^#.*?\n", "", body, count=1)
+            body = body.split("## วิธีทำงาน")[0]
+            task = " ".join(body.split()).strip()
+            task = re.sub(r"<!--.*?-->", "", task).strip() or "งานตาม .agent/TASK.md"
+        else:
+            print('ใช้: code.py plan "งานที่ต้องทำ"  (หรือสร้าง .agent/TASK.md ก่อน)', file=sys.stderr)
+            return 2
     info = detect(root)
     words = keywords(task)
     refs = find_refs(root, words) if words else []
@@ -415,8 +424,8 @@ def main() -> int:
 
     sub.add_parser("scan", help="ตรวจโปรเจกต์ + คำสั่งที่ใช้ตรวจได้")
 
-    p_plan = sub.add_parser("plan", help="วางแผนงาน → .agent/PLAN.md")
-    p_plan.add_argument("task", nargs="+", help="งานที่ต้องทำ")
+    p_plan = sub.add_parser("plan", help="วางแผนงาน → .agent/PLAN.md (ไม่ใส่อาร์กิวเมนต์ = อ่าน .agent/TASK.md)")
+    p_plan.add_argument("task", nargs="*", help="งานที่ต้องทำ (ไม่ใส่ = อ่าน .agent/TASK.md)")
 
     p_check = sub.add_parser("check", help="รัน lint/test/typecheck ที่ตรวจพบ")
     p_check.add_argument("--only", default="", help="รันเฉพาะคำสั่งที่มีคำนี้")
