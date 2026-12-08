@@ -30,6 +30,7 @@ git status --short 2>/dev/null                  # ถ้าเป็น git repo
 ## 2. เขียนโค้ด (scan → plan → edit → check → review)
 
 ```bash
+python3 .agents/skills/kuroya/code.py auto              # ทำทุกขั้นเอง: สภาพ + งาน + ไฟล์ที่เกี่ยว + แผน
 python3 .agents/skills/kuroya/code.py scan              # โปรเจกต์นี้ใช้ภาษาอะไร มี lint/test อะไร
 python3 .agents/skills/kuroya/code.py plan "งานที่ต้องทำ"  # หาไฟล์ที่เกี่ยว + ขั้นตอน → .agent/PLAN.md
 # ...แก้โค้ด (อ่านไฟล์จริงก่อน, เปลี่ยนให้น้อยที่สุด) ...

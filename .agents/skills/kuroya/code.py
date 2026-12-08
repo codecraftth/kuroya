@@ -20,7 +20,8 @@ import sys
 from pathlib import Path
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "env", "__pycache__", "dist", "build",
-             "out", "target", "vendor", "coverage", ".next", ".nuxt", ".cache", "assets"}
+             "out", "target", "vendor", "coverage", ".next", ".nuxt", ".cache", "assets",
+             "static", "public", "media", "videos", "images", "img", "fonts", "generated"}
 LANG_BY_EXT = {
     ".py": "Python", ".js": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
     ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript", ".vue": "Vue",
@@ -28,6 +29,7 @@ LANG_BY_EXT = {
     ".php": "PHP", ".rb": "Ruby", ".cs": "C#", ".c": "C", ".h": "C", ".cpp": "C++",
     ".swift": "Swift", ".sh": "Shell", ".sql": "SQL", ".html": "HTML", ".css": "CSS",
 }
+CODE_EXT = set(LANG_BY_EXT)
 # exit code ที่แปลว่า "ไม่มีอะไรให้ตรวจ / เครื่องมือใช้ไม่ได้" ไม่ใช่โค้ดพัง
 NOOP_CODES = {
     "test": {3, 4, 5},   # pytest: 3=internal, 4=usage, 5=no tests collected
@@ -174,7 +176,7 @@ STOP = {"the", "and", "for", "with", "this", "that", "ให้", "แล้ว"
 
 
 def keywords(text: str) -> list[str]:
-    words = re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}|[\u0E00-\u0E7F]{4,}", text)
+    words = re.findall(r"[A-Za-z_][A-Za-z0-9_.\-]{1,}|[\u0E00-\u0E7F]{4,}", text)
     out = []
     for w in words:
         if w.lower() in STOP or w in out:
@@ -196,7 +198,10 @@ def find_refs(root: Path, words: list[str], limit: int = 15) -> list[tuple[str, 
             text = f.read_text(encoding="utf-8", errors="ignore")
         except Exception:  # noqa: BLE001
             continue
-        score = sum(text.count(w) for w in words)
+        low = text.lower()
+        score = sum(low.count(w.lower()) for w in words)
+        if f.name.lower() in [w.lower() for w in words]:   # ชื่อไฟล์ตรงกับงาน
+            score += 10
         if score:
             hits[str(f.relative_to(root))] = score
     ranked = sorted(hits.items(), key=lambda kv: -kv[1])
@@ -441,6 +446,82 @@ def cmd_review(args) -> int:
     return 1 if warnings and not args.warn else 0
 
 
+
+# ─────────────────────────── auto ───────────────────────────
+def auto_task(root: Path) -> str:
+    tf = root / ".agent" / "TASK.md"
+    if tf.exists():
+        body = tf.read_text(encoding="utf-8", errors="ignore")
+        body = body.split("## วิธีทำงาน")[0]
+        body = re.sub(r"(?s)^#.*?\n", "", body, count=1)
+        body = re.sub(r"<!--.*?-->", "", body, flags=re.S).strip()
+        if body:
+            return " ".join(body.split())
+    return ""
+
+
+def suggest_focus(root: Path, info: dict) -> list[str]:
+    """เดาว่าควรเริ่มตรงไหน โดยดูจากสภาพจริง (ไม่เดาสุ่ม)"""
+    out: list[str] = []
+    for rel in (".agent/TASK.md",):
+        if not (root / rel).exists():
+            out.append("ยังไม่มี `.agent/TASK.md` → ใช้ `go.sh \"งาน: ...\"` ตั้งงานก่อน")
+    if not info["commands"]:
+        out.append("ไม่พบ lint/test → ควรเพิ่มอย่างน้อย 1 อย่าง (หรือใช้ `code.py check --syntax-only`)")
+    langs = info["languages"]
+    if not langs:
+        out.append("แทบไม่พบไฟล์โค้ด → ยืนยันว่าอยู่ถูกโฟลเดอร์")
+    if (root / "README.md").exists():
+        readme = (root / "README.md").read_text(encoding="utf-8", errors="ignore")
+        if len(readme) < 200:
+            out.append("`README.md` สั้นมาก — เติมวิธีใช้/คำสั่งให้ครบ")
+    for name in ("TODO.md", "NOTES.md"):
+        if (root / name).exists():
+            out.append(f"มี `{name}` — ตรวจว่างานในนั้นยังค้างอยู่ไหม")
+    return out
+
+
+def cmd_auto(args) -> int:
+    root = project_root()
+    info = detect(root)
+    task = " ".join(args.task or []).strip() or auto_task(root)
+    words = keywords(task) if task else []
+    refs = find_refs(root, words) if words else []
+    focus = suggest_focus(root, info)
+
+    lines = ["# AUTO — สรุปสภาพโปรเจกต์ + แผนลงมือ", ""]
+    lines += [f"โปรเจกต์: `{root}`",
+              "ภาษา: " + (", ".join(f"{k} ({v})" for k, v in sorted(info['languages'].items(), key=lambda kv: -kv[1])[:5]) or "-"),
+              f"ไฟล์โค้ด: {info['files']}",
+              "", "## งาน"]
+    lines.append(f"- {task}" if task else "- (ยังไม่ได้ตั้งงาน — ใช้ `go.sh \"งาน: ...\"` หรือ `code.py auto \"งาน\"`)")
+    lines += ["", "## ไฟล์ที่น่าจะเกี่ยว"]
+    lines += [f"- `{p}` ({n} ครั้ง)" for p, n in refs] or ["- (ไม่พบคำค้น — เริ่มจากอ่านโครงสร้าง)"]
+    lines += ["", "## สิ่งที่ควรทำต่อ (จากสภาพจริง)"]
+    lines += [f"- {f}" for f in focus] or ["- สภาพเรียบร้อย ไม่มีอะไรค้างชัดเจน"]
+    lines += ["", "## คำสั่งตรวจ"]
+    if info["commands"]:
+        lines += [f"- `{c}`" for _, c in info["commands"]]
+    lines += ["- `python3 .agents/skills/kuroya/code.py check --syntax-only` (สำรอง)",
+              "", "## ขั้นตอน"]
+    lines += ["1. อ่านไฟล์ในรายการข้างบนจริง แล้วระบุจุดที่ต้องแก้เป็นบรรทัด",
+              "2. แก้ให้น้อยที่สุด เฉพาะไฟล์ในขอบเขต",
+              "3. รันคำสั่งตรวจข้างบนให้ผ่าน",
+              "4. `python3 .agents/skills/kuroya/code.py review` ต้องไม่มี ⚠️",
+              "5. ส่งกลับ `git diff > /tmp/change.patch` (ห้าม push)"]
+
+    (root / ".agent").mkdir(exist_ok=True)
+    (root / ".agent" / "PLAN.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if args.json:
+        print(json.dumps({"status": "ok", "plan": ".agent/PLAN.md", "task": task,
+                          "refs": refs, "focus": focus, "commands": [c for _, c in info["commands"]]},
+                         ensure_ascii=False))
+        return 0
+    print("\n".join(lines))
+    print("\n📌 แผนอยู่ที่ .agent/PLAN.md")
+    return 0
+
+
 # ─────────────────────────── main ───────────────────────────
 def main() -> int:
     argv = sys.argv[1:]
@@ -467,9 +548,13 @@ def main() -> int:
     p_rev.add_argument("--warn", action="store_true", help="เตือนแต่ไม่ทำให้ exit ไม่เป็น 0")
 
     ap.add_argument("--json", action="store_true", help="ผลลัพธ์แบบ JSON")
+    p_auto = sub.add_parser("auto", help="ทำทุกขั้นเอง: scan + งาน + หาไฟล์ + แผน → .agent/PLAN.md")
+    p_auto.add_argument("task", nargs="*", help="งาน (ไม่ใส่ = อ่าน .agent/TASK.md)")
+
     args = ap.parse_args(argv)
     args.json = json_flag or args.json
-    fn = {"scan": cmd_scan, "plan": cmd_plan, "check": cmd_check, "review": cmd_review}[args.cmd]
+    fn = {"scan": cmd_scan, "plan": cmd_plan, "check": cmd_check,
+          "review": cmd_review, "auto": cmd_auto}[args.cmd]
     return fn(args)
 
 

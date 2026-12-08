@@ -26,9 +26,14 @@ if [ -n "$TASK" ]; then
   echo "📌 ตั้งงานไว้ที่ .agent/TASK.md → $TASK"
 fi
 
+PY2="$(command -v python3 || command -v python || true)"
+# วิเคราะห์งานให้เลย ไม่ต้องรอสั่งซ้ำ (scan + หาไฟล์ + แผน → .agent/PLAN.md)
+if [ -n "$PY2" ]; then "$PY2" "$DIR/code.py" auto "$TASK" >/dev/null 2>&1 || true; fi
+
 echo
 echo "════ พร้อมทำงาน ════"
 echo "  project: $ROOT"
 echo "  งาน    : ${TASK:-'(ดู .agent/TASK.md)'}"
+[ -f .agent/PLAN.md ] && echo "  แผน    : .agent/PLAN.md (Files + ขั้นตอน + คำสั่งตรวจ พร้อมแล้ว)"
 echo
-echo "สั่ง agent: \"อ่าน .agent/TASK.md และ .agents/skills/kuroya/SKILL.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)\""
+echo "ลงมือได้เลย — agent อ่าน .agent/TASK.md + .agent/PLAN.md แล้วทำจนจบ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"

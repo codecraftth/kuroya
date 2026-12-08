@@ -88,9 +88,7 @@ else
 fi
 
 if [ "$SANDBOX" = "0" ] && [ ! -f .agent/TASK.md ]; then
-  mkdir -p .agent
-  printf '# งานที่ต้องทำ\n\n<!-- เขียนงานตรงนี้ -->\n\n## วิธีทำงาน\n- อ่าน .agents/skills/kuroya/SKILL.md\n- ห้าม push — ส่งกลับเป็น git diff\n' > .agent/TASK.md
-  pass "สร้าง .agent/TASK.md (เทมเพลต)"
+  printf '  (ยังไม่มี .agent/TASK.md — สร้างให้ตอนคุณสั่งงานด้วย go.sh "งาน: ...")\n'
 fi
 
 STATUS="ready"; [ "$FAILED" -ne 0 ] && STATUS="failed"
@@ -99,11 +97,17 @@ if [ "$JSON" -eq 1 ]; then
 else
   printf '\n%s════ พร้อมใช้งาน ════%s\n' "$BOLD" "$RST"
   printf '  project: %s\n' "${TOP:-$ROOT}"
-  printf '  งาน    : .agent/TASK.md\n'
-  printf '\n  %sไม่ต้องพิมพ์คำสั่งเพิ่ม — บอก agent ว่า:%s\n' "$GRN" "$RST"
-  printf '    "อ่าน .agent/TASK.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"\n'
-  printf '\n  ตั้งงานใหม่: bash .agents/skills/%s/go.sh "งาน: ..."\n' "$SKILL_NAME"
-  printf '  เขียนโค้ด  : python3 .agents/skills/%s/code.py scan | plan "..." | check | review\n' "$SKILL_NAME"
+  if [ -s .agent/TASK.md ] && ! grep -q 'เขียนงานตรงนี้' .agent/TASK.md 2>/dev/null; then
+    printf '  งาน    : .agent/TASK.md (มีงานแล้ว)\n'
+    printf '\n  %sสั่ง agent ต่อได้เลย:%s\n' "$GRN" "$RST"
+    printf '    "อ่าน .agent/TASK.md แล้วลงมือทำจนจบ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"\n'
+  else
+    printf '  งาน    : (ยังไม่มี)\n'
+    printf '\n  %sขั้นต่อไป — เลือกอย่างใดอย่างหนึ่ง (ไม่ต้องถามกลับว่าเอาแบบไหน):%s\n' "$GRN" "$RST"
+    printf '    ตั้งงานแล้วให้ลงมือเลย: bash .agents/skills/%s/go.sh "งาน: <งานที่ต้องการ>"\n' "$SKILL_NAME"
+    printf '    ให้ agent สำรวจ+เสนอแนะ: bash .agents/skills/%s/go.sh "สำรวจโปรเจกต์ สรุปสิ่งที่ควรปรับ แล้วเสนอแผน"\n' "$SKILL_NAME"
+  fi
+  printf '\n  หรือใช้เอง: python3 .agents/skills/%s/code.py auto | check | review\n' "$SKILL_NAME"
 fi
 [ "${SANDBOX:-0}" = "1" ] && rm -rf "$WORK"
 [ "$FAILED" -eq 0 ] && exit 0 || exit 1

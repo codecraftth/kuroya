@@ -10,13 +10,15 @@ bash .agents/skills/kuroya/demo.sh
 ตรวจเครื่องมือ → ทดสอบความจำ → ทดสอบ code.py → สร้าง `.agent/TASK.md`
 `--json` = ผลลัพธ์เครื่องอ่าน · `--keep` = เก็บไฟล์ทดสอบไว้
 
-## 1) ตั้งงาน
+## 1) ตั้งงาน (วางแผนให้ทันที ไม่ต้องสั่งซ้ำ)
 ```bash
 bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
 ```
+เขียน `.agent/TASK.md` + วิเคราะห์โปรเจกต์ + หาไฟล์ที่เกี่ยว + เขียน `.agent/PLAN.md` ให้เลย
 
 ## 2) ทำงานกับโค้ด (scan → plan → edit → check → review)
 ```bash
+python3 .agents/skills/kuroya/code.py auto            # ทำทุกขั้นเอง: scan + งาน + ไฟล์ + แผน
 python3 .agents/skills/kuroya/code.py scan
 python3 .agents/skills/kuroya/code.py plan
 python3 .agents/skills/kuroya/code.py check

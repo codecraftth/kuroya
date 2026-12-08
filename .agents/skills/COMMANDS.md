@@ -7,7 +7,7 @@ git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuro
 
 ## ตั้งงาน + ทำงานกับโค้ด (ชุดเดียว)
 ```bash
-bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>" && python3 .agents/skills/kuroya/code.py scan && python3 .agents/skills/kuroya/code.py plan
+bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
 ```
 
 ## ตรวจก่อนส่งงาน (ชุดเดียว)
@@ -26,6 +26,7 @@ mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/kuroya /path/to
 | ติดตั้ง/ตรวจ/ทดสอบ/สร้าง TASK | `bash .agents/skills/kuroya/demo.sh` |
 | ตรวจอย่างเดียว | `bash .agents/skills/kuroya/install.sh` |
 | ตั้งงาน | `bash .agents/skills/kuroya/go.sh "งาน: ..."` |
+| ทำทุกขั้นเอง (scan+แผน) | `python3 .agents/skills/kuroya/code.py auto` |
 | ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
 | วางแผน (+หาไฟล์ที่เกี่ยว) | `python3 .agents/skills/kuroya/code.py plan` |
 | รัน lint/test | `python3 .agents/skills/kuroya/code.py check` |
