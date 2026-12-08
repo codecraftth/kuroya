@@ -24,3 +24,4 @@
 - 2026-12-08T03:56 UTC — learn [command] คำสั่งบรรทัดเดียวทั้งหมดอยู่ที่ .agents/skills/codecraft/ONE-LINER.md และ bootstrap ที่ .agents/skills/codecraft/install.sh (bash install.sh หลังโคลน) — ใช้ git clone -b arena/57222170-kuroya (id #22)
 - 2026-12-08T03:58 UTC — learn [command] คำสั่งรวมทีเดียว: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/codecraft/go.sh "งาน: ..." → ติดตั้ง+ตรวจ+สร้าง .agents/TASK.md (id #23)
 - 2026-12-08T04:01 UTC — learn [command] demo.sh = คำสั่งเดียวจบ ติดตั้ง+เทส+สาธิตเพิ่มเมนู+bump+ย้อนกลับเอง (bash .agents/skills/codecraft/demo.sh, --keep เพื่อเก็บผล) ทดสอบผ่านทุกข้อ (id #24)
+- 2026-12-08T04:04 UTC — learn [fact] demo.sh ทดสอบผ่านในแชทอื่น (HEAD de7ba94): 4/4 ระยะเขียว, เพิ่มเมนู+EN, bump demo-progress-card-v125 แล้วย้อนกลับ, git status สะอาด, check_links/bump_version --check ผ่านหลังย้อน (id #25)

@@ -316,8 +316,21 @@
       "created": "2026-12-08T04:01 UTC",
       "updated": "2026-12-08T04:01 UTC",
       "hits": 1
+    },
+    {
+      "id": 25,
+      "tag": "fact",
+      "text": "demo.sh ทดสอบผ่านในแชทอื่น (HEAD de7ba94): 4/4 ระยะเขียว, เพิ่มเมนู+EN, bump demo-progress-card-v125 แล้วย้อนกลับ, git status สะอาด, check_links/bump_version --check ผ่านหลังย้อน",
+      "keys": [
+        "demo",
+        "verified"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:04 UTC",
+      "updated": "2026-12-08T04:04 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 25,
+  "next_id": 26,
   "sessions": []
 }

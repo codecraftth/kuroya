@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:01 UTC · facts: 24 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:04 UTC · facts: 25 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `b9a3a83 docs(skill): ONE-LINER เพิ่มคำสั่งรวมทีเดียว (clone + go.sh + task)`
+- commit ล่าสุด: `de7ba94 feat(skill): demo.sh — ติดตั้ง+เทส+สาธิต+ย้อนกลับ ในคำสั่งเดียว`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -51,4 +51,5 @@
 - **#13** ชุดสกิลแจกได้ที่ distribute/codecraft-skill.zip (สร้างใหม่ด้วย scripts/distribute_skill.py) วางทับที่ root repo ปลายทางแล้วสั่ง agent อ่าน AGENTS.md + agent_memory.py brief `[skill, zip, distribute]` _(อัปเดต 2026-12-08)_
 - **#15** ชุดสกิลแจกจ่ายผ่าน Google Drive แล้ว: https://drive.google.com/file/d/1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ/view (codecraft-skill.zip, public link, 30 KB) — สร้างใหม่ได้ด้วย scripts/distribute_skill.py แล้ว upload ทับ `[drive, zip, distribute]` _(อัปเดต 2026-12-08)_
 - **#17** ลิงก์ล่าสุดของ codecraft-skill.zip (v2 มี COMMAND.md): https://drive.google.com/file/d/1qx-KXh1PgET8InBqzgNuIZZQC9BwlM2x/view — ลิงก์เก่า 1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ คือ v1 (ไม่มี COMMAND.md) `[drive, zip]` _(อัปเดต 2026-12-08)_
+- **#25** demo.sh ทดสอบผ่านในแชทอื่น (HEAD de7ba94): 4/4 ระยะเขียว, เพิ่มเมนู+EN, bump demo-progress-card-v125 แล้วย้อนกลับ, git status สะอาด, check_links/bump_version --check ผ่านหลังย้อน `[demo, verified]` _(อัปเดต 2026-12-08)_
 
