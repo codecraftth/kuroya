@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# onestep — ทดสอบสกิลทั้งวงจร: install → task/plan → check → review → done (ในโฟลเดอร์ชั่วคราว)
-#   bash .agents/skills/onestep/demo.sh [--json]
+# ─────────────────────────────────────────────────────────────
+# onestep / demo.sh — "ทดสอบสกิลทั้งวงจร" ในโฟลเดอร์ชั่วคราว (ไม่แตะโปรเจกต์จริง)
+# 1/3 ตรวจความพร้อม (install) · 2/3 task→plan→check→done→ความจำ · 3/3 รับงานแบบคำสั่งเดียว
+# ใช้เมื่อ: อยากยืนยันว่าสกิลทำงานครบก่อนเริ่มงานจริง
+#   bash .agents/skills/onestep/demo.sh [--json] [--help]
+# exit 0 = ทุกอย่างผ่าน
+# ─────────────────────────────────────────────────────────────
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"

@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """onestep — สกิลทำงานเองจนจบ: รับงาน → วางแผน → ตรวจ → รายงาน (คำสั่งเดียว)
 
+ไฟล์นี้คือ "สมอง" ของสกิล: ไม่มี dependency ภายนอก ใช้ python3 มาตรฐานเท่านั้น
+เก็บสถานะ/ความจำไว้ที่ .onestep/ ในโปรเจกต์ที่เรียกใช้ (ไม่ปนข้ามโปรเจกต์)
+
     python3 .agents/skills/onestep/onestep.py <คำสั่ง>
 
-คำสั่ง:
-    task "งาน"        ตั้งงาน → .onestep/TASK.md
-    plan             วิเคราะห์โปรเจกต์ + หาไฟล์ที่เกี่ยว → .onestep/PLAN.md
-    check            รัน lint/test/typecheck ที่ตรวจพบ (หรือตรวจ syntax ให้)
-    review           ตรวจ diff ก่อนส่งงาน
-    done             check + review + เขียน .onestep/REPORT.md แล้วสรุปผล
-    brief            สรุปสถานะสั้น ๆ (ใช้ในแชท)
-    remember "..."   จำข้อความลง .onestep/memory.json
-    recall <คำ>      ค้นความจำ
+คำสั่ง (ตัวไหนใช้เมื่อไหร่ ดูคอมเมนต์บรรทัดถัดไป):
+    task "งาน"        ตั้งงาน/แก้ไขงาน → .onestep/TASK.md (ทางเข้าหลัก)
+    plan             วิเคราะห์โปรเจกต์ + หาไฟล์ที่เกี่ยว + ขั้นตอน → .onestep/PLAN.md
+    check            รัน lint/test/typecheck ที่ตรวจพบ (ไม่มีก็ตรวจ syntax ให้)
+    review           ตรวจ diff ก่อนส่ง: debug code / ไฟล์นอกขอบเขต / ไฟล์เปลี่ยนเยอะ
+    done             check + review + patch + .onestep/REPORT.md (ปิดงาน)
+    brief            สถานะสั้น: งานปัจจุบัน · งานค้าง · ทำล่าสุด (เริ่ม session ควรรันก่อน)
+    memory           สรุปความจำตาม tag + ที่อยู่ไฟล์
+    remember "..."   จำข้อความเอง (--tag fact|convention|gotcha|decision|command|todo|action)
+    recall [คำ]      ค้นความจำ (--tag action = ดูสิ่งที่ตัวเองทำไป)
+    todos            งานค้าง
+    forget <id>      ลบความจำรายการนั้น
 
 ทุกคำสั่งรับ --json
 """
@@ -150,7 +156,8 @@ def read_task(r: Path) -> str:
     if not p.exists():
         return ""
     body = p.read_text(encoding="utf-8", errors="ignore").split("---")[0]
-    body = re.sub(r"(?s)^#.*?\n", "", body, count=1)
+    body = re.sub(r"(?s)^<!--.*?-->", "", body)          # คอมเมนต์หัวไฟล์
+    body = re.sub(r"(?m)^#.*$", "", body)                # หัวข้อ markdown
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     return " ".join(body.split())
 
@@ -205,8 +212,13 @@ def cmd_task(a) -> int:
         return 2
     d = sdir(r)
     (d / "TASK.md").write_text(
+        "<!--\n"
+        "  ไฟล์นี้คือ \"งาน\" ที่ onestep สร้างให้ — agent อ่านไฟล์นี้แล้วลงมือทำทันที\n"
+        "  ไม่ต้องถามกลับว่าคืออะไร/ทำอะไรต่อ\n"
+        "  วิธีใช้: แก้ข้อความใต้หัวข้อ \"# งาน\" แล้วรัน onestep.py plan / check / done\n"
+        "-->\n"
         f"# งาน\n\n{text}\n\n---\n\n"
-        "## กติกา\n"
+        "## กติกา (อ่านแล้วทำตาม ไม่ต้องถาม)\n"
         "- อ่านไฟล์จริงก่อนแก้ เปลี่ยนให้น้อยที่สุด\n"
         "- ห้ามแตะไฟล์นอกขอบเขต\n"
         "- ทำจนจบ แล้วรายงาน: แก้อะไร/ไฟล์ไหน · ทดสอบอะไรผ่าน · patch อยู่ไหน · อะไรยังไม่ได้ทำ\n",
@@ -232,7 +244,8 @@ def build_plan(r: Path, task: str) -> tuple[str, list, dict]:
     info = detect(r)
     words = kw(task) if task else []
     refs = find_refs(r, words) if words else []
-    lines = ["# แผนงาน", "", f"โปรเจกต์: `{r}`",
+    lines = ["<!-- แผนงานที่ onestep สร้างอัตโนมัติ: บอกว่าไฟล์ไหนเกี่ยว ขั้นตอนคืออะไร และใช้คำสั่งไหนตรวจ — ใช้แล้วไม่ต้องถาม agent ว่าต่อไปทำอะไร -->",
+             "", "# แผนงาน", "", f"โปรเจกต์: `{r}`",
              "ภาษา: " + (", ".join(f"{k} ({v})" for k, v in sorted(info['languages'].items(), key=lambda kv: -kv[1])[:5]) or "-"),
              f"ไฟล์โค้ด: {info['files']}", "", "## งาน", f"- {task or '(ยังไม่ได้ตั้งงาน)'}",
              "", "## ไฟล์ที่น่าจะเกี่ยว"]
@@ -642,27 +655,38 @@ def main() -> int:
     jf = "--json" in argv
     bf = "--brief" in argv
     argv = [x for x in argv if x not in ("--json", "--brief")]
-    ap = argparse.ArgumentParser(prog="onestep.py")
-    ap.add_argument("--json", action="store_true")
+    ap = argparse.ArgumentParser(
+        prog="onestep.py",
+        description="onestep — ทำงานเองจนจบ: task → plan → แก้ → check → review → done",
+        epilog=("คำสั่ง: task=ตั้งงาน · plan=แผน+ไฟล์ที่เกี่ยว · check=ตรวจ lint/test/syntax · "
+                "review=ตรวจ diff · done=ปิดงาน+patch+report · brief=สถานะ · "
+                "memory/remember/recall/todos/forget=ความจำ · --brief=ผลสั้น · --json=ผลเครื่องอ่าน"))
+    ap.add_argument("--json", action="store_true", help="ผลลัพธ์แบบเครื่องอ่าน (JSON)")
     ap.add_argument("--brief", action="store_true", help="ผลลัพธ์สั้นบรรทัดเดียว")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("task"); p.add_argument("text", nargs="*")
-    p = sub.add_parser("plan"); p.add_argument("text", nargs="*")
-    p = sub.add_parser("check")
-    p.add_argument("--only", default="")
-    p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--syntax-only", action="store_true")
-    p = sub.add_parser("review"); p.add_argument("--only", nargs="*", default=[])
-    sub.add_parser("done")
-    sub.add_parser("brief")
-    p = sub.add_parser("remember"); p.add_argument("text", nargs="*")
+    p = sub.add_parser("task", help="ตั้งงาน/แก้ไขงาน → .onestep/TASK.md")
+    p.add_argument("text", nargs="*", help="ข้อความงาน (ไม่ใส่ = อ่านจาก TASK.md เดิม)")
+    p = sub.add_parser("plan", help="วิเคราะห์โปรเจกต์ + ไฟล์ที่เกี่ยว + ขั้นตอน → .onestep/PLAN.md")
+    p.add_argument("text", nargs="*", help="ข้อความงาน (ไม่ใส่ = อ่านจาก TASK.md)")
+    p = sub.add_parser("check", help="รัน lint/test/typecheck ที่ตรวจพบ (ไม่มีก็ตรวจ syntax)")
+    p.add_argument("--only", default="", help="รันเฉพาะคำสั่งที่มีคำนี้")
+    p.add_argument("--dry-run", action="store_true", help="แสดงว่าจะรันอะไร")
+    p.add_argument("--syntax-only", action="store_true", help="ตรวจ syntax เท่านั้น")
+    p = sub.add_parser("review", help="ตรวจ diff ก่อนส่งงาน")
+    p.add_argument("--only", nargs="*", default=[], help="จำกัดขอบเขต เช่น src/ docs/")
+    sub.add_parser("done", help="ปิดงาน: check + review + patch + REPORT.md")
+    sub.add_parser("brief", help="สถานะสั้น: งานปัจจุบัน + งานค้าง + ทำล่าสุด")
+    p = sub.add_parser("remember", help="จำข้อความเอง")
+    p.add_argument("text", nargs="*", help="ข้อความที่ต้องการจำ")
     p.add_argument("--tag", default="fact", choices=list(TAGS))
-    p = sub.add_parser("recall"); p.add_argument("query", nargs="*")
+    p = sub.add_parser("recall", help="ค้นความจำ")
+    p.add_argument("query", nargs="*", help="คำค้น (ไม่ใส่ = ทั้งหมด)")
     p.add_argument("--tag", default=""); p.add_argument("--limit", type=int, default=10)
-    sub.add_parser("memory")
-    sub.add_parser("todos")
-    p = sub.add_parser("forget"); p.add_argument("id", type=int)
+    sub.add_parser("memory", help="สรุปความจำตาม tag + ที่อยู่ไฟล์")
+    sub.add_parser("todos", help="งานค้าง (todo)")
+    p = sub.add_parser("forget", help="ลบความจำรายการนั้น")
+    p.add_argument("id", type=int, help="id ของรายการ (ดูจาก recall)")
 
     a = ap.parse_args(argv)
     a.json = jf or a.json

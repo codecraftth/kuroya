@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# onestep — รับงานแล้วตอบ "✅ พร้อมทำงาน" ทันที (ไม่ถามกลับ) พร้อมเข้าโหมดทำจนจบ
+# ─────────────────────────────────────────────────────────────
+# onestep / onestep.sh — "รับงาน" แล้วตอบ พร้อมทำงาน ทันที (ไม่ถามกลับ)
+# ทำอะไร: เขียน .onestep/TASK.md → วิเคราะห์โปรเจกต์ → .onestep/PLAN.md → พิมพ์ไฟล์ที่เกี่ยว + คำสั่งตรวจ
+# ใช้เมื่อ: ต้องการเริ่มงานใหม่ 1 งาน (ทางเข้าหลักของสกิลนี้)
 #   bash .agents/skills/onestep/onestep.sh "งาน: ..."
 #   echo "งาน..." | bash .agents/skills/onestep/onestep.sh
 #   bash .agents/skills/onestep/onestep.sh --brief "งาน: ..."     # บรรทัดเดียว

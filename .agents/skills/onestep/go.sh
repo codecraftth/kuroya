@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# onestep — รับงานแล้วตอบ "✅ พร้อมทำงาน" ทันที (ไม่ถามกลับ) พร้อมเข้าโหมดทำจนจบ
-#   bash .agents/skills/onestep/go.sh "งาน: ..."     (เหมือน onestep.sh ทุกอย่าง)
+# ─────────────────────────────────────────────────────────────
+# onestep / go.sh — เหมือน onestep.sh ทุกอย่าง (ชื่อเดิมสำหรับคนที่พิมพ์ go.sh เคยชิน)
+#   bash .agents/skills/onestep/go.sh "งาน: ..."
 #   echo "งาน..." | bash .agents/skills/onestep/onestep.sh
 #   bash .agents/skills/onestep/onestep.sh --brief "งาน: ..."     # บรรทัดเดียว
 #   bash .agents/skills/onestep/onestep.sh --json  "งาน: ..."

@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# onestep — อัปเดตสกิลให้เป็นเวอร์ชันล่าสุดจาก repo แล้ว "หยุดทันที" (ไม่เริ่มงาน ไม่ถามอะไร)
+# ─────────────────────────────────────────────────────────────
+# onestep / sync.sh — "อัปเดตสกิล" เป็นเวอร์ชันล่าสุดจาก branch แล้วหยุดทันที
+# ไม่เริ่มงาน · ไม่แตะ .onestep ของผู้ใช้ · อัปเดตเฉพาะไฟล์ที่ต่าง (sparse checkout)
+# ใช้เมื่อ: อยากได้เวอร์ชันใหม่ของสกิล โดยไม่กระทบงาน/ความจำเดิม
+# สถานะที่คืน: updated · up-to-date · update-available · offline · not-found
 #   bash .agents/skills/onestep/sync.sh            # อัปเดตแล้วจบ
 #   bash .agents/skills/onestep/sync.sh --check    # ดูว่ามีของใหม่ไหม (ไม่แก้อะไร)
 #   bash .agents/skills/onestep/sync.sh --json
