@@ -13,17 +13,17 @@
 ```bash
 git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya \
   && cd kuroya \
-  && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . \
+  && unzip -o .agents/skills/kuroya/codecraft-skill.zip -d . \
   && python3 scripts/agent_memory.py brief \
   && python3 scripts/check_links.py
 ```
 
 > ⚠️ **ต้องมี `-b arena/57222170-kuroya`** — branch `main` ยังไม่มีชุดสกิล
 > (ไฟล์อยู่บน branch ที่ทำงานอยู่) ถ้าโคลน `main` จะเจอ error
-> `.agents/skills/codecraft/codecraft-skill.zip: No such file`
+> `.agents/skills/kuroya/codecraft-skill.zip: No such file`
 >
 > ถ้า clone ด้วย branch แล้วแต่ยังไม่เจอไฟล์ ให้ตรวจว่าอยู่ branch ถูก:
-> `git branch --show-current && ls .agents/skills/codecraft/`
+> `git branch --show-current && ls .agents/skills/kuroya/`
 
 หมายเหตุ 3 ข้อ (บอก agent ไปด้วยได้เลย):
 - ใช้ path **relative** (`./kuroya`) ไม่ใช่ `~` — บาง workspace ไม่มี home dir จริง
@@ -34,10 +34,10 @@ git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuro
 
 ## แบบ 1 — มี repo อยู่แล้ว (เร็วสุด, ไม่ต้องโหลดอะไร)
 
-ชุดสกิลถูก commit ไว้ใน repo นี้แล้วที่ `.agents/skills/codecraft/codecraft-skill.zip`
+ชุดสกิลถูก commit ไว้ใน repo นี้แล้วที่ `.agents/skills/kuroya/codecraft-skill.zip`
 
 ```bash
-cd ~/kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief
+cd ~/kuroya && unzip -o .agents/skills/kuroya/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief
 ```
 
 เปลี่ยน `~/kuroya` เป็นที่อยู่ repo จริงของคุณ
@@ -47,7 +47,7 @@ cd ~/kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && pyt
 ## แบบ 2 — ยังไม่มี repo (โคลน + ติดตั้ง รวดเดียว)
 
 ```bash
-git clone --depth 1 https://github.com/codecraftth/kuroya.git ~/kuroya && cd ~/kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief
+git clone --depth 1 https://github.com/codecraftth/kuroya.git ~/kuroya && cd ~/kuroya && unzip -o .agents/skills/kuroya/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief
 ```
 
 ---
@@ -84,7 +84,7 @@ python scripts\agent_memory.py brief
 
 ```bash
 pkg install -y python git unzip
-git clone --depth 1 https://github.com/codecraftth/kuroya.git ~/kuroya && cd ~/kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief
+git clone --depth 1 https://github.com/codecraftth/kuroya.git ~/kuroya && cd ~/kuroya && unzip -o .agents/skills/kuroya/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief
 ```
 
 ---
@@ -93,7 +93,7 @@ git clone --depth 1 https://github.com/codecraftth/kuroya.git ~/kuroya && cd ~/k
 
 ```text
 ติดตั้งชุดสกิลเรียบร้อยแล้ว (unzip ไว้ที่ root repo)
-ตอนนี้ให้: (a) อ่าน AGENTS.md และ .agents/skills/codecraft/SKILL.md
+ตอนนี้ให้: (a) อ่าน AGENTS.md และ .agents/skills/kuroya/SKILL.md
 (b) รัน python3 scripts/agent_memory.py brief
 (c) รายงาน cache/manifest ปัจจุบัน, gotcha, todo — ห้ามแก้โค้ดก่อนรายงาน
 ```
