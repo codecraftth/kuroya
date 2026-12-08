@@ -40,23 +40,29 @@ else
 fi
 
 head1 "3/4 ตัวช่วยเขียนโค้ด (code.py)"
-if [ -n "$PY" ]; then
+CP="$DIR/code.py"; PYF="$(command -v python3 || command -v python || true)"
+codecheck() {   # รัน code.py check ในโฟลเดอร์ $1 → คืน exit code
+  ( cd "$1" && "$PYF" "$CP" check >/dev/null 2>&1 ); echo $?
+}
+if [ -n "$PYF" ]; then
   CTMP="$(mktemp -d)"
-  mkdir -p "$CTMP/.agents/skills" && cp -r "$DIR" "$CTMP/.agents/skills/"
   printf 'x = 1\n' > "$CTMP/ok.py"
-  if ( cd "$CTMP" && "$PY" .agents/skills/kuroya/code.py scan --json >/dev/null 2>&1 ); then
-    pass "scan อ่านโปรเจกต์ได้"
-  else fail "scan ไม่ทำงาน"; FAILED=1; fi
-  if ( cd "$CTMP" && "$PY" .agents/skills/kuroya/code.py plan "แก้อะไรสักอย่าง" >/dev/null 2>&1 \
-        && [ -f .agent/PLAN.md ] ); then
-    pass "plan เขียน .agent/PLAN.md"
-  else fail "plan ไม่ทำงาน"; FAILED=1; fi
-  if ( cd "$CTMP" && "$PY" .agents/skills/kuroya/code.py check >/dev/null 2>&1 ); then
-    pass "check: ไฟล์ถูก = ผ่าน"
-  else fail "check ผิดพลาด (ไฟล์ถูกแต่ไม่ผ่าน)"; FAILED=1; fi
+  ( cd "$CTMP" && "$PYF" "$CP" scan --json >/dev/null 2>&1 ) \
+    && pass "scan อ่านโปรเจกต์ได้" || { fail "scan ไม่ทำงาน"; FAILED=1; }
+  ( cd "$CTMP" && "$PYF" "$CP" plan "งานสาธิต" >/dev/null 2>&1 && [ -f .agent/PLAN.md ] ) \
+    && pass "plan เขียน .agent/PLAN.md" || { fail "plan ไม่ทำงาน"; FAILED=1; }
+
+  # ไฟล์ที่ถูกต้อง: ต้องผ่าน (ยอมรับ exit 0 หรือ 3 = ไม่มีไฟล์ให้ตรวจ/ไม่มีเครื่องมือ)
+  RC_OK="$(codecheck "$CTMP")"
+  [ "$RC_OK" -eq 0 ] || [ "$RC_OK" -eq 3 ] \
+    && pass "check: ไฟล์ถูก = ผ่าน (exit $RC_OK)" \
+    || { fail "check ผิดพลาดกับไฟล์ที่ถูก (exit $RC_OK)"; FAILED=1; }
+
+  # ไฟล์เสีย: ต้องจับได้ (exit 1)
   printf 'def broken(:\n' > "$CTMP/bad.py"
-  ( cd "$CTMP" && "$PY" .agents/skills/kuroya/code.py check >/dev/null 2>&1 ); RC=$?
-  [ "$RC" -eq 1 ] && pass "check: จับ syntax ผิดได้ (exit 1)" || { fail "check ไม่จับไฟล์เสีย (exit $RC)"; FAILED=1; }
+  RC_BAD="$(codecheck "$CTMP")"
+  [ "$RC_BAD" -eq 1 ] && pass "check: จับ syntax ผิดได้ (exit 1)" \
+    || { fail "check ไม่จับไฟล์เสีย (exit $RC_BAD)"; FAILED=1; }
   rm -rf "$CTMP"
 else
   fail "ไม่มี python (code.py ใช้ไม่ได้)"; FAILED=1

@@ -433,8 +433,22 @@
       "created": "2026-12-08T04:31 UTC",
       "updated": "2026-12-08T04:31 UTC",
       "hits": 1
+    },
+    {
+      "id": 34,
+      "tag": "gotcha",
+      "text": "demo.sh เคย fail ที่ code.py check เพราะ test สร้างเฉพาะ ok.py ใน mktemp (ไม่มี git) → code.py check เดิมคืน 0 เงียบ ๆ เมื่อไม่มีไฟล์; แก้เป็น: check fallback ตรวจไฟล์ mtime 15 นาที, demo ยอมรับ exit 0 หรือ 3 (ไม่มีไฟล์/ไม่มีเครื่องมือ) และใช้ path ของ code.py จริง ไม่ก็อปสกิลทั้งโฟลเดอร์",
+      "keys": [
+        "demo",
+        "code.py",
+        "check"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:47 UTC",
+      "updated": "2026-12-08T04:47 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 34,
+  "next_id": 35,
   "sessions": []
 }
