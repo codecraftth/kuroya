@@ -394,8 +394,21 @@
       "created": "2026-12-08T04:25 UTC",
       "updated": "2026-12-08T04:25 UTC",
       "hits": 2
+    },
+    {
+      "id": 31,
+      "tag": "fact",
+      "text": "สกิล kuroya = workspace skill ล้วน ไม่ผูกกับเว็บ: install ตรวจ git/python/ไฟล์กลาง/พื้นที่, demo เทส py_compile+memory+shell syntax + สาธิตเขียนไฟล์ชั่วคราว, ไม่มีคำว่า cache/manifest/เมนู แล้ว",
+      "keys": [
+        "skill",
+        "kuroya"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:26 UTC",
+      "updated": "2026-12-08T04:26 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 31,
+  "next_id": 32,
   "sessions": []
 }

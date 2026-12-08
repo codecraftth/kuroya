@@ -31,3 +31,4 @@
 - 2026-12-08T04:22 UTC — learn [fact] สกิลเปลี่ยนชื่อเป็น kuroya แล้ว: .agents/skills/kuroya/ (zip=kuroya-skill.zip) คำสั่งเดียวพร้อมใช้ทันที: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh — สร้าง .agents/TASK.md + สรุปพร้อมใช้ ไม่ต้องพิมพ์คำสั่งเพิ่ม (id #29)
 - 2026-12-08T04:25 UTC — verify PASS
 - 2026-12-08T04:25 UTC — verify PASS
+- 2026-12-08T04:26 UTC — learn [fact] สกิล kuroya = workspace skill ล้วน ไม่ผูกกับเว็บ: install ตรวจ git/python/ไฟล์กลาง/พื้นที่, demo เทส py_compile+memory+shell syntax + สาธิตเขียนไฟล์ชั่วคราว, ไม่มีคำว่า cache/manifest/เมนู แล้ว (id #31)
