@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:47 UTC · facts: 19 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T03:50 UTC · facts: 20 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,13 +11,14 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `cc3fdc4 docs(skill): INSTALL.md คำสั่งติดตั้งบรรทัดเดียวทุกแพลตฟอร์ม + commit zip ใน repo`
+- commit ล่าสุด: `0cf87d3 docs(skill): แบบ 0 สำหรับแชทที่ยังไม่มี repo (clone+install+brief บรรทัดเดียว, path relative)`
 
 ## กับดัก (เจอมาแล้ว)
 
 - **#4** ccTranslate (glow1-v47-preferences.js) ไม่แปล node ที่เป็น container: ชื่อกลุ่มเมนูหลายคำ (เรียนรู้/ฝึกทักษะ/ประเมินผล/บัญชี) และ label ใน navItem ถูกข้าม → ต้องมี cc-nav-groups-v1.js คอยแปล `[english, nav, ccTranslate]` _(อัปเดต 2026-12-08)_
 - **#7** pages.yml เดิม trigger จาก branch เก่า arena/6187de3a-kuroya ทำให้ push แล้วไม่ deploy แก้เป็น branches: [main] + job validate แล้ว (commit 9902857) `[deploy, pages]` _(อัปเดต 2026-12-08)_
 - **#19** ถ้า agent แชทอื่นฟ้อง 'ไม่พบ ~/kuroya' ให้ส่งบล็อก clone --depth 1 https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief && python3 scripts/check_links.py (ใช้ path relative ไม่ใช้ ~) `[install, clone, nofile]` _(อัปเดต 2026-12-08)_
+- **#20** แชทอื่นโคลน main แล้วไม่เจอ .agents/skills/... และ scripts/ เพราะไฟล์ยังอยู่บน branch arena/57222170-kuroya เท่านั้น → คำสั่งติดตั้งต้องมี git clone -b arena/57222170-kuroya (หรือ merge PR เข้า main) `[clone, install, main]` _(อัปเดต 2026-12-08)_
 
 ## ข้อตกลง/กติกา
 

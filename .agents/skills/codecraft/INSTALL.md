@@ -11,17 +11,24 @@
 ให้ส่งบล็อกนี้ไปทั้งก้อน — มันจะสร้างทุกอย่างเองแล้วรายงานผล:
 
 ```bash
-git clone --depth 1 https://github.com/codecraftth/kuroya.git ./kuroya \
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya \
   && cd kuroya \
   && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . \
   && python3 scripts/agent_memory.py brief \
   && python3 scripts/check_links.py
 ```
 
+> ⚠️ **ต้องมี `-b arena/57222170-kuroya`** — branch `main` ยังไม่มีชุดสกิล
+> (ไฟล์อยู่บน branch ที่ทำงานอยู่) ถ้าโคลน `main` จะเจอ error
+> `.agents/skills/codecraft/codecraft-skill.zip: No such file`
+>
+> ถ้า clone ด้วย branch แล้วแต่ยังไม่เจอไฟล์ ให้ตรวจว่าอยู่ branch ถูก:
+> `git branch --show-current && ls .agents/skills/codecraft/`
+
 หมายเหตุ 3 ข้อ (บอก agent ไปด้วยได้เลย):
 - ใช้ path **relative** (`./kuroya`) ไม่ใช่ `~` — บาง workspace ไม่มี home dir จริง
 - repo หนัก ~230 MB (มี WASM/video) ถ้าโคลนช้าให้ใช้ `--depth 1` ตามด้านบน
-- ต้องการสาขาล่าสุดที่ยังไม่ merge: เพิ่ม `-b arena/57222170-kuroya` หลัง `--depth 1`
+- สาขาที่มีชุดสกิล: `arena/57222170-kuroya` (ยังไม่ merge เข้า `main`)
 
 ---
 

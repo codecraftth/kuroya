@@ -250,8 +250,22 @@
       "created": "2026-12-08T03:47 UTC",
       "updated": "2026-12-08T03:47 UTC",
       "hits": 1
+    },
+    {
+      "id": 20,
+      "tag": "gotcha",
+      "text": "แชทอื่นโคลน main แล้วไม่เจอ .agents/skills/... และ scripts/ เพราะไฟล์ยังอยู่บน branch arena/57222170-kuroya เท่านั้น → คำสั่งติดตั้งต้องมี git clone -b arena/57222170-kuroya (หรือ merge PR เข้า main)",
+      "keys": [
+        "clone",
+        "install",
+        "main"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:50 UTC",
+      "updated": "2026-12-08T03:50 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 20,
+  "next_id": 21,
   "sessions": []
 }
