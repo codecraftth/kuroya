@@ -30,6 +30,7 @@ FILES = [
     (SKILL_DIR / "SKILL.md", "SKILL.md"),
     (SKILL_DIR / "README.md", "README.md"),
     (SKILL_DIR / "TRY-IT.md", "TRY-IT.md"),
+    (SKILL_DIR / "COMMAND.md", "COMMAND.md"),
     (ROOT / "AGENTS.md", "AGENTS.md"),
     (MEM_DIR / "index.json", ".agents/memory/index.json"),
     (MEM_DIR / "MEMORY.md", ".agents/memory/MEMORY.md"),
@@ -55,6 +56,7 @@ README = """CODECRAFT Skill (for AI agents)
 
 รายละเอียดทั้งหมดอยู่ใน README.md
 วิธีลองทีละขั้น (พร้อมเกณฑ์ผ่าน): TRY-IT.md
+คำสั่งสำเร็จรูปสำหรับวางในแชทอื่น: COMMAND.md
 """
 
 

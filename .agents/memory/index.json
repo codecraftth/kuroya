@@ -197,8 +197,34 @@
       "created": "2026-12-08T03:40 UTC",
       "updated": "2026-12-08T03:40 UTC",
       "hits": 1
+    },
+    {
+      "id": 16,
+      "tag": "command",
+      "text": "คำสั่งสำเร็จรูปสำหรับวางในแชทอื่นอยู่ที่ .agents/skills/codecraft/COMMAND.md (แบบ A เต็มรูปแบบ / B ไม่ต้องรันโค้ด / C สั้นสุด)",
+      "keys": [
+        "command",
+        "chat"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:43 UTC",
+      "updated": "2026-12-08T03:43 UTC",
+      "hits": 1
+    },
+    {
+      "id": 17,
+      "tag": "fact",
+      "text": "ลิงก์ล่าสุดของ codecraft-skill.zip (v2 มี COMMAND.md): https://drive.google.com/file/d/1qx-KXh1PgET8InBqzgNuIZZQC9BwlM2x/view — ลิงก์เก่า 1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ คือ v1 (ไม่มี COMMAND.md)",
+      "keys": [
+        "drive",
+        "zip"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:43 UTC",
+      "updated": "2026-12-08T03:43 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 16,
+  "next_id": 18,
   "sessions": []
 }

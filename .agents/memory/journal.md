@@ -15,3 +15,5 @@
 - 2026-12-08T03:35 UTC — verify PASS
 - 2026-12-08T03:38 UTC — learn [command] การทดสอบชุดสกิลในแชทอื่นอยู่ใน TRY-IT.md (5 ขั้น + เกณฑ์ผ่าน: ต้องตอบ cache main-nav-v124, gotcha #4/#7, todo #10) (id #14)
 - 2026-12-08T03:40 UTC — learn [fact] ชุดสกิลแจกจ่ายผ่าน Google Drive แล้ว: https://drive.google.com/file/d/1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ/view (codecraft-skill.zip, public link, 30 KB) — สร้างใหม่ได้ด้วย scripts/distribute_skill.py แล้ว upload ทับ (id #15)
+- 2026-12-08T03:43 UTC — learn [command] คำสั่งสำเร็จรูปสำหรับวางในแชทอื่นอยู่ที่ .agents/skills/codecraft/COMMAND.md (แบบ A เต็มรูปแบบ / B ไม่ต้องรันโค้ด / C สั้นสุด) (id #16)
+- 2026-12-08T03:43 UTC — learn [fact] ลิงก์ล่าสุดของ codecraft-skill.zip (v2 มี COMMAND.md): https://drive.google.com/file/d/1qx-KXh1PgET8InBqzgNuIZZQC9BwlM2x/view — ลิงก์เก่า 1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ คือ v1 (ไม่มี COMMAND.md) (id #17)
