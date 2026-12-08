@@ -62,7 +62,10 @@ PLAN_OK=0
 if [ -n "$PY" ]; then
   if "$PY" "$DIR/code.py" auto "$TASK" >/dev/null 2>&1; then PLAN_OK=1; fi
 fi
-FILES="$(sed -n '/ไฟล์ที่น่าจะเกี่ยว/,/สิ่งที่ควรทำ/p' .agent/PLAN.md 2>/dev/null | grep '^- `' | head -5 | sed 's/^- `//; s/`.*//' | paste -sd', ' -)"
+FILES="$(sed -n '/## ไฟล์ที่น่าจะเกี่ยว/,/## สิ่งที่ควรทำ/p' .agent/PLAN.md 2>/dev/null \
+  | grep -o '^- `[^`]*`' | sed 's/^- `//; s/`$//' | head -5 | paste -sd', ' - 2>/dev/null || true)"
+FILES="$(printf '%s' "$FILES" | sed 's/,  */, /g; s/^, *//; s/, *$//')"
+
 STATUS="ready"; [ "$PLAN_OK" -eq 1 ] || STATUS="plan_failed"
 
 if [ "$JSON" -eq 1 ]; then
