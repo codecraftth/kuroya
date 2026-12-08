@@ -33,6 +33,14 @@ if [ -n "$PY" ]; then
   rm -f src/bad.py
   "$PY" .agents/skills/onestep/onestep.py done >/dev/null 2>&1 && [ -f .onestep/REPORT.md ] \
     && pass "done → /tmp/onestep.patch + REPORT.md" || { fail "done ไม่ทำงาน"; FAILED=1; }
+  # ความจำ: บันทึกการทำงานของตัวเองได้
+  if grep -q "action" .onestep/MEMORY.md 2>/dev/null && [ -s .onestep/journal.md ] \
+     && "$PY" .agents/skills/onestep/onestep.py recall --tag action 2>/dev/null | grep -q "done"; then
+    pass "ความจำบันทึกการทำงานเอง (MEMORY.md + journal.md)"
+  else fail "ความจำไม่บันทึกการทำงาน"; FAILED=1; fi
+  # โหมดสั้น: ผลลัพธ์ไม่เกิน 1 บรรทัด
+  BR="$("$PY" .agents/skills/onestep/onestep.py check --brief 2>/dev/null | wc -l | tr -d ' ')"
+  [ "$BR" -le 1 ] && pass "โหมดสั้น (--brief) = $BR บรรทัด" || { fail "--brief ยาวเกิน ($BR บรรทัด)"; FAILED=1; }
   cd /; rm -rf "$T"
 else
   fail "ไม่มี python3"; FAILED=1

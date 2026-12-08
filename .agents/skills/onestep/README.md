@@ -12,6 +12,18 @@ bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้อ�
 - ตรวจ diff ก่อนส่ง (console.log, print, TODO, ไฟล์นอกขอบเขต, ไฟล์เปลี่ยนเยอะเกิน)
 - ปิดงาน → `/tmp/onestep.patch` + `.onestep/REPORT.md`
 
+## จดจำการทำงานของตัวเอง
+ทุกคำสั่งจะบันทึกอัตโนมัติ → `.onestep/MEMORY.md` + `journal.md`
+```bash
+python3 .agents/skills/onestep/onestep.py brief     # งานค้าง + ทำล่าสุด
+python3 .agents/skills/onestep/onestep.py memory    # สรุปความจำ
+python3 .agents/skills/onestep/onestep.py todos     # งานค้าง
+python3 .agents/skills/onestep/onestep.py recall --tag action
+```
+
+## โหมดสั้น
+เติม `--brief` ให้คำสั่งไหนก็ได้ หรือ `ONESTEP_BRIEF=1`
+
 ## คำสั่ง
 | ทำอะไร | คำสั่ง |
 |---|---|

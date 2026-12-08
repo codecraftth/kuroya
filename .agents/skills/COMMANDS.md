@@ -26,7 +26,10 @@ bash .agents/skills/onestep/onestep.sh --json  "งาน: ..."
 | ตรวจ lint/test/syntax | `python3 .agents/skills/onestep/onestep.py check` |
 | ตรวจ diff | `python3 .agents/skills/onestep/onestep.py review` |
 | ปิดงาน (patch+report) | `python3 .agents/skills/onestep/onestep.py done` |
-| สถานะ | `python3 .agents/skills/onestep/onestep.py brief` |
+| สถานะ + งานค้าง | `python3 .agents/skills/onestep/onestep.py brief` |
+| สรุปความจำ | `python3 .agents/skills/onestep/onestep.py memory` |
+| ดูสิ่งที่ทำไป | `python3 .agents/skills/onestep/onestep.py recall --tag action` |
+| ผลสั้น | เติม `--brief` ทุกคำสั่ง หรือ `ONESTEP_BRIEF=1` |
 | ความจำ | `onestep.py remember "..." --tag gotcha` · `recall <คำ>` |
 
 ## ใช้กับโปรเจกต์อื่น

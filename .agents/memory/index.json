@@ -501,8 +501,22 @@
       "created": "2026-12-08T05:17 UTC",
       "updated": "2026-12-08T05:17 UTC",
       "hits": 1
+    },
+    {
+      "id": 39,
+      "tag": "decision",
+      "text": "onestep มีความจำในตัว: plan/check/review/done บันทึกการกระทำอัตโนมัติลง .onestep/{memory.json,MEMORY.md,journal.md}; todo ปิดเป็น todo-done ตอน done; brief แสดงงานค้าง+ทำล่าสุด; ทุกคำสั่งรับ --brief (หรือ ONESTEP_BRIEF=1) เพื่อผลสั้นบรรทัดเดียว; review ข้ามไฟล์ .agents/skills/",
+      "keys": [
+        "onestep",
+        "memory",
+        "brief"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T05:20 UTC",
+      "updated": "2026-12-08T05:20 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 39,
+  "next_id": 40,
   "sessions": []
 }

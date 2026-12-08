@@ -18,6 +18,7 @@ for a in "$@"; do
     *)       ARGS+=("$a") ;;
   esac
 done
+[ "${ONESTEP_BRIEF:-0}" = "1" ] && BRIEF=1
 TASK="${ARGS[*]:-}"
 TASK="$(printf '%s' "$TASK" | sed 's/^[[:space:]]*งาน[[:space:]]*:[[:space:]]*//')"
 
@@ -56,18 +57,23 @@ if [ "$BRIEF" -eq 1 ]; then
   exit 0
 fi
 
+# งานค้าง/ทำล่าสุด (สั้น)
+LAST="$(ls -t .onestep/memory.json 2>/dev/null >/dev/null && "$PY" "$OS" recall --tag action --limit 2 2>/dev/null | sed 's/^/    /')"
+TODO="$("$PY" "$OS" todos 2>/dev/null | head -3)"
+
 cat <<TXT
 
-════ ✅ พร้อมทำงาน — โหมดทำจนจบ ════
+════ ✅ พร้อมทำงาน — ทำจนจบ ════
   project : $ROOT
   งาน     : $TASK
   ไฟล์    : ${FILES:-ยังไม่ระบุ}
   ตรวจ    : ${CMDS:-syntax check อัตโนมัติ}
-  สถานะ   : .onestep/{TASK,PLAN}.md
+  สถานะ   : .onestep/{TASK,PLAN}.md$([ -n "$TODO" ] && [ "$TODO" != "(ไม่มีงานค้าง)" ] && printf '\n  ค้างอยู่  : %s' "$(printf '%s' "$TODO" | tr '\n' ' ' | cut -c1-120)")
 
   ลำดับที่ agent ต้องทำ (ไม่ต้องสั่งซ้ำ):
     1. อ่าน .onestep/PLAN.md แล้วลงมือแก้ให้จบ
-    2. python3 .agents/skills/onestep/onestep.py check
-    3. python3 .agents/skills/onestep/onestep.py review
-    4. python3 .agents/skills/onestep/onestep.py done   → ได้ /tmp/onestep.patch + .onestep/REPORT.md
+    2. onestep.py check   →  📝 บันทึกผลลง .onestep/MEMORY.md อัตโนมัติ
+    3. onestep.py review
+    4. onestep.py done    →  /tmp/onestep.patch + .onestep/REPORT.md
+  (ใส่ --brief หรือ ONESTEP_BRIEF=1 ถ้าต้องการผลสั้นบรรทัดเดียว)
 TXT

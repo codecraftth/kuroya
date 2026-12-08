@@ -30,7 +30,33 @@ bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้อ�
 - ถ้าจำเป็นต้องแก้ไฟล์นอกขอบเขต → หยุดแล้วอธิบายเหตุผลในรายงาน (ไม่ต้องรอถาม)
 - บันทึกสิ่งที่เรียนรู้: `onestep.py remember "..." --tag gotcha`
 
-## 3. คำสั่งทั้งหมด
+## 3. จดจำการทำงานของตัวเอง (อัตโนมัติ)
+ทุกคำสั่ง `plan / check / review / done` จะบันทึกเองว่า "ทำอะไร ผลเป็นอย่างไร" ลง
+`.onestep/memory.json` + `.onestep/MEMORY.md` (อ่านง่าย) + `.onestep/journal.md` (ประวัติ)
+งานที่ตั้งไว้จะถูกเก็บเป็น `todo` และเปลี่ยนเป็น `todo-done` เมื่อ `done`
+→ เริ่ม session ใหม่ให้รัน `onestep.py brief` เพื่อรู้ว่างานค้าง/ทำอะไรไปแล้ว
+
+```bash
+onestep.py brief                 # ภาพรวม + งานค้าง + ทำล่าสุด 3 อย่าง
+onestep.py memory                # สรุปจำนวนตาม tag + ไฟล์ความจำ
+onestep.py remember "..." --tag gotcha
+onestep.py recall --tag action   # ดูว่าตัวเองทำอะไรไป
+onestep.py todos                 # งานค้าง
+onestep.py forget <id>
+```
+tag: `fact` `convention` `gotcha` `decision` `command` `todo` `todo-done` `action`
+
+## 4. โหมดสั้น (สรุปข้อความ)
+เพิ่ม `--brief` ให้คำสั่งไหนก็ได้ หรือตั้ง `ONESTEP_BRIEF=1` (ใช้ได้กับ `onestep.sh` ด้วย)
+
+| ปกติ | โหมดสั้น |
+|---|---|
+| แผนเต็ม | `แผนแล้ว → .onestep/PLAN.md · ไฟล์: src/app.py` |
+| check ทุกไฟล์ | `check: ✅ ผ่าน (2 ไฟล์)` |
+| review ยาว | `review: ✅ ไม่พบปัญหา` |
+| done | `done: ✅ patch=/tmp/onestep.patch` |
+
+## 5. คำสั่งทั้งหมด
 | ทำอะไร | คำสั่ง |
 |---|---|
 | รับงาน + วางแผน | `bash .agents/skills/onestep/onestep.sh "งาน: ..."` |
@@ -38,12 +64,14 @@ bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้อ�
 | ตรวจ lint/test | `onestep.py check` (`--only test`, `--dry-run`, `--syntax-only`) |
 | ตรวจ diff | `onestep.py review` (`--only src/` จำกัดขอบเขต) |
 | ปิดงาน | `onestep.py done` |
-| สถานะสั้น | `onestep.py brief` (`--json`) |
-| ความจำ | `onestep.py remember "..." --tag gotcha` · `recall <คำ>` |
+| สถานะ | `onestep.py brief` (`--json`) |
+| สรุปความจำ | `onestep.py memory` |
+| จำ / ค้น / ลบ | `onestep.py remember "..." --tag gotcha` · `recall [--tag action]` · `forget <id>` |
+| งานค้าง | `onestep.py todos` |
 
 ข้อมูลของสกิลอยู่ใน `.onestep/` ของโปรเจกต์ที่ใช้ (ไม่ปนข้ามโปรเจกต์)
 
-## 4. ย้ายไปโปรเจกต์อื่น
+## 6. ย้ายไปโปรเจกต์อื่น
 ```bash
 mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/onestep.sh "งาน: ..."
 ```

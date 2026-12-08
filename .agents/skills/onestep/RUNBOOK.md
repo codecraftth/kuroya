@@ -23,5 +23,14 @@ python3 .agents/skills/onestep/onestep.py done     # patch + report
 | จำกัดขอบเขต | `onestep.py review --only src/` |
 | สถานะ | `onestep.py brief` |
 
+## ความจำ + โหมดสั้น
+```bash
+onestep.py brief            # งานค้าง + ทำล่าสุด (เริ่ม session ใหม่ควรรันก่อน)
+onestep.py memory           # สรุปความจำตาม tag
+onestep.py recall --tag action
+onestep.py check --brief    # ผลสั้นบรรทัดเดียว
+ONESTEP_BRIEF=1 bash .agents/skills/onestep/onestep.sh "งาน: ..."
+```
+
 ## ไฟล์ที่สร้าง
-`.onestep/TASK.md` · `.onestep/PLAN.md` · `.onestep/REPORT.md` · `.onestep/memory.json` · `.onestep/state.json`
+`.onestep/TASK.md` · `.onestep/PLAN.md` · `.onestep/REPORT.md` · `.onestep/memory.json` · `.onestep/MEMORY.md` · `.onestep/journal.md` · `.onestep/state.json`
