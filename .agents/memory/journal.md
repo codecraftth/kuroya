@@ -9,3 +9,7 @@
 - 2026-12-08T03:33 UTC — learn [convention] UI เป็นไทยเป็นหลัก มีปุ่มสลับ TH/EN (ccLang ใน glow1-v47-preferences.js) ข้อความใหม่ต้องมีคู่แปลใน CC_EN (v47-en-dict.js), cc-english-v90.js หรือ cc-profile-english-v15.js (id #9)
 - 2026-12-08T03:33 UTC — learn [todo] งานค้าง: ผู้ใช้ยังไม่ระบุว่าจะเพิ่ม/ลบ/สลับเมนูตัวไหน (คุยค้างไว้ตั้งแต่ต้น session) (id #10)
 - 2026-12-08T03:33 UTC — verify PASS
+- 2026-12-08T03:35 UTC — verify PASS
+- 2026-12-08T03:35 UTC — learn [fact] ชุดสกิลแจกได้ที่ distribute/codecraft-skill.zip (สร้างใหม่ด้วย scripts/distribute_skill.py) วางทับที่ root repo ปลายทางแล้วสั่ง agent อ่าน AGENTS.md + agent_memory.py brief (id #13)
+- 2026-12-08T03:35 UTC — verify PASS
+- 2026-12-08T03:35 UTC — verify PASS

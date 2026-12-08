@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:33 UTC · facts: 11 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T03:35 UTC · facts: 13 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `9902857 chore(codecraft): เพิ่มสกิล/คู่มือ agent, สคริปต์ตรวจสอบ และแก้ deploy workflow (v124)`
+- commit ล่าสุด: `94b346d feat(agent): ความจำของ agent ที่อยู่ใน repo (.agents/memory + agent_memory.py)`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -38,4 +38,6 @@
 - **#3** แก้เมนู/sidebar/topbar/router ให้แก้ที่ codecraft/assets/packed-main-v1/cc-compact-app-v90.js (layout(), navItem(), render(), go(), routePages) `[menu, sidebar, router]` _(อัปเดต 2026-12-08)_
 - **#8** บทเรียนรวม 43 บท: 7 บทใน v41-data.js + lessons.push() จาก v41-language-lessons.js / v41-c-family-lessons.js / v56-lesson-data.js `[lessons, data]` _(อัปเดต 2026-12-08)_
 - **#11** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T03:33 UTC `[verify]` _(อัปเดต 2026-12-08)_
+- **#12** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T03:35 UTC `[verify]` _(อัปเดต 2026-12-08)_
+- **#13** ชุดสกิลแจกได้ที่ distribute/codecraft-skill.zip (สร้างใหม่ด้วย scripts/distribute_skill.py) วางทับที่ root repo ปลายทางแล้วสั่ง agent อ่าน AGENTS.md + agent_memory.py brief `[skill, zip, distribute]` _(อัปเดต 2026-12-08)_
 

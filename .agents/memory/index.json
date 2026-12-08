@@ -144,8 +144,34 @@
       "created": "2026-12-08T03:33 UTC",
       "updated": "2026-12-08T03:33 UTC",
       "hits": 1
+    },
+    {
+      "id": 12,
+      "tag": "fact",
+      "text": "ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T03:35 UTC",
+      "keys": [
+        "verify"
+      ],
+      "source": "verify",
+      "created": "2026-12-08T03:35 UTC",
+      "updated": "2026-12-08T03:35 UTC",
+      "hits": 3
+    },
+    {
+      "id": 13,
+      "tag": "fact",
+      "text": "ชุดสกิลแจกได้ที่ distribute/codecraft-skill.zip (สร้างใหม่ด้วย scripts/distribute_skill.py) วางทับที่ root repo ปลายทางแล้วสั่ง agent อ่าน AGENTS.md + agent_memory.py brief",
+      "keys": [
+        "skill",
+        "zip",
+        "distribute"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:35 UTC",
+      "updated": "2026-12-08T03:35 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 12,
+  "next_id": 14,
   "sessions": []
 }

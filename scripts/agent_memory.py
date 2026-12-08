@@ -27,7 +27,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+_HERE = Path(__file__).resolve().parent
+# ถ้าอยู่ใน scripts/ ให้ root คือ repo; ถ้าวางไฟล์เดี่ยว ๆ ให้ root คือโฟลเดอร์ที่ไฟล์อยู่
+ROOT = _HERE.parent if _HERE.name == "scripts" else _HERE
 MEM = ROOT / ".agents" / "memory"
 INDEX = MEM / "index.json"
 MEMORY_MD = MEM / "MEMORY.md"
@@ -114,6 +116,18 @@ def recall(query: str | None = None, tag: str | None = None) -> list[dict]:
 def probe() -> dict:
     """ตรวจสถานะจริงของ repo (ไม่พึ่งความจำ)"""
     info: dict = {}
+    info["has_site"] = (SITE / "index.html").exists()
+    if not info["has_site"]:
+        # โหมด portable: ใช้กับโปรเจกต์ที่ไม่มี codecraft/ — ข้ามการตรวจเฉพาะเว็บ
+        info.update({
+            "cache": "-", "slug": "-", "manifest": "-", "manifest_ok": True,
+            "index_assets": 0, "scripts": 0, "css": 0, "motion": "-",
+            "videos": 0, "manifests": 0, "lessons_note": "-", "workflow": "",
+            "branch": git_branch(),
+            "commit": git("log", "--oneline", "-1") or "-",
+            "dirty": bool(git("status", "--porcelain")),
+        })
+        return info
     sw = read(SITE / "sw.js")
     m = re.search(r"const CURRENT='([^']+)'", sw)
     info["cache"] = m.group(1) if m else "?"
@@ -134,21 +148,33 @@ def probe() -> dict:
     info["manifests"] = len(list(SITE.glob("offline-manifest-*.json")))
     info["lessons_note"] = "43 บท (7 core + push จาก v41-*/v56-*)"
     info["workflow"] = read(ROOT / ".github" / "workflows" / "pages.yml")
-    info["branch"] = subprocess.run(
-        ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True
-    ).stdout.strip()
-    info["commit"] = subprocess.run(
-        ["git", "log", "--oneline", "-1"], cwd=ROOT, capture_output=True, text=True
-    ).stdout.strip()
-    info["dirty"] = bool(
-        subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    )
+    info["branch"] = git_branch()
+    info["commit"] = git("log", "--oneline", "-1") or "-"
+    info["dirty"] = bool(git("status", "--porcelain"))
     return info
+
+
+def git_branch() -> str:
+    name = git("rev-parse", "--abbrev-ref", "HEAD")
+    if not name or name == "HEAD":  # repo ที่ยังไม่มี commit
+        name = git("symbolic-ref", "--short", "-q", "HEAD") or "no-commit"
+    return name
+
+
+def git(*args: str) -> str:
+    try:
+        return subprocess.run(
+            ["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=10
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
 
 
 def drift_notes(info: dict) -> list[str]:
     """เทียบสิ่งที่ความจำเป็นกับความจริงใน repo → เตือนเมื่อความจำล้าสมัย"""
     notes: list[str] = []
+    if not info.get("has_site", True):
+        return notes
     cached = next((f for f in load()["facts"] if f["tag"] == "fact" and "cache" in f.get("keys", [])), None)
     if cached:
         old = re.search(r"codecraft-offline-[\w.\-]+", cached["text"])
@@ -156,9 +182,11 @@ def drift_notes(info: dict) -> list[str]:
             notes.append(
                 f"ความจำล้าสมัย: จำ cache '{old.group(0)}' แต่จริงคือ '{info['cache']}' → อัปเดตด้วย learn"
             )
-    if not info["manifest_ok"]:
+    if info.get("cache") in ("?", None):
+        notes.append("อ่าน CURRENT จาก codecraft/sw.js ไม่ได้ (โฟลเดอร์เว็บไม่ครบ)")
+    elif not info["manifest_ok"]:
         notes.append(f"manifest ของ CURRENT ไม่มีอยู่: {info['manifest']}")
-    if "[main]" not in info["workflow"]:
+    if info.get("workflow") and "[main]" not in info["workflow"]:
         notes.append("pages.yml อาจไม่ได้ trigger จาก main")
     return notes
 
@@ -220,9 +248,12 @@ def journal(event: str) -> None:
 def cmd_brief(args) -> int:
     data = load()
     info = probe()
-    print(f"## สถานะ repo ({info['branch']} @ {info['commit']})")
-    print(f"cache: {info['slug']} · manifest {'ok' if info['manifest_ok'] else 'MISSING'} · "
-          f"asset {info['index_assets']} · js {info['scripts']} · css {info['css']}")
+    print(f"## สถานะ repo ({info['branch'] or '?'} @ {info['commit'] or '?'})")
+    if info.get("has_site"):
+        print(f"cache: {info['slug']} · manifest {'ok' if info['manifest_ok'] else 'MISSING'} · "
+              f"asset {info['index_assets']} · js {info['scripts']} · css {info['css']}")
+    else:
+        print("โหมด portable: ไม่พบ codecraft/ — ข้ามการตรวจเฉพาะเว็บ")
     notes = drift_notes(info)
     for n in notes:
         print(f"⚠ {n}")
@@ -277,10 +308,18 @@ def run(cmd: list[str]) -> tuple[int, str]:
 
 def cmd_verify(args) -> int:
     """รันการตรวจทั้งหมด แล้วเก็บผลลงความจำ (จำได้ว่าเคยผ่าน/ไม่ผ่านเมื่อไร)"""
-    checks = [
+    candidates = [
         ("assets", [sys.executable, "scripts/check_links.py", "--quiet"]),
         ("version", [sys.executable, "scripts/bump_version.py", "--check"]),
     ]
+    info = probe()
+    checks = [c for c in candidates if info.get("has_site") and (ROOT / c[1][1]).exists()]
+    if not checks:
+        if not info.get("has_site"):
+            print("โหมด portable: ไม่มี codecraft/ → ข้ามการตรวจเฉพาะเว็บ")
+            return 0
+        print("ไม่มีสคริปต์ตรวจในโปรเจกต์นี้ (ข้าม verify)")
+        return 0
     results = []
     for name, cmd in checks:
         code, out = run(cmd)
