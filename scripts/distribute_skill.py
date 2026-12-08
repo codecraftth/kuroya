@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / ".agents" / "skills" / "codecraft"
 MEM_DIR = ROOT / ".agents" / "memory"
-SCRIPTS = ["agent_memory.py", "check_links.py", "bump_version.py", "serve_codecraft.py"]
+SCRIPTS = ["agent_memory.py", "check_links.py", "bump_version.py", "serve_codecraft.py", "distribute_skill.py"]
 FILES = [
     (SKILL_DIR / "SKILL.md", "SKILL.md"),
     (SKILL_DIR / "README.md", "README.md"),
@@ -38,7 +38,11 @@ FILES = [
     (MEM_DIR / "index.json", ".agents/memory/index.json"),
     (MEM_DIR / "MEMORY.md", ".agents/memory/MEMORY.md"),
     (MEM_DIR / "journal.md", ".agents/memory/journal.md"),
-] + [(ROOT / "scripts" / s, f"scripts/{s}") for s in SCRIPTS]
+] + [(ROOT / "scripts" / s, f"scripts/{s}") for s in SCRIPTS] + [
+    (SKILL_DIR / "install.sh", "bootstrap/install.sh"),
+    (SKILL_DIR / "go.sh", "bootstrap/go.sh"),
+    (SKILL_DIR / "demo.sh", "bootstrap/demo.sh"),
+]
 
 README = """CODECRAFT Skill (for AI agents)
 ================================

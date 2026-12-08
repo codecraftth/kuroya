@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:58 UTC · facts: 23 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:01 UTC · facts: 24 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `e7156fb feat(skill): go.sh — คำสั่งเดียวจบ (ติดตั้ง+ตรวจ+ตั้งงาน) สำหรับใช้ในแชทอื่น`
+- commit ล่าสุด: `b9a3a83 docs(skill): ONE-LINER เพิ่มคำสั่งรวมทีเดียว (clone + go.sh + task)`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -35,6 +35,7 @@
 - **#21** RUNBOOK.md = ไฟล์เดียวจบสำหรับวางในแชทอื่น: 7 ขั้นอัตโนมัติ (clone -b, unzip, brief, รายงาน, ลงมือ, bump+check, ส่ง patch) + ตารางแก้ปัญหา 6 อาการ ทดสอบ end-to-end ผ่านแล้ว `[runbook, auto]` _(อัปเดต 2026-12-08)_
 - **#22** คำสั่งบรรทัดเดียวทั้งหมดอยู่ที่ .agents/skills/codecraft/ONE-LINER.md และ bootstrap ที่ .agents/skills/codecraft/install.sh (bash install.sh หลังโคลน) — ใช้ git clone -b arena/57222170-kuroya `[oneliner, install]` _(อัปเดต 2026-12-08)_
 - **#23** คำสั่งรวมทีเดียว: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/codecraft/go.sh "งาน: ..." → ติดตั้ง+ตรวจ+สร้าง .agents/TASK.md `[oneliner, go]` _(อัปเดต 2026-12-08)_
+- **#24** demo.sh = คำสั่งเดียวจบ ติดตั้ง+เทส+สาธิตเพิ่มเมนู+bump+ย้อนกลับเอง (bash .agents/skills/codecraft/demo.sh, --keep เพื่อเก็บผล) ทดสอบผ่านทุกข้อ `[demo, test]` _(อัปเดต 2026-12-08)_
 
 ## งานค้าง
 

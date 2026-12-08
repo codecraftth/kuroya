@@ -5,6 +5,22 @@
 
 ---
 
+## ⭐ 0.1 ทดสอบ + สาธิตเองในคำสั่งเดียว (ไม่ต้องมีงานก่อน)
+
+```bash
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/codecraft/demo.sh
+```
+
+ทำเองทั้ง 4 ระยะแล้วคืน repo ให้สะอาด:
+1. ติดตั้งชุดสกิล + ตรวจความพร้อม
+2. เทส: check_links / bump_version --check / memory verify
+3. **สาธิตงานจริง**: เพิ่มเมนู "การ์ดความก้าวหน้า" + คำแปล EN → bump → check ซ้ำ → แสดง `git diff`
+4. ย้อนกลับ (`git checkout`) + ลบไฟล์ที่สาธิตสร้าง → เทสซ้ำว่ายังผ่าน
+
+เพิ่ม `--keep` ถ้าอยากเก็บตัวอย่างไว้ดู
+
+---
+
 ## ⭐ 0. คำสั่งรวมทีเดียว (ติดตั้ง + ตรวจ + ตั้งงาน + บอก agent ว่าต้องทำอะไร)
 
 ```bash
