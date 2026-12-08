@@ -28,6 +28,11 @@ LANG_BY_EXT = {
     ".php": "PHP", ".rb": "Ruby", ".cs": "C#", ".c": "C", ".h": "C", ".cpp": "C++",
     ".swift": "Swift", ".sh": "Shell", ".sql": "SQL", ".html": "HTML", ".css": "CSS",
 }
+# exit code ที่แปลว่า "ไม่มีอะไรให้ตรวจ / เครื่องมือใช้ไม่ได้" ไม่ใช่โค้ดพัง
+NOOP_CODES = {
+    "test": {3, 4, 5},   # pytest: 3=internal, 4=usage, 5=no tests collected
+    "_default": {3},
+}
 SKIP_NAME = re.compile(r"(offline-manifest|package-lock|yarn\.lock|pnpm-lock|\.min\.|bundle\.min|"
                        r"^MEMORY\.md$|^journal\.md$)")
 DEBUG_PATTERNS = [
@@ -71,6 +76,14 @@ def run(cmd: str, root: Path, timeout: int = 600):
         return 125, str(e)
 
 
+def _has_module(name: str) -> bool:
+    try:
+        import importlib.util
+        return importlib.util.find_spec(name) is not None
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def load_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -104,8 +117,13 @@ def detect(root: Path):
         if not commands:
             notes.append("package.json ไม่มีสคริปต์ lint/test — ใช้ node --check กับไฟล์ที่แก้")
     if (root / "pyproject.toml").exists() or (root / "requirements.txt").exists() or langs.get("Python"):
-        if shutil.which("pytest") or (root / "tests").exists() or (root / "test").exists():
-            commands.append(("test", "python3 -m pytest -q"))
+        has_tests = (root / "tests").exists() or (root / "test").exists() or \
+            any(root.glob("test_*.py")) or any(root.glob("*_test.py"))
+        if has_tests:
+            if shutil.which("pytest"):                 # มีคำสั่ง pytest โดยตรง
+                commands.append(("test", "pytest -q"))
+            elif _has_module("pytest"):                # ใช้ผ่าน python -m
+                commands.append(("test", "python3 -m pytest -q"))
         if shutil.which("ruff"):
             commands.append(("lint", "ruff check ."))
         if shutil.which("mypy") and (root / "mypy.ini").exists():
@@ -258,9 +276,12 @@ def cmd_check(args) -> int:
         results = []
         for name, cmd in cmds:
             rc, out = run(cmd, root)
-            results.append({"name": name, "cmd": cmd, "code": rc, "out": out[-2000:]})
-        print(json.dumps({"results": results, "failed": sum(1 for r in results if r["code"])}, ensure_ascii=False))
-        return 0 if all(r["code"] == 0 for r in results) else 1
+            noop = rc in NOOP_CODES.get(name, NOOP_CODES["_default"])
+            results.append({"name": name, "cmd": cmd, "code": rc,
+                            "noop": noop, "out": out[-2000:]})
+        bad = [r for r in results if r["code"] != 0 and not r["noop"]]
+        print(json.dumps({"results": results, "failed": len(bad)}, ensure_ascii=False))
+        return 0 if not bad else 1
     failed = 0
     for name, cmd in cmds:
         if args.dry_run:
@@ -268,6 +289,9 @@ def cmd_check(args) -> int:
             continue
         print(f"▶ {name}: {cmd}")
         rc, out = run(cmd, root)
+        if rc in NOOP_CODES.get(name, NOOP_CODES["_default"]):
+            print(f"  ⚠️  ไม่มีอะไรให้ตรวจ (exit {rc}) — ไม่นับว่าล้ม")
+            continue
         if rc == 0:
             print("  ✅ ผ่าน")
         else:

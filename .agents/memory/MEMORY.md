@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:47 UTC · facts: 34 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:50 UTC · facts: 35 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `3973345 docs(skill): RUNBOOK.md ไฟล์คำสั่งเดียวครบทุกอย่าง + COMMANDS.md รวมคำสั่งเป็นชุดเดียว + plan อ่านงานจาก TASK.md ได้`
+- commit ล่าสุด: `8061f2e fix(skill): demo.sh ทนทานขึ้น — เทสต์ code.py check ด้วย path จริง, ยอมรับ exit 0/3 กับไฟล์ถูก, แยก sandbox ที่ไม่มี git`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -21,6 +21,7 @@
 - **#20** แชทอื่นโคลน main แล้วไม่เจอ .agents/skills/... และ scripts/ เพราะไฟล์ยังอยู่บน branch arena/57222170-kuroya เท่านั้น → คำสั่งติดตั้งต้องมี git clone -b arena/57222170-kuroya (หรือ merge PR เข้า main) `[clone, install, main]` _(อัปเดต 2026-12-08)_
 - **#27** workspace มีเพดาน ~128MB แต่ repo หนัก ~233MB (.git 70MB + codecraft 163MB จาก vendor/video) → ใช้ clone --depth 1 เสมอ, ลบ clone ทดสอบใน /tmp ทันที, install.sh มีตัวเตือน budget (WORKSPACE_LIMIT_MB), ONE-LINER มี lightweight mode (--filter=blob:none --sparse) `[budget, space, clone]` _(อัปเดต 2026-12-08)_
 - **#34** demo.sh เคย fail ที่ code.py check เพราะ test สร้างเฉพาะ ok.py ใน mktemp (ไม่มี git) → code.py check เดิมคืน 0 เงียบ ๆ เมื่อไม่มีไฟล์; แก้เป็น: check fallback ตรวจไฟล์ mtime 15 นาที, demo ยอมรับ exit 0 หรือ 3 (ไม่มีไฟล์/ไม่มีเครื่องมือ) และใช้ path ของ code.py จริง ไม่ก็อปสกิลทั้งโฟลเดอร์ `[demo, code.py, check]` _(อัปเดต 2026-12-08)_
+- **#35** code.py check: pytest exit 5 (no tests collected) / 4 / 3 = ไม่มีอะไรให้ตรวจ ไม่นับว่าล้ม (NOOP_CODES); และจะเสนอ pytest ก็ต่อเมื่อโปรเจกต์มี tests/ หรือ test_*.py จริง — ที่เจอใน demo คือ mktemp ไม่มีเทสต์แต่ถูกสั่ง pytest `[pytest, check]` _(อัปเดต 2026-12-08)_
 
 ## ข้อตกลง/กติกา
 

@@ -447,8 +447,21 @@
       "created": "2026-12-08T04:47 UTC",
       "updated": "2026-12-08T04:47 UTC",
       "hits": 1
+    },
+    {
+      "id": 35,
+      "tag": "gotcha",
+      "text": "code.py check: pytest exit 5 (no tests collected) / 4 / 3 = ไม่มีอะไรให้ตรวจ ไม่นับว่าล้ม (NOOP_CODES); และจะเสนอ pytest ก็ต่อเมื่อโปรเจกต์มี tests/ หรือ test_*.py จริง — ที่เจอใน demo คือ mktemp ไม่มีเทสต์แต่ถูกสั่ง pytest",
+      "keys": [
+        "pytest",
+        "check"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:50 UTC",
+      "updated": "2026-12-08T04:50 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 35,
+  "next_id": 36,
   "sessions": []
 }
