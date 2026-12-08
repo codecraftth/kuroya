@@ -14,6 +14,12 @@ python3 .agents/skills/onestep/onestep.py review   # ตรวจ diff
 python3 .agents/skills/onestep/onestep.py done     # patch + report
 ```
 
+## ติดตั้งให้เสร็จแล้วหยุด (ไม่ถาม)
+```bash
+bash .agents/skills/onestep/setup.sh          # ตรวจทั้งชุด + ตั้งสิทธิ์รัน + หยุด
+bash .agents/skills/onestep/setup.sh --json
+```
+
 ## อัปเดตสกิลแล้วหยุดทันที (ไม่เริ่มงาน)
 ```bash
 bash .agents/skills/onestep/sync.sh          # อัปเดตเวอร์ชันล่าสุด → จบ

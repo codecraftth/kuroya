@@ -8,7 +8,12 @@ description: >
 
 # SKILL: onestep — รับงานครั้งเดียว ทำจนจบ
 
-## 0. เริ่ม (คำสั่งเดียว)
+## 0. ติดตั้งให้เสร็จ (ไม่ถาม ไม่ง้างาน)
+```bash
+bash .agents/skills/onestep/setup.sh
+```
+
+## 1. เริ่ม (คำสั่งเดียว)
 ```bash
 bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้องการ>"
 ```

@@ -38,6 +38,11 @@ python3 .agents/skills/onestep/onestep.py recall --tag action
 | ปิดงาน | `onestep.py done` |
 | ความจำ | `onestep.py remember "..." --tag gotcha` · `recall <คำ>` |
 
+## ติดตั้งให้เสร็จแล้วหยุด
+```bash
+bash .agents/skills/onestep/setup.sh
+```
+
 ## อัปเดตสกิล
 ```bash
 bash .agents/skills/onestep/sync.sh          # อัปเดตแล้วหยุดทันที
