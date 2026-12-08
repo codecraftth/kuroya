@@ -123,7 +123,7 @@ if [ "$FAILED" -eq 0 ]; then
   cat <<'TXT'
 
 ต่อไป: ระบุงานจริงแล้วให้ agent ทำ
-  bash .agents/skills/codecraft/go.sh "งาน: เพิ่มเมนู ผลการเรียน ต่อจาก แบบทดสอบและประเมิน"
+  bash .agents/skills/${SLUG}/go.sh "งาน: เพิ่มเมนู ผลการเรียน ต่อจาก แบบทดสอบและประเมิน"
 TXT
   exit 0
 fi
