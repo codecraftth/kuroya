@@ -35,5 +35,5 @@ bash .agents/skills/onestep/onestep.sh --json  "งาน: ..."
 
 ## ใช้กับโปรเจกต์อื่น
 ```bash
-mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
+mkdir -p /path/to/project/.agents/skills/onestep && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
 ```

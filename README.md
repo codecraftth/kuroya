@@ -25,7 +25,7 @@ bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้อ�
 
 ## ใช้กับโปรเจกต์อื่น
 ```bash
-mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
+mkdir -p /path/to/project/.agents/skills/onestep && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
 ```
 
 > ต้องการแค่ `bash` + `python3` · ไม่ผูกกับเว็บหรือ repo ใด · ข้อมูลอยู่ใน `.onestep/` ของโปรเจกต์ที่ใช้

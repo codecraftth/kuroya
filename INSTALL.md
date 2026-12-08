@@ -12,7 +12,7 @@ git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuro
 
 ## ใช้กับโปรเจกต์อื่น (คัดลอกโฟลเดอร์)
 ```bash
-mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
+mkdir -p /path/to/project/.agents/skills/onestep && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
 ```
 
 ## จาก zip (ไม่ต้องมี repo)

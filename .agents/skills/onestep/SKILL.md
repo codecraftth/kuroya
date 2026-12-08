@@ -80,5 +80,5 @@ bash .agents/skills/onestep/sync.sh --check  # เช็กอย่างเด
 
 ## 7. ย้ายไปโปรเจกต์อื่น
 ```bash
-mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/onestep.sh "งาน: ..."
+mkdir -p /path/to/project/.agents/skills/onestep && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/onestep.sh "งาน: ..."
 ```
