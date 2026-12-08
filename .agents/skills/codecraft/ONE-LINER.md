@@ -5,6 +5,29 @@
 
 ---
 
+## ⭐ 0. คำสั่งรวมทีเดียว (ติดตั้ง + ตรวจ + ตั้งงาน + บอก agent ว่าต้องทำอะไร)
+
+```bash
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/codecraft/go.sh "งาน: <ระบุงานที่ต้องการ>"
+```
+
+ตัวอย่างจริง:
+```bash
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/codecraft/go.sh "เพิ่มเมนู ผลการเรียน ต่อจาก แบบทดสอบและประเมิน"
+```
+
+จบแล้วจะได้: repo พร้อม + ชุดสกิลติดตั้ง + check ผ่าน 3 ตัว + ไฟล์ `.agents/TASK.md`
+ที่มีงานและกติกากำกับ → agent แชทนั้นอ่านไฟล์เดียวก็ลงมือได้เลย
+
+```text
+# ข้อความที่วางต่อจากคำสั่งข้างบน (ให้ agent ทำต่อทันที)
+อ่าน .agents/TASK.md, AGENTS.md และ .agents/skills/codecraft/SKILL.md
+แล้วลงมือทำตามสูตร, bump เวอร์ชัน, รัน check 3 ตัวให้ผ่าน,
+ส่งกลับเป็น git diff (ห้าม push) พร้อมรายงานว่าแก้อะไรบ้าง
+```
+
+---
+
 ## 1. แชทใหม่ ยังไม่มีอะไรเลย (ใช้บ่อยสุด)
 
 ```bash

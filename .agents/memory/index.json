@@ -290,8 +290,21 @@
       "created": "2026-12-08T03:56 UTC",
       "updated": "2026-12-08T03:56 UTC",
       "hits": 1
+    },
+    {
+      "id": 23,
+      "tag": "command",
+      "text": "คำสั่งรวมทีเดียว: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/codecraft/go.sh \"งาน: ...\" → ติดตั้ง+ตรวจ+สร้าง .agents/TASK.md",
+      "keys": [
+        "oneliner",
+        "go"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:58 UTC",
+      "updated": "2026-12-08T03:58 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 23,
+  "next_id": 24,
   "sessions": []
 }
