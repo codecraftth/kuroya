@@ -473,8 +473,22 @@
       "created": "2026-12-08T05:00 UTC",
       "updated": "2026-12-08T05:00 UTC",
       "hits": 1
+    },
+    {
+      "id": 37,
+      "tag": "gotcha",
+      "text": "workspace เกิน budget 128MB เพราะ codecraft/assets/vendor (111MB) + videos (38MB) + .git (72MB); แก้โดย rm -rf สองโฟลเดอร์นั้น + git update-index --skip-worktree (ไม่ commit) และ scripts/check_links.py ข้าม HEAVY_PREFIXES; กู้คืนด้วย bash scripts/fetch_heavy_assets.sh (ทดสอบแล้วคืนครบ 25 ไฟล์)",
+      "keys": [
+        "budget",
+        "vendor",
+        "videos"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T05:14 UTC",
+      "updated": "2026-12-08T05:14 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 37,
+  "next_id": 38,
   "sessions": []
 }

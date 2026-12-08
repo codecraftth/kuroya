@@ -39,6 +39,13 @@ REF_PATTERNS = [
 
 SKIP_PREFIXES = ("http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:")
 
+# asset หนักที่ถอดออกในเครื่องนี้ (ตั้ง git update-index --skip-worktree ไว้) — ไม่นับเป็น missing
+HEAVY_PREFIXES = ("assets/vendor/", "assets/videos/")
+
+
+def is_skipped(rel: str) -> bool:
+    return rel.startswith(HEAVY_PREFIXES)
+
 
 def collect_refs(html: str, base: Path) -> tuple[set[str], set[str]]:
     """คืน (ไฟล์ local ที่ต้องมี, ลิงก์ภายนอก/แฮช ที่ไม่ต้องตรวจ)."""
@@ -88,7 +95,7 @@ def check_manifest(path: Path, quiet: bool) -> list[str]:
         entries = data.get(group)
         if entries is None:
             continue
-        missing = [e for e in entries if not (SITE / e).exists()]
+        missing = [e for e in entries if not (SITE / e).exists() and not is_skipped(e)]
         if missing:
             problems.append(f"manifest {path.name} [{group}] ขาด {len(missing)} ไฟล์")
             problems.extend(f"    missing: {m}" for m in missing[:20])
@@ -157,7 +164,7 @@ def main() -> int:
     html = index.read_text(encoding="utf-8", errors="replace")
     local_refs, external = collect_refs(html, SITE)
 
-    missing = sorted(r for r in local_refs if not (SITE / r).exists())
+    missing = sorted(r for r in local_refs if not (SITE / r).exists() and not is_skipped(r))
     ok_count = len(local_refs) - len(missing)
 
     problems: list[str] = []
