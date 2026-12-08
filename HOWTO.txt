@@ -1,0 +1,20 @@
+CODECRAFT Skill (for AI agents)
+================================
+
+1) แตก zip นี้ที่ root ของ repo kuroya:
+
+   unzip codecraft-skill.zip -d /path/to/kuroya
+
+2) สั่ง agent:
+
+   "อ่าน AGENTS.md และ .agents/skills/codecraft/SKILL.md
+    แล้วรัน python3 scripts/agent_memory.py brief ก่อนเริ่มงาน"
+
+3) ก่อน commit:
+
+   python3 scripts/check_links.py
+   python3 scripts/bump_version.py --check
+
+รายละเอียดทั้งหมดอยู่ใน README.md
+วิธีลองทีละขั้น (พร้อมเกณฑ์ผ่าน): TRY-IT.md
+คำสั่งสำเร็จรูปสำหรับวางในแชทอื่น: COMMAND.md

@@ -1,44 +1,77 @@
-# Anime Notebook
+# CODECRAFT Skill — คู่มือการใช้งาน (สำหรับแชท/agent อื่น)
 
-A lightweight Streamlit app for browsing a personal anime and manga list saved to a local JSON file.
+ชุดนี้ทำให้ agent แชทอื่น "จำ" repo `codecraftth/kuroya` ได้ทันที
+โดยไม่ต้องไล่อ่านโค้ด 160 MB เอง
 
-## Features
+## มีอะไรในกล่อง
 
-- Browse 43 anime titles and one manga entry, grouped by category
-- Search titles and filter by category or media type
-- View and update season-by-season progress, overall totals, and ratings
-- Calculate viewing percentage automatically and estimate watch time at 24 minutes per episode
-- Add anime entries and optional cover image URLs; saved covers appear in title details
-- Persist the list locally in `data/watchlist.json`
+```
+codecraft-skill/
+├── SKILL.md                      ← ตัวสกิล (อ่านก่อนเสมอ)
+├── README.md                     ← ไฟล์นี้
+├── AGENTS.md                     ← กติกา repo + วงจรความจำ
+├── scripts/
+│   ├── agent_memory.py           ← ความจำ (brief/learn/recall/forget/verify/stats)
+│   ├── check_links.py            ← ตรวจ asset/manifest/service worker
+│   ├── bump_version.py           ← ออกเวอร์ชันใหม่ (cache+manifest+index)
+│   └── serve_codecraft.py        ← เสิร์ฟดูตัวอย่าง
+└── memory/                       ← ความจำที่สกัดไว้แล้ว
+    ├── index.json                ← ข้อมูลจริง (ตัวหลัก)
+    ├── MEMORY.md                 ← สรุปอ่านง่าย
+    └── journal.md                ← ประวัติ
+```
 
-## Run locally
+## วิธีใช้ในแชทอื่น (3 ขั้น)
+
+**1. วางไฟล์ให้อยู่ที่ root ของ repo**
 
 ```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+unzip codecraft-skill.zip -d /path/to/kuroya   # ทับ/รวมกับของเดิมได้
+cd /path/to/kuroya
 ```
 
-## Data storage
+ไฟล์จะไปอยู่ที่ `SKILL.md`, `AGENTS.md`, `scripts/`, `.agents/memory/`
 
-The supplied list is stored in `data/watchlist.json` and remains on the local machine.
+**2. บอก agent ว่า**
 
-## Share as read-only
+> อ่าน `AGENTS.md` และ `.agents/skills/codecraft/SKILL.md` แล้วรัน
+> `python3 scripts/agent_memory.py brief` ก่อนเริ่มงาน
 
-Set `ANIME_NOTEBOOK_READ_ONLY=true` in the host environment, or add this to Streamlit app secrets:
+**3. ก่อน commit ทุกครั้ง**
 
-```toml
-ANIME_NOTEBOOK_READ_ONLY = "true"
+```bash
+python3 scripts/check_links.py
+python3 scripts/bump_version.py --check
 ```
 
-This hides the add action and editing forms in the shared app. The local app remains editable when the setting is not enabled.
+## ใช้แบบไม่ต้องมี repo (portable)
 
-## Publish local changes to the public app
+`agent_memory.py` ตรวจ root ให้เอง:
+ถ้าวางไว้ใน `scripts/` → root คือ repo นั้น ถ้าวางเดี่ยว ๆ → root คือโฟลเดอร์ไฟล์
+ถ้าไม่มี `codecraft/` จะเข้า "โหมด portable" (ข้ามการตรวจเฉพาะเว็บ แต่ยัง learn/recall ได้)
 
-The local watchlist is stored in `data/watchlist.json`. To publish the latest local copy, create a [GitHub fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) limited to the `affranphanjampee-art/kuroya` repository with **Contents: Read and write** permission. Do not paste the token into chat or commit it.
+```bash
+mkdir -p myproj/scripts && cp scripts/agent_memory.py myproj/scripts/
+mkdir -p myproj/.agents && cp -r memory myproj/.agents/memory
+cd myproj && python3 scripts/agent_memory.py brief
+```
 
-Paste the token directly into `.streamlit/secrets.toml` on the local machine. The `.streamlit/` directory is ignored by Git. Then use **เผยแพร่รายการล่าสุด** in the local app. The hosted app remains read-only and refreshes from the repository after the commit.
+## คำสั่งที่ใช้บ่อย
+
+| อยากทำ | คำสั่ง |
+|---|---|
+| เริ่มงาน / ทบทวนความจำ | `python3 scripts/agent_memory.py brief` |
+| จำสิ่งใหม่ | `python3 scripts/agent_memory.py learn "..." --tag gotcha --key menu` |
+| ค้น | `python3 scripts/agent_memory.py recall menu` |
+| ลบ/ปิด todo | `python3 scripts/agent_memory.py forget 10` |
+| ตรวจ + บันทึกผล | `python3 scripts/agent_memory.py verify` |
+| ดูตัวอย่างเว็บ | `python3 scripts/serve_codecraft.py --port 8000` |
+
+## ข้อจำกัดที่ควรรู้
+
+1. **ความจำ = ไฟล์ใน repo** ไม่ใช่หน่วยความจำของโมเดล — ถ้า agent ไม่อ่าน/ไม่รันคำสั่ง
+   ก็ไม่มีผล จึงต้องสั่ง "อ่านความจำก่อน" ทุกครั้ง
+2. `brief` จะ**เตือนเมื่อความจำล้าสมัย** เช่น `sw.js` เปลี่ยน cache ไปแล้วแต่ความจำยังเป็น v124
+   → ให้ `learn` ทับค่าใหม่ อย่าเชื่อความจำเก่า
+3. ถ้า repo ปลายทางมี `scripts/` เป็นของตัวเองอยู่แล้ว ให้ merge ไม่ใช่ทับทั้งโฟลเดอร์
+4. ไฟล์เวอร์ชันเก่าใน `codecraft/` **ห้ามลบ** (ดู `AGENTS.md`)
