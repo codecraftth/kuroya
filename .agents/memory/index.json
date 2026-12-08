@@ -264,8 +264,21 @@
       "created": "2026-12-08T03:50 UTC",
       "updated": "2026-12-08T03:50 UTC",
       "hits": 1
+    },
+    {
+      "id": 21,
+      "tag": "command",
+      "text": "RUNBOOK.md = ไฟล์เดียวจบสำหรับวางในแชทอื่น: 7 ขั้นอัตโนมัติ (clone -b, unzip, brief, รายงาน, ลงมือ, bump+check, ส่ง patch) + ตารางแก้ปัญหา 6 อาการ ทดสอบ end-to-end ผ่านแล้ว",
+      "keys": [
+        "runbook",
+        "auto"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:54 UTC",
+      "updated": "2026-12-08T03:54 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 21,
+  "next_id": 22,
   "sessions": []
 }
