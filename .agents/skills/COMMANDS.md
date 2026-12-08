@@ -1,32 +1,29 @@
-# COMMANDS — รูปแบบคำสั่งมาตรฐาน
+# COMMANDS — สกิล kuroya (พกพา ใช้ได้ทุกโปรเจกต์)
 
-ทุกสกิลใช้รูปแบบเดียวกันเสมอ:
-
-```
-git clone --depth 1 -b <branch> <repo>.git ./kuroya && cd kuroya && bash .agents/skills/<slug>/<script>.sh
-```
-
-## kuroya (workspace skill — ไม่ผูกกับเว็บ)
-
+## ใช้ในโปรเจกต์นี้ (หลังโคลน repo)
 ```bash
-# ทดสอบ + สาธิต + คืนสภาพ + สรุปพร้อมใช้
 git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh
-
-# ตรวจความพร้อม
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/install.sh
-
-# ตั้งงานให้ agent
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
 ```
 
-## สร้างสกิลใหม่ (รูปแบบเดียวกัน)
+## ย้ายไปโปรเจกต์อื่น
 ```bash
-python3 scripts/new_skill.py <slug> --title "<ชื่อ>" --paths "<ไฟล์>" --pack
+mkdir -p /path/to/project/.agents/skills
+cp -r .agents/skills/kuroya /path/to/project/.agents/skills/
+cd /path/to/project && bash .agents/skills/kuroya/demo.sh
 ```
 
-## สิ่งที่คงที่ / เปลี่ยนได้
-| คงที่ | เปลี่ยนได้ |
+## หรือจาก zip (ไม่ต้องมี repo)
+```bash
+mkdir -p .agents/skills && unzip kuroya-skill.zip -d .agents/skills/kuroya && bash .agents/skills/kuroya/demo.sh
+```
+
+## คำสั่งหลักของสกิล
+| ทำอะไร | คำสั่ง |
 |---|---|
-| โครง `git clone … && cd … && bash .agents/skills/<slug>/<script>.sh` | `<slug>` |
-| ชื่อสคริปต์ 3 ตัว: install / go / demo | งานใน `go.sh`, เนื้อ `SKILL.md` |
-| กติกา: ห้าม push, ส่งกลับเป็น `git diff` | `<branch>` (เป็น `main` เมื่อ merge) |
+| ตรวจ + ทดสอบ + สร้าง TASK | `bash .agents/skills/kuroya/demo.sh` |
+| ตรวจอย่างเดียว | `bash .agents/skills/kuroya/install.sh` |
+| ตั้งงานให้ agent | `bash .agents/skills/kuroya/go.sh "งาน: ..."` |
+| ดูบริบท + ความจำ | `python3 .agents/skills/kuroya/memory.py brief` |
+| จำ / ค้น / ลบ | `memory.py learn|recall|forget|stats` |
+
+ข้อมูลที่สร้าง: `.agent/` ในโปรเจกต์ที่ใช้ (ไม่ปนข้ามโปรเจกต์)

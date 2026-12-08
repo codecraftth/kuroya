@@ -18,33 +18,29 @@ import zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / ".agents" / "skills" / "kuroya"
-MEM_DIR = ROOT / ".agents" / "memory"
-SCRIPTS = ["agent_memory.py", "check_links.py", "bump_version.py", "serve_codecraft.py", "distribute_skill.py"]
 FILES = [
-    (ROOT / "AGENTS.md", "AGENTS.md"),
-    (MEM_DIR / "index.json", ".agents/memory/index.json"),
-    (MEM_DIR / "MEMORY.md", ".agents/memory/MEMORY.md"),
-    (MEM_DIR / "journal.md", ".agents/memory/journal.md"),
-] + [(ROOT / "scripts" / s, f"scripts/{s}") for s in SCRIPTS] + [
-    (SKILL_DIR / "SKILL.md", ".agents/skills/kuroya/SKILL.md"),
-    (SKILL_DIR / "README.md", ".agents/skills/kuroya/README.md"),
-    (SKILL_DIR / "INSTALL.md", ".agents/skills/kuroya/INSTALL.md"),
-    (SKILL_DIR / "ONE-LINER.md", ".agents/skills/kuroya/ONE-LINER.md"),
-    (SKILL_DIR / "install.sh", ".agents/skills/kuroya/install.sh"),
-    (SKILL_DIR / "go.sh", ".agents/skills/kuroya/go.sh"),
-    (SKILL_DIR / "demo.sh", ".agents/skills/kuroya/demo.sh"),
+    (SKILL_DIR / "SKILL.md", "SKILL.md"),
+    (SKILL_DIR / "README.md", "README.md"),
+    (SKILL_DIR / "INSTALL.md", "INSTALL.md"),
+    (SKILL_DIR / "ONE-LINER.md", "ONE-LINER.md"),
+    (SKILL_DIR / "memory.py", "memory.py"),
+    (SKILL_DIR / "install.sh", "install.sh"),
+    (SKILL_DIR / "go.sh", "go.sh"),
+    (SKILL_DIR / "demo.sh", "demo.sh"),
 ]
-README = """CODECRAFT Skill (for AI agents)
-================================
-1) แตก zip นี้ที่ root ของ repo kuroya:
-   unzip kuroya-skill.zip -d /path/to/kuroya
-2) สั่ง agent:
-   "อ่าน AGENTS.md และ .agents/skills/kuroya/SKILL.md
-    แล้วรัน python3 scripts/agent_memory.py brief ก่อนเริ่มงาน"
-3) ก่อน commit:
-   python3 scripts/check_links.py
-   python3 scripts/bump_version.py --check
-รายละเอียดทั้งหมดอยู่ใน README.md
+README = """kuroya — portable skill
+=========================
+แตก zip นี้ที่ root ของ "โปรเจกต์ใดก็ได้" แล้วใช้ได้ทันที (ไม่ต้องมี repo นี้):
+
+  mkdir -p .agents/skills
+  unzip kuroya-skill.zip -d .agents/skills/kuroya
+  bash .agents/skills/kuroya/demo.sh
+
+คำสั่ง:
+  bash .agents/skills/kuroya/install.sh              ตรวจความพร้อม
+  bash .agents/skills/kuroya/go.sh "งาน: ..."         ตั้งงานให้ agent
+  python3 .agents/skills/kuroya/memory.py brief      ดูบริบท + ความจำ
+  python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha
 """
 def build(out_dir: Path) -> Path:
     missing = [str(src) for src, _ in FILES if not src.exists()]
