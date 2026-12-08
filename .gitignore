@@ -10,3 +10,6 @@ venv/
 .env.*
 .DS_Store
 distribute/
+# build artifacts ของชุดสกิล (สร้างใหม่ได้: python3 scripts/distribute_skill.py)
+distribute/
+*.skill.zip

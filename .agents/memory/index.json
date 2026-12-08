@@ -342,8 +342,22 @@
       "created": "2026-12-08T04:10 UTC",
       "updated": "2026-12-08T04:10 UTC",
       "hits": 1
+    },
+    {
+      "id": 27,
+      "tag": "gotcha",
+      "text": "workspace มีเพดาน ~128MB แต่ repo หนัก ~233MB (.git 70MB + codecraft 163MB จาก vendor/video) → ใช้ clone --depth 1 เสมอ, ลบ clone ทดสอบใน /tmp ทันที, install.sh มีตัวเตือน budget (WORKSPACE_LIMIT_MB), ONE-LINER มี lightweight mode (--filter=blob:none --sparse)",
+      "keys": [
+        "budget",
+        "space",
+        "clone"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:13 UTC",
+      "updated": "2026-12-08T04:13 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 27,
+  "next_id": 28,
   "sessions": []
 }

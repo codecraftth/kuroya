@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:10 UTC · facts: 26 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:13 UTC · facts: 27 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `e795874 feat(skills): รูปแบบคำสั่งมาตรฐานกลาง + new_skill.py + สกิล anime-notebook + COMMANDS.md`
+- commit ล่าสุด: `37e2fba feat(skills): REGISTRY.md อัตโนมัติ + new_skill.py พิมพ์คำสั่งมาตรฐานเอง + สกิล deploy-notes`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -19,6 +19,7 @@
 - **#7** pages.yml เดิม trigger จาก branch เก่า arena/6187de3a-kuroya ทำให้ push แล้วไม่ deploy แก้เป็น branches: [main] + job validate แล้ว (commit 9902857) `[deploy, pages]` _(อัปเดต 2026-12-08)_
 - **#19** ถ้า agent แชทอื่นฟ้อง 'ไม่พบ ~/kuroya' ให้ส่งบล็อก clone --depth 1 https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief && python3 scripts/check_links.py (ใช้ path relative ไม่ใช้ ~) `[install, clone, nofile]` _(อัปเดต 2026-12-08)_
 - **#20** แชทอื่นโคลน main แล้วไม่เจอ .agents/skills/... และ scripts/ เพราะไฟล์ยังอยู่บน branch arena/57222170-kuroya เท่านั้น → คำสั่งติดตั้งต้องมี git clone -b arena/57222170-kuroya (หรือ merge PR เข้า main) `[clone, install, main]` _(อัปเดต 2026-12-08)_
+- **#27** workspace มีเพดาน ~128MB แต่ repo หนัก ~233MB (.git 70MB + codecraft 163MB จาก vendor/video) → ใช้ clone --depth 1 เสมอ, ลบ clone ทดสอบใน /tmp ทันที, install.sh มีตัวเตือน budget (WORKSPACE_LIMIT_MB), ONE-LINER มี lightweight mode (--filter=blob:none --sparse) `[budget, space, clone]` _(อัปเดต 2026-12-08)_
 
 ## ข้อตกลง/กติกา
 
