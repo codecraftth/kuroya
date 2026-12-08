@@ -1,4 +1,4 @@
-# CODECRAFT — ห้องเรียนเขียนโค้ด (v123)
+# CODECRAFT — ห้องเรียนเขียนโค้ด (v124)
 
 เว็บหลัก CODECRAFT เวอร์ชัน **v123-new-video** — สื่อเรียนรู้การเขียนโปรแกรม
 C, Python, C++, C# และ Java พร้อมแบบฝึกและแบบประเมิน
@@ -8,6 +8,19 @@ C, Python, C++, C# และ Java พร้อมแบบฝึกและแ�
 - **วันที่ไฟล์:** 2026-11-25
 - **คำอธิบาย:** v123 — เพิ่มคลิปวิดีโอบท "ชนิดข้อมูลและตัวแปร" (mp4/webm), mascot พร้อมเสียง, custom video player
 - **URL เดิม:** https://bisque-garden-tau.vercel.app/
+
+## เครื่องมือช่วย (จาก root ของ repo)
+
+```bash
+python3 scripts/serve_codecraft.py --port 8000   # เปิดดูในเครื่อง (codecraft/ เป็น root)
+python3 scripts/check_links.py                   # ตรวจ asset / manifest / sw.js ว่าครบ
+python3 scripts/bump_version.py --check          # ตรวจว่า cache+manifest+index ตรงกัน
+python3 scripts/bump_version.py --slug <ชื่อ>-v125 --apply   # ออกเวอร์ชันใหม่
+```
+
+รายละเอียดขั้นตอนแก้เว็บ (เมนู, บทเรียน, CSS, การ bump เวอร์ชัน)
+อยู่ใน [`../AGENTS.md`](../AGENTS.md) และ
+[`../.agents/skills/codecraft/SKILL.md`](../.agents/skills/codecraft/SKILL.md)
 
 ## เอกสาร
 

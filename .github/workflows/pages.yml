@@ -6,7 +6,7 @@ name: Deploy CODECRAFT to GitHub Pages
 
 on:
   push:
-    branches: [arena/6187de3a-kuroya]
+    branches: [main]
     paths:
       - 'codecraft/**'
       - '.github/workflows/pages.yml'
@@ -22,7 +22,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check assets, manifest and service worker
+        run: |
+          python3 scripts/check_links.py
+          python3 scripts/bump_version.py --check
+
   deploy:
+    needs: validate
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
