@@ -369,8 +369,21 @@
       "created": "2026-12-08T04:17 UTC",
       "updated": "2026-12-08T04:17 UTC",
       "hits": 1
+    },
+    {
+      "id": 29,
+      "tag": "fact",
+      "text": "สกิลเปลี่ยนชื่อเป็น kuroya แล้ว: .agents/skills/kuroya/ (zip=kuroya-skill.zip) คำสั่งเดียวพร้อมใช้ทันที: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh — สร้าง .agents/TASK.md + สรุปพร้อมใช้ ไม่ต้องพิมพ์คำสั่งเพิ่ม",
+      "keys": [
+        "rename",
+        "commands"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T04:22 UTC",
+      "updated": "2026-12-08T04:22 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 29,
+  "next_id": 30,
   "sessions": []
 }
