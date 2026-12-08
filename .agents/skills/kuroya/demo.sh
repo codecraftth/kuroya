@@ -1,128 +1,80 @@
 #!/usr/bin/env bash
-# CODECRAFT — คำสั่งเดียวจบ: ติดตั้งเอง + เทสเอง + สาธิตตัวอย่างเอง + คืน repo ให้สะอาด
-#
-#   bash .agents/skills/codecraft/demo.sh            # สาธิตแล้วย้อนกลับ (repo สะอาด)
-#   bash .agents/skills/codecraft/demo.sh --keep     # เก็บตัวอย่างไว้ดู/ใช้ต่อ
-#
-# สิ่งที่ทำให้อัตโนมัติ
-#   1) ติดตั้งชุดสกิล + ตรวจความพร้อม (install.sh)
-#   2) เทส: ไฟล์ครบ / check_links / bump_version --check / memory verify
-#   3) ตัวอย่างจริง: เพิ่มเมนู "การ์ดความก้าวหน้า" + คำแปล EN แล้ว bump เป็น v<ถัดไป>
-#      → รัน check 3 ตัวซ้ำ → แสดง git diff ที่เกิดขึ้น
-#   4) ย้อนกลับ (git checkout) ให้ repo กลับสู่สภาพเดิม แล้วเทสซ้ำว่ายังผ่าน
-
+# kuroya — ทดสอบ workspace + สาธิต + คืนสภาพ (ไม่ผูกกับเว็บ)
+#   bash .agents/skills/kuroya/demo.sh [--keep] [--json]
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$DIR/../../.." && pwd)"
-KEEP=0; [ "${1:-}" = "--keep" ] && KEEP=1
 SKILL_NAME="$(basename "$DIR")"
+KEEP=0; JSON=0
+for a in "$@"; do case "$a" in --keep) KEEP=1;; --json) JSON=1;; esac; done
 PY="$(command -v python3 || command -v python || true)"
 cd "$ROOT" || { echo "✗ cd $ROOT ไม่ได้"; exit 1; }
 
-BOLD=$'\033[1m'; GRN=$'\033[32m'; RED=$'\033[31m'; DIM=$'\033[2m'; RST=$'\033[0m'
-head1() { printf '\n%s════ %s ════%s\n' "$BOLD" "$*" "$RST"; }
-pass() { printf '  %s✓%s %s\n' "$GRN" "$RST" "$*"; }
-fail() { printf '  %s✗%s %s\n' "$RED" "$RST" "$*"; }
+BOLD=$'\033[1m'; GRN=$'\033[32m'; RED=$'\033[31m'; RST=$'\033[0m'
+head1() { [ "$JSON" -eq 1 ] || printf '\n%s════ %s ════%s\n' "$BOLD" "$*" "$RST"; }
+pass() { [ "$JSON" -eq 1 ] || printf '  %s✓%s %s\n' "$GRN" "$RST" "$*"; }
+fail() { [ "$JSON" -eq 1 ] || printf '  %s✗%s %s\n' "$RED" "$RST" "$*"; }
 FAILED=0
+before() { git status --porcelain | sed 's/^...//' | sort; }
+BEFORE="$(before)"
+BEFORE_UNTRACKED="$(git ls-files --others --exclude-standard | sort)"
 
-snapshot() { git status --porcelain | sed 's/^...//' | sort; }
-# เก็บรายการไฟล์ที่ untracked "ก่อน" สาธิต เพื่อลบเฉพาะของที่สาธิตสร้าง
-before_untracked() { git ls-files --others --exclude-standard | sort; }
+head1 "1/3 ตรวจ workspace"
+bash "$DIR/install.sh" --quiet >/dev/null 2>&1 && pass "install: workspace พร้อม" || { fail "install ไม่ผ่าน"; FAILED=1; }
 
-head1 "0/4 พื้นที่ทำงาน"
-echo "  repo   : $ROOT"
-echo "  branch : $(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '-')"
-echo "  python : ${PY:-ไม่มี}"
-BEFORE="$(snapshot)"
-BEFORE_UNTRACKED="$(before_untracked)"
-
-head1 "1/4 ติดตั้ง + ตรวจความพร้อม"
-bash "$DIR/install.sh" --quiet || { fail "install.sh ไม่ผ่าน"; exit 1; }
-pass "ติดตั้งและตรวจพื้นฐานผ่าน"
-
-head1 "2/4 เทสระบบ"
+head1 "2/3 เทสเครื่องมือกลาง"
 if [ -n "$PY" ]; then
-  "$PY" scripts/check_links.py --quiet >/dev/null 2>&1 && pass "check_links (asset/manifest/sw)" || { fail "check_links"; FAILED=1; }
-  "$PY" scripts/bump_version.py --check >/dev/null 2>&1 && pass "bump_version --check (cache ตรงกัน)" || { fail "bump_version"; FAILED=1; }
-  "$PY" scripts/agent_memory.py verify >/dev/null 2>&1 && pass "agent_memory verify (บันทึกผล)" || { fail "memory verify"; FAILED=1; }
-  "$PY" -c "import json;d=json.load(open('.agents/memory/index.json'));assert d['facts'];print('  %s✓%s ความจำ: %d ข้อ' % ('\033[32m','\033[0m',len(d['facts'])))"
+  "$PY" -m py_compile scripts/*.py 2>/dev/null && pass "python compile (scripts/*.py)" || { fail "python compile"; FAILED=1; }
+  "$PY" scripts/agent_memory.py brief >/dev/null 2>&1 && pass "agent_memory brief" || { fail "agent_memory brief"; FAILED=1; }
+  "$PY" scripts/agent_memory.py verify >/dev/null 2>&1 && pass "agent_memory verify (บันทึกผล)" || { fail "verify"; FAILED=1; }
+  # verify เขียนไฟล์ความจำ → อัปเดต snapshot เพื่อไม่ให้นับเป็น diff จากสาธิต
+  BEFORE="$(before)"; BEFORE_UNTRACKED="$(git ls-files --others --exclude-standard | sort)"
 else
   fail "ไม่มี python — ข้ามการเทส"; FAILED=1
 fi
+for sh in "$DIR"/*.sh; do bash -n "$sh" && pass "syntax: $(basename "$sh")" || { fail "syntax: $sh"; FAILED=1; }; done
 
-head1 "3/4 สาธิตตัวอย่างจริง (เพิ่มเมนู + คำแปล EN + bump)"
-NAV="codecraft/assets/packed-main-v1/cc-compact-app-v90.js"
-GRP="codecraft/assets/packed-main-v1/cc-nav-groups-v1.js"
-if [ -n "$PY" ]; then
-  "$PY" - "$NAV" "$GRP" <<'PYEOF'
-import sys
-nav, grp = sys.argv[1], sys.argv[2]
-s = open(nav, encoding='utf-8').read()
-old = '${navItem("assesshub","แบบทดสอบและประเมิน")}</div>'
-new = '${navItem("assesshub","แบบทดสอบและประเมิน")}${navItem("portfolio","การ์ดความก้าวหน้า")}</div>'
-assert old in s, "ไม่พบจุดแทรกเมนู"
-open(nav, 'w', encoding='utf-8').write(s.replace(old, new, 1))
-
-g = open(grp, encoding='utf-8').read()
-old2 = "    'แบบทดสอบและประเมิน': 'Tests & assessments',"
-new2 = old2 + "\n    'การ์ดความก้าวหน้า': 'Progress card',"
-assert old2 in g, "ไม่พบ LABELS"
-open(grp, 'w', encoding='utf-8').write(g.replace(old2, new2, 1))
-print("  เพิ่มเมนู 'การ์ดความก้าวหน้า' + แปล EN แล้ว")
-PYEOF
-  [ $? -eq 0 ] || { fail "แก้ไฟล์ตัวอย่างไม่สำเร็จ"; FAILED=1; }
-
-  SLUG="demo-progress-card-v$("$PY" - <<'X'
-import re
-s=open('codecraft/sw.js',encoding='utf-8').read()
-m=re.search(r"CURRENT='codecraft-offline-.*?-v(\d+)'",s)
-print((int(m.group(1))+1) if m else 125)
-X
-)"
-  echo "  ${DIM}bump → $SLUG${RST}"
-  "$PY" scripts/bump_version.py --slug "$SLUG" --apply >/dev/null 2>&1 && pass "bump_version --apply เขียน 5 จุด" || { fail "bump ล้มเหลว"; FAILED=1; }
-  "$PY" scripts/bump_version.py --check >/dev/null 2>&1 && pass "bump_version --check ผ่านหลัง bump" || { fail "check หลัง bump"; FAILED=1; }
-  "$PY" scripts/check_links.py --quiet >/dev/null 2>&1 && pass "check_links ผ่านหลัง bump" || { fail "check_links หลัง bump"; FAILED=1; }
-
-  echo
-  echo "  ${BOLD}git diff --stat${RST}"
-  git diff --stat | sed 's/^/    /'
-  echo
-  echo "  ${BOLD}ตัวอย่าง diff (บรรทัดสำคัญ)${RST}"
-  git diff -- "$NAV" "$GRP" | grep -E '^[-+][^-+]' | sed 's/^/    /' | cut -c1-160
-else
-  fail "ไม่มี python — สาธิตไม่ได้"; FAILED=1
-fi
-
-head1 "4/4 คืน repo ให้สะอาด"
+head1 "3/3 สาธิต + คืนสภาพ"
+DEMO_FILE=".agents/skills/$SKILL_NAME/.demo-check.txt"
+printf 'demo %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$DEMO_FILE"
+[ -f "$DEMO_FILE" ] && pass "เขียนไฟล์ทดสอบชั่วคราวได้" || { fail "เขียนไฟล์ไม่ได้"; FAILED=1; }
 if [ "$KEEP" -eq 1 ]; then
-  echo "  (--keep) เก็บการเปลี่ยนแปลงไว้ตามคำสั่ง"
+  echo "  (--keep) เก็บไฟล์ตัวอย่างไว้"
 else
-  # 1) คืนทุกไฟล์ที่ติดตามอยู่ (คืน deleted/modified ปลอดภัยที่สุด)
-  git checkout -- . 2>/dev/null || true
-  # 2) ลบไฟล์ใหม่ที่โผล่ขึ้นหลังสาธิต (คำนวณจากของเดิม ไม่ใช่จาก diff หลัง checkout)
-  NOW_UNTRACKED="$(before_untracked)"
-  comm -13 <(printf '%s\n' "$BEFORE_UNTRACKED") <(printf '%s\n' "$NOW_UNTRACKED") \
-    | while IFS= read -r f; do
-        [ -n "$f" ] && [ -f "$f" ] && rm -f "$f" && echo "    ลบไฟล์ที่สาธิตสร้าง: $f"
-      done
-  # 3) ล้างโฟลเดอร์ว่างที่อาจเหลือ
-  find codecraft -type d -empty -delete 2>/dev/null || true
-  if [ "$(snapshot)" = "$BEFORE" ]; then
-    pass "ย้อนกลับเรียบร้อย — repo เหมือนก่อนสาธิต"
-  else
-    fail "สถานะไม่ตรงกับก่อนสาธิต"; git status --short | sed 's/^/    /'; FAILED=1
-  fi
-  if [ -n "$PY" ]; then
-    "$PY" scripts/check_links.py --quiet >/dev/null 2>&1 && pass "เทสซ้ำหลังย้อนกลับ: ผ่าน" || { fail "เทสซ้ำหลังย้อนกลับ"; FAILED=1; }
-  fi
+  rm -f "$DEMO_FILE"
+  comm -13 <(printf '%s\n' "$BEFORE_UNTRACKED") <(git ls-files --others --exclude-standard | sort) \
+    | while IFS= read -r f; do [ -n "$f" ] && [ -f "$f" ] && rm -f "$f"; done
+  [ "$(before)" = "$BEFORE" ] && pass "คืนสภาพแล้ว (working tree เหมือนเดิม)" || { fail "สถานะไม่ตรง"; FAILED=1; }
 fi
 
-printf '\n'
-if [ "$FAILED" -eq 0 ]; then
-  printf '%s✅ ทุกอย่างผ่าน: ติดตั้งเอง · เทสเอง · สาธิตเอง · คืนสภาพเอง%s\n' "$GRN" "$RST"
-  printf '\nต่อไป: ระบุงานจริงแล้วให้ agent ทำ\n  bash .agents/skills/%s/go.sh "งาน: ..."\n' "$SKILL_NAME"
-  exit 0
+# ---------------- พร้อมใช้ทันที
+if [ ! -f .agents/TASK.md ]; then
+  mkdir -p .agents
+  cat > .agents/TASK.md <<'TASK'
+# งานที่ต้องทำ
+
+<!-- เขียนงานตรงนี้ 1-3 บรรทัด -->
+
+## วิธีทำงาน
+- อ่าน .agents/skills/kuroya/SKILL.md
+- อ่านไฟล์จริงก่อนแก้ เปลี่ยนให้น้อยที่สุด
+- ทดสอบสิ่งที่แก้
+- ห้าม push — ส่งกลับเป็น: git diff > /tmp/kuroya-change.patch
+TASK
+  pass "สร้าง .agents/TASK.md (เทมเพลต)"
 fi
-printf '%s❌ มีข้อที่ไม่ผ่าน — ดู ✗ ด้านบน%s\n' "$RED" "$RST"
-exit 1
+
+STATUS="ready"; [ "$FAILED" -ne 0 ] && STATUS="failed"
+if [ "$JSON" -eq 1 ]; then
+  printf '{"status":"%s","repo":"%s","branch":"%s","task":".agents/TASK.md","failed":%d}\n' \
+    "$STATUS" "$ROOT" "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" "$FAILED"
+else
+  printf '\n%s════ พร้อมใช้งาน ════%s\n' "$BOLD" "$RST"
+  printf '  repo   : %s\n' "$ROOT"
+  printf '  branch : %s\n' "$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '-')"
+  printf '  งาน    : .agents/TASK.md\n'
+  printf '\n  %sไม่ต้องพิมพ์คำสั่งเพิ่ม — บอก agent ว่า:%s\n' "$GRN" "$RST"
+  printf '    "อ่าน .agents/TASK.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"\n'
+  printf '\n  ตั้งงานใหม่: bash .agents/skills/%s/go.sh "งาน: ..."\n' "$SKILL_NAME"
+fi
+[ "$FAILED" -eq 0 ] && exit 0 || exit 1

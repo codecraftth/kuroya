@@ -29,3 +29,4 @@
 - 2026-12-08T04:13 UTC — learn [gotcha] workspace มีเพดาน ~128MB แต่ repo หนัก ~233MB (.git 70MB + codecraft 163MB จาก vendor/video) → ใช้ clone --depth 1 เสมอ, ลบ clone ทดสอบใน /tmp ทันที, install.sh มีตัวเตือน budget (WORKSPACE_LIMIT_MB), ONE-LINER มี lightweight mode (--filter=blob:none --sparse) (id #27)
 - 2026-12-08T04:17 UTC — learn [convention] ผู้ใช้สั่ง: ทำเฉพาะสิ่งที่สั่ง ห้ามสร้างสกิล/ไฟล์เพิ่มเองโดยไม่ขอ (ลบ anime-notebook, deploy-notes, TRY-IT/COMMAND/RUNBOOK ออกแล้ว) เหลือสกิลเดียว: codecraft (id #28)
 - 2026-12-08T04:22 UTC — learn [fact] สกิลเปลี่ยนชื่อเป็น kuroya แล้ว: .agents/skills/kuroya/ (zip=kuroya-skill.zip) คำสั่งเดียวพร้อมใช้ทันที: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh — สร้าง .agents/TASK.md + สรุปพร้อมใช้ ไม่ต้องพิมพ์คำสั่งเพิ่ม (id #29)
+- 2026-12-08T04:25 UTC — verify PASS

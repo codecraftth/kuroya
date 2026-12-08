@@ -382,8 +382,20 @@
       "created": "2026-12-08T04:22 UTC",
       "updated": "2026-12-08T04:22 UTC",
       "hits": 1
+    },
+    {
+      "id": 30,
+      "tag": "fact",
+      "text": "ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T04:25 UTC",
+      "keys": [
+        "verify"
+      ],
+      "source": "verify",
+      "created": "2026-12-08T04:25 UTC",
+      "updated": "2026-12-08T04:25 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 30,
+  "next_id": 31,
   "sessions": []
 }

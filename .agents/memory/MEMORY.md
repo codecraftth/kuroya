@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T04:22 UTC · facts: 29 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T04:25 UTC · facts: 30 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `e3b40af fix(skill): ประกาศ SKILL_NAME ต้นไฟล์`
+- commit ล่าสุด: `b1a99bc chore(memory): บันทึกชื่อสกิลใหม่ kuroya + คำสั่งพร้อมใช้`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -56,4 +56,5 @@
 - **#17** ลิงก์ล่าสุดของ codecraft-skill.zip (v2 มี COMMAND.md): https://drive.google.com/file/d/1qx-KXh1PgET8InBqzgNuIZZQC9BwlM2x/view — ลิงก์เก่า 1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ คือ v1 (ไม่มี COMMAND.md) `[drive, zip]` _(อัปเดต 2026-12-08)_
 - **#25** demo.sh ทดสอบผ่านในแชทอื่น (HEAD de7ba94): 4/4 ระยะเขียว, เพิ่มเมนู+EN, bump demo-progress-card-v125 แล้วย้อนกลับ, git status สะอาด, check_links/bump_version --check ผ่านหลังย้อน `[demo, verified]` _(อัปเดต 2026-12-08)_
 - **#29** สกิลเปลี่ยนชื่อเป็น kuroya แล้ว: .agents/skills/kuroya/ (zip=kuroya-skill.zip) คำสั่งเดียวพร้อมใช้ทันที: git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh — สร้าง .agents/TASK.md + สรุปพร้อมใช้ ไม่ต้องพิมพ์คำสั่งเพิ่ม `[rename, commands]` _(อัปเดต 2026-12-08)_
+- **#30** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T04:25 UTC `[verify]` _(อัปเดต 2026-12-08)_
 

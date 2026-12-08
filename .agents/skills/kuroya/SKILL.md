@@ -1,151 +1,85 @@
 ---
-name: codecraft
+name: kuroya
 description: >
-  วิธีแก้เว็บ CODECRAFT (static site ใน codecraft/) อย่างปลอดภัย — เพิ่มบทเรียน,
-  เพิ่มเมนู/sidebar, เพิ่มหน้าใหม่, แตะ CSS/JS, bump เวอร์ชัน cache+manifest,
-  และตรวจ asset ก่อน commit ใช้สกิลนี้ทุกครั้งที่ต้องแก้ไฟล์ใน codecraft/
+  จัดการ workspace ของ repo kuroya ระดับทั่วไป — อ่านบริบท repo เร็ว ๆ,
+  ทำงานกับไฟล์ข้อความ/สคริปต์/เอกสาร, ตรวจความพร้อมก่อนส่งงาน,
+  เก็บสิ่งที่เรียนรู้ลงความจำของ agent และสร้าง patch ส่งกลับ
+  ไม่ผูกกับเว็บหรือเทคโนโลยีใดเทคโนโลยีหนึ่ง — ใช้ได้กับทุกโฟลเดอร์ใน repo
 ---
 
-# SKILL: CODECRAFT (v123)
+# SKILL: kuroya (workspace skill)
 
-> เว็บหลักเป็น **static site ไม่มี build step** — สิ่งที่ push คือสิ่งที่ผู้ใช้เห็น
-> แต่มี service worker + offline manifest เป็นชั้น cache ที่ทำให้ "แก้แล้วไม่เห็นผล"
-> ถ้าลืม bump เวอร์ชัน
+สกิลนี้คือ "วิธีทำงานกับ repo นี้" แบบกลาง ๆ ไม่ใช่คู่มือของเว็บหรือแอปใดแอปหนึ่ง
+ใช้เมื่อต้อง: สำรวจ repo, แก้ไฟล์ข้อความ/สคริปต์, เพิ่มเอกสาร, ตรวจความพร้อม,
+หรือเตรียม patch ส่งกลับ
 
-## 0. Checklist 30 วินาทีก่อนเริ่ม
-
-```bash
-git branch --show-current                  # ★ ต้องเป็น branch ของ session เท่านั้น
-python3 scripts/agent_memory.py brief      # ★ อ่านความจำ: สถานะ + กับดัก + งานค้าง
-python3 scripts/check_links.py             # สถานะเริ่มต้นควรผ่าน
-```
-
-## 0.1 วงจรความจำ (ทำทุก session)
-
-1. **ต้นงาน** — `agent_memory.py brief` (ได้ทั้งสถานะ repo และกับดักที่เคยเจอ)
-2. **เจอสิ่งใหม่** — `learn "..." --tag gotcha|convention|decision|command --key <คำค้น>`
-3. **เจอ drift** — ถ้า `brief` เตือนว่าความจำล้าสมัย (เช่น cache name ไม่ตรง) ให้ `learn` ทับด้วยค่าใหม่
-4. **ปิดงาน** — `agent_memory.py verify` (บันทึกผลว่าตรวจผ่านเมื่อไร)
-
-รายการ tag: `fact`, `convention`, `gotcha`, `decision`, `command`, `todo`
-
-อ่าน `codecraft/docs/FILE-INVENTORY.md` ถ้าต้องย้ายไฟล์ (สรุป: **อย่าย้าย**)
-
-## 1. แผนที่ไฟล์
-
-| อยากแก้อะไร | ไฟล์ |
-|---|---|
-| เมนูด้านซ้าย / topbar / breadcrumb | `assets/packed-main-v1/cc-compact-app-v90.js` → `layout()`, `navItem()` |
-| ชื่อหน้าใน breadcrumb | object ใน `layout()` (`{home:"ภาพรวม", ...}`) |
-| routing / hash / ปุ่ม back | `routePages`, `routeHash()`, `routeState()`, `go()` (ไฟล์เดียวกัน) |
-| หน้าจอแต่ละหน้า | `render()` → `home()`, `learning()`, `lesson()`, ... |
-| ข้อมูลบทเรียน C | `v41-data.js` (`lessons=[...]`) |
-| บทเรียนภาษาอื่น | `v41-language-lessons.js`, `v41-c-family-lessons.js` (`lessons.push(...)`) |
-| บทเรียนขั้นสูง | `v56-lesson-data.js` |
-| แบบฝึก/ข้อสอบ | `assessment-engine.js`, `bank-*.js`, `exam20-bank-v2.js` |
-| บัญชี/โปรไฟล์ | `cc-account-split-v99.js`, `cc-shared-profiles-v106.js`, `cc-compact-account-v67.js` |
-| เกม/กิจกรรม | `open1-v96-gamification.js`, `open1-v41-adventure.js` |
-| คำแปล EN | `cc-english-v90.js`, `cc-profile-english-v15.js`, `v47-en-dict.js` |
-| ชื่อกลุ่มเมนู + label เมนูตอนเป็น EN | `cc-nav-groups-v1.js` (`window.ccNavTr`, `window.ccNavTranslate`) |
-| สไตล์ | `assets/css/cc-<feature>-v<N>.css` แล้วเพิ่ม `<link>` ใน `index.html` |
-| offline / PWA | `sw.js`, `cc-motion-offline-v123.js`, `offline-manifest-main-video-v123.json` |
-
-สคริปต์ถูกโหลดตามลำดับใน `index.html` — **ตัวที่โหลดทีหลังเขียนทับตัวก่อน**
-(เช่น `cc-compact-app-v90.js` ต้องมาหลัง `cc-compact-app-v1.js`)
-
-## 2. สูตร: เพิ่มเมนู / จัดลำดับเมนูใหม่
-
-เมนูสร้างจาก `layout()` ใน `cc-compact-app-v90.js` โครงสร้าง:
-
-```js
-<div class="nav-group" role="group" aria-label="ฝึกทักษะ">
-  <div class="nav-group-title">ฝึกทักษะ</div>
-  ${navItem("editor","ห้องเขียนโค้ด")}
-  ${navItem("gamehub","ฝึกทักษะและกิจกรรม")}
-</div>
-```
-
-ขั้นตอน:
-
-1. `navItem(pageId, ข้อความไทย, badge?)` — `pageId` **ต้องเป็นคีย์ที่ `render()`
-   และ `routePages` รู้จัก** ไม่งั้นคลิกแล้วได้หน้าเปล่า
-2. เพิ่ม/สลับ/ลบ บรรทัด `${navItem(...)}` หรือย้ายไป `<div class="nav-group">` อื่น
-3. ถ้าเป็นหน้าใหม่ ต้องทำครบ 4 จุดในไฟล์เดียวกัน:
-   - `routePages=[...]` เพิ่ม id
-   - `render()` เพิ่ม `page==="<id>"?<fn>()`
-   - `layout()` breadcrumb object เพิ่ม `<id>:"ชื่อหน้า"`
-   - ปุ่มที่ควร active: เงื่อนไข `class="nav-item ..."` ใน `navItem()`
-4. ไอคอน: `ccNavIcons` (+ fallback `ccNavIcons.learn`) หรือเพิ่ม `icon<name>` ใน `icon` map
-5. ข้อความ EN: ใส่คู่แปลใน `cc-english-v90.js` (`dictionary`) หรือ `CC_EN`
-   - **ชื่อกลุ่ม** (`nav-group-title`) และ **label ของ `navItem`** ยังไม่ถูกแปลโดย
-     `ccTranslate` (มันไม่แตะ node ที่เป็น container) → ใส่คู่แปลใน
-     `cc-nav-groups-v1.js` (`GROUPS` / `LABELS`) ด้วย ไม่งั้นเมนูจะค้างเป็นไทยตอนกด TH / EN
-6. ทดสอบคลิก + ปุ่ม back (hash routing) + ความกว้างมือถือ
-7. **bump เวอร์ชัน** (ข้อ 5) แล้ว `python3 scripts/check_links.py`
-
-> ⚠️ ห้ามแก้ `${navItem(...)}` ให้ใช้ path แบบ absolute หรือ `href="/..."` —
-> ใช้ `data-nav` ตามเดิมเพื่อให้ router ทำงาน
-
-## 3. สูตร: เพิ่มบทเรียน
-
-```js
-lessons.push({
-  id:"python-files", num:"44", icon:"◈",
-  title:"อ่านและเขียนไฟล์", subtitle:"...", time:"25 นาที",
-  tag:"พื้นฐานภาษา Python", intro:"...", /* ...ฟิลด์ตามบทอื่น... */
-});
-```
-
-- `id` ต้องไม่ซ้ำ และ `num` เรียงต่อจากบทสุดท้าย
-- ถ้าเป็นภาษาใหม่ ตรวจ `CC48_INTERMEDIATE` / `CC48_ADVANCED` ใน
-  `cc-compact-app-v90.js` (ใช้จัดระดับ/ล็อกบท)
-- เพิ่มโจทย์ใน `bank-*.js` ถ้าต้องการแบบฝึก (ตรวจ schema จาก bank ที่มีอยู่)
-- บทมีผลกับ progress (`codecraft-done`), manifest และหน้า `/sitemap.xml` ถ้าเป็นหน้าจริง
-
-## 4. สูตร: เพิ่ม CSS ใหม่
-
-1. สร้าง `codecraft/assets/css/cc-<feature>-v<N>.css` (เลขต่อจากล่าสุดในโฟลเดอร์)
-2. เพิ่ม `<link rel="stylesheet" href="assets/css/...">` **ก่อน `</head>`**
-   (ตัวท้ายสุดชนะ)
-3. ใช้ selector ที่มี prefix เฉพาะ (`.cc<version>-*`) ลดผลข้างเคียง
-4. ใช้ตัวแปรสีของธีมถ้ามี (ดู `graphite1-style.css`) — เว็บมีโหมด light/dark
-   และ `prefers-reduced-motion`
-
-## 5. สูตร: bump เวอร์ชัน (จำเป็นทุกครั้งที่แก้ JS/CSS ที่ผู้ใช้เห็น)
+## 0. เริ่มงาน (3 คำสั่ง)
 
 ```bash
-python3 scripts/bump_version.py --slug main-nav-v124          # dry-run ดูแผนก่อน
-python3 scripts/bump_version.py --slug main-nav-v124 --apply
-python3 scripts/bump_version.py --check                       # ต้อง ✓ ทั้งหมด
-python3 scripts/check_links.py                               # ต้อง ✓
+python3 scripts/agent_memory.py brief      # บริบท + ความจำ + สถานะ repo
+git status --short && git log --oneline -5 # สถานะงานล่าสุด
+git ls-files | head -50                    # ดูว่ามีอะไรใน repo
 ```
 
-คำสั่งนี้จะ: เปลี่ยน `CURRENT` ใน `sw.js` + ดันของเก่าเข้า `OLD`,
-สร้าง `cc-motion-offline-v<N+1>.js` ชี้ cache/manifest ใหม่,
-สร้าง `offline-manifest-main-<slug>.json` ที่มี asset ใหม่ครบ,
-สลับ `<script>` ใน `index.html`
+## 1. กติกากลาง (ใช้กับทุกส่วนของ repo)
 
-**ทำมือก็ได้** แต่ต้องแก้ให้ครบ 4 จุดนี้ ไม่งั้นออฟไลน์จะพังเงียบ ๆ
+1. **อ่านก่อนแก้** — เปิดไฟล์จริงดูบริบท อย่าเดาโครงสร้าง
+2. **แก้ให้น้อยที่สุด** — เปลี่ยนเฉพาะที่จำเป็น ไม่จัดรูปแบบทั้งไฟล์
+3. **อย่าลบไฟล์ที่ไม่ได้สั่ง** และอย่าย้ายไฟล์ (path อาจถูกอ้างที่อื่น)
+4. **ทดสอบสิ่งที่แก้** ก่อนบอกว่าเสร็จ (รันสคริปต์/เปิดไฟล์/ตรวจผลลัพธ์)
+5. **ห้าม push** — ส่งงานกลับเป็น patch
+6. **บันทึกการเรียนรู้** ลง `.agents/memory/` เพื่อให้ session ถัดไปไม่ต้องเริ่มใหม่
 
-## 6. กับดักที่เจอบ่อยใน repo นี้
+## 2. งานที่ทำได้ทันที (ไม่ต้องรู้โครงสร้างเว็บ)
 
-| อาการ | สาเหตุ |
+| งาน | วิธี |
 |---|---|
-| แก้แล้วไม่เห็นผล | ยังไม่ bump cache / service worker ยังค้าง → DevTools → Update on reload |
-| คลิกเมนูแล้วหน้าว่าง | `pageId` ไม่มีใน `render()` / `routePages` |
-| หน้าใหม่ขึ้น `undefined` ใน breadcrumb | ลืมเพิ่มใน object ของ `layout()` |
-| ไอคอนหาย | `ccNavIcon()` fallback ไป `learn` — เพิ่มใน `ccNavIcons` |
-| path พังบน GitHub Pages | ใช้ `/assets/...` แทน `assets/...` |
-| deploy ไม่ขึ้น | workflow ฟัง branch ไม่ตรงกับ branch ที่ push (ดู `pages.yml`) |
-| `lessonLocked()` ค้าง | เงื่อนไข `prerequisitesComplete()` — ต้องจบ C + Python ก่อน |
+| ดูภาพรวม repo | `git ls-files | sed 's|/.*||' | sort | uniq -c | sort -rn` |
+| หาไฟล์ที่เกี่ยว | `grep -rli "<คำค้น>" --exclude-dir=.git .` |
+| อ่านเอกสารเดิม | `AGENTS.md`, `.agents/memory/MEMORY.md`, `README.md` |
+| เพิ่ม/แก้เอกสาร | แก้ `.md` แล้วตรวจลิงก์/คำสั่งที่อ้างถึง |
+| แก้สคริปต์ | แก้ใน `scripts/` แล้วรัน `python3 -m py_compile` + รันจริง 1 ครั้ง |
+| เพิ่มสกิลใหม่ | `python3 scripts/new_skill.py <slug> --title "..." --paths "..." --pack` |
+| ตรวจสถานะ | `python3 scripts/agent_memory.py verify` |
 
-## 7. นิยามงานเสร็จ
+## 3. วงจรทำงาน (ทำทุกครั้ง)
 
-- [ ] ฟีเจอร์ทำงานในเบราว์เซอร์ (ทดสอบด้วย `scripts/serve_codecraft.py`)
-- [ ] TH/EN ครบ + aria-label ยังถูกต้อง
-- [ ] `scripts/check_links.py` ผ่าน
-- [ ] `scripts/bump_version.py --check` ผ่าน
-- [ ] ไม่มีการย้าย/ลบไฟล์เดิมใน `codecraft/`
-- [ ] commit message บอกเวอร์ชัน เช่น `feat(nav): เพิ่มเมนูผลการเรียน (v125)`
-- [ ] `python3 scripts/agent_memory.py learn "..."` สิ่งที่เรียนรู้ + `verify`
-- [ ] ปิด `todo` ที่ทำเสร็จแล้ว (`agent_memory.py forget <id>`)
+```
+brief → เลือกงาน → อ่านไฟล์จริง → แก้ให้น้อยที่สุด → ทดสอบ
+      → learn (ถ้าเจอสิ่งใหม่) → git diff > /tmp/kuroya-change.patch → รายงาน
+```
+
+ตรวจก่อนส่งงาน:
+
+```bash
+python3 -m py_compile scripts/*.py        # ถ้าแก้ python
+bash -n .agents/skills/kuroya/*.sh        # ถ้าแก้ shell
+git diff --stat                           # ต้องเห็นเฉพาะไฟล์ที่ตั้งใจ
+python3 scripts/agent_memory.py verify    # ถ้ามีสคริปต์ตรวจของ repo
+```
+
+## 4. ส่งงานกลับ
+
+```bash
+git status --short
+git diff > /tmp/kuroya-change.patch
+wc -l /tmp/kuroya-change.patch
+```
+
+รายงาน 4 บรรทัด: แก้อะไร/ไฟล์ไหน · ทดสอบอะไรผ่าน · patch อยู่ที่ไหน · อะไรยังไม่ได้ทำ
+
+## 5. ความจำของ agent
+
+```bash
+python3 scripts/agent_memory.py brief
+python3 scripts/agent_memory.py learn "..." --tag gotcha|convention|command|todo
+python3 scripts/agent_memory.py recall <คำค้น>
+```
+
+## 6. นิยามงานเสร็จ
+
+- [ ] อ่านบริบทจริงก่อนแก้ (ไม่เดา)
+- [ ] เปลี่ยนน้อยที่สุด ไม่แตะไฟล์นอกขอบเขต
+- [ ] ทดสอบแล้ว (คำสั่ง/ไฟล์/ผลลัพธ์)
+- [ ] `bash .agents/skills/kuroya/install.sh` ผ่าน
+- [ ] ส่ง patch + รายงานครบ 4 ข้อ
