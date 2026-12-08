@@ -33,6 +33,7 @@ FILES = [
     (SKILL_DIR / "COMMAND.md", "COMMAND.md"),
     (SKILL_DIR / "INSTALL.md", "INSTALL.md"),
     (SKILL_DIR / "RUNBOOK.md", "RUNBOOK.md"),
+    (SKILL_DIR / "ONE-LINER.md", "ONE-LINER.md"),
     (ROOT / "AGENTS.md", "AGENTS.md"),
     (MEM_DIR / "index.json", ".agents/memory/index.json"),
     (MEM_DIR / "MEMORY.md", ".agents/memory/MEMORY.md"),

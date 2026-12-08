@@ -277,8 +277,21 @@
       "created": "2026-12-08T03:54 UTC",
       "updated": "2026-12-08T03:54 UTC",
       "hits": 1
+    },
+    {
+      "id": 22,
+      "tag": "command",
+      "text": "คำสั่งบรรทัดเดียวทั้งหมดอยู่ที่ .agents/skills/codecraft/ONE-LINER.md และ bootstrap ที่ .agents/skills/codecraft/install.sh (bash install.sh หลังโคลน) — ใช้ git clone -b arena/57222170-kuroya",
+      "keys": [
+        "oneliner",
+        "install"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:56 UTC",
+      "updated": "2026-12-08T03:56 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 22,
+  "next_id": 23,
   "sessions": []
 }

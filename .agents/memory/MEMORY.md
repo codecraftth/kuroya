@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:54 UTC · facts: 21 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T03:56 UTC · facts: 22 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `4612fdb docs(skill): แก้คำสั่งติดตั้งให้ระบุ -b arena/57222170-kuroya (main ยังไม่มีชุดสกิล)`
+- commit ล่าสุด: `b0db047 feat(skill): install.sh — bootstrap คำสั่งเดียว (แตก zip + brief + check 3 ตัว) พร้อมทางออกเมื่อไม่มี unzip/python`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -33,6 +33,7 @@
 - **#16** คำสั่งสำเร็จรูปสำหรับวางในแชทอื่นอยู่ที่ .agents/skills/codecraft/COMMAND.md (แบบ A เต็มรูปแบบ / B ไม่ต้องรันโค้ด / C สั้นสุด) `[command, chat]` _(อัปเดต 2026-12-08)_
 - **#18** ติดตั้งชุดสกิลด้วยคำสั่งเดียว: cd <repo> && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief (zip ถูก commit ไว้ใน repo แล้ว) — คู่มือทุกแพลตฟอร์มใน INSTALL.md `[install, unzip]` _(อัปเดต 2026-12-08)_
 - **#21** RUNBOOK.md = ไฟล์เดียวจบสำหรับวางในแชทอื่น: 7 ขั้นอัตโนมัติ (clone -b, unzip, brief, รายงาน, ลงมือ, bump+check, ส่ง patch) + ตารางแก้ปัญหา 6 อาการ ทดสอบ end-to-end ผ่านแล้ว `[runbook, auto]` _(อัปเดต 2026-12-08)_
+- **#22** คำสั่งบรรทัดเดียวทั้งหมดอยู่ที่ .agents/skills/codecraft/ONE-LINER.md และ bootstrap ที่ .agents/skills/codecraft/install.sh (bash install.sh หลังโคลน) — ใช้ git clone -b arena/57222170-kuroya `[oneliner, install]` _(อัปเดต 2026-12-08)_
 
 ## งานค้าง
 
