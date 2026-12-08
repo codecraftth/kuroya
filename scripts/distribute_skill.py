@@ -17,40 +17,35 @@ import argparse
 import zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / ".agents" / "skills" / "kuroya"
+SKILL_DIR = ROOT / ".agents" / "skills" / "onestep"
 FILES = [
     (SKILL_DIR / "SKILL.md", "SKILL.md"),
     (SKILL_DIR / "README.md", "README.md"),
-    (SKILL_DIR / "INSTALL.md", "INSTALL.md"),
-    (SKILL_DIR / "ONE-LINER.md", "ONE-LINER.md"),
     (SKILL_DIR / "RUNBOOK.md", "RUNBOOK.md"),
-    (SKILL_DIR / "memory.py", "memory.py"),
-    (SKILL_DIR / "code.py", "code.py"),
+    (SKILL_DIR / "onestep.py", "onestep.py"),
+    (SKILL_DIR / "onestep.sh", "onestep.sh"),
     (SKILL_DIR / "install.sh", "install.sh"),
-    (SKILL_DIR / "go.sh", "go.sh"),
     (SKILL_DIR / "demo.sh", "demo.sh"),
 ]
-README = """kuroya — portable skill
-=========================
-แตก zip นี้ที่ root ของ "โปรเจกต์ใดก็ได้" แล้วใช้ได้ทันที (ไม่ต้องมี repo นี้):
+README = """onestep — สกิลทำงานเองจนจบ (autopilot)
+======================================
+แตก zip นี้ในโปรเจกต์ใดก็ได้ แล้วรับงานด้วยคำสั่งเดียว:
 
-  mkdir -p .agents/skills/kuroya
-  unzip kuroya-skill.zip -d .agents/skills/kuroya
-  bash .agents/skills/kuroya/demo.sh
+  mkdir -p .agents/skills/onestep
+  unzip onestep-skill.zip -d .agents/skills/onestep
+  bash .agents/skills/onestep/onestep.sh "งาน: ..."
 
-คำสั่ง:
-  bash .agents/skills/kuroya/install.sh              ตรวจความพร้อม
-  bash .agents/skills/kuroya/go.sh "งาน: ..."         ตั้งงานให้ agent
-  python3 .agents/skills/kuroya/memory.py brief      ดูบริบท + ความจำ
-  python3 .agents/skills/kuroya/code.py scan|plan|check|review   เขียนโค้ด
-  python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha
+คำสั่งหลัก:
+  onestep.sh "งาน: ..."      รับงาน + วางแผน + พร้อมทำจนจบ
+  onestep.sh --brief "..."   ตอบบรรทัดเดียว
+  onestep.py check|review|done   ตรวจ/ปิดงาน
 """
 def build(out_dir: Path) -> Path:
     missing = [str(src) for src, _ in FILES if not src.exists()]
     if missing:
         raise SystemExit("ไม่พบไฟล์:\n  " + "\n  ".join(missing))
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "kuroya-skill.zip"
+    target = out_dir / "onestep-skill.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         zf.writestr("HOWTO.txt", README)
         for src, arc in FILES:

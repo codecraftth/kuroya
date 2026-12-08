@@ -4,7 +4,7 @@
 อ่านก่อนแตะโค้ด แล้วทำตามข้อตกลงด้านล่าง
 
 > คู่มือแบบละเอียด (ขั้นตอนทีละสเต็ป) อยู่ที่
-> [`.agents/skills/codecraft/SKILL.md`](.agents/skills/codecraft/SKILL.md)
+> [`.agents/skills/onestep/SKILL.md`](.agents/skills/onestep/SKILL.md)
 
 ## เริ่มงานทุกครั้ง: อ่านความจำก่อน
 

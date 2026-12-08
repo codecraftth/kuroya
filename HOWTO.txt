@@ -1,20 +1,17 @@
-CODECRAFT Skill (for AI agents)
-================================
+onestep — สกิลทำงานเองจนจบ (สำหรับ AI agent)
+============================================
 
-1) แตก zip นี้ที่ root ของ repo kuroya:
+คำสั่งเดียว:
+  bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้องการ>"
 
-   unzip codecraft-skill.zip -d /path/to/kuroya
+ได้อะไร:
+  - .onestep/TASK.md   งาน
+  - .onestep/PLAN.md   ไฟล์ที่เกี่ยวข้อง + ขั้นตอน + คำสั่งตรวจ
+  - ตอบกลับ "✅ พร้อมทำงาน — โหมดทำจนจบ"
 
-2) สั่ง agent:
+ให้ agent ทำต่อจนจบ:
+  python3 .agents/skills/onestep/onestep.py check
+  python3 .agents/skills/onestep/onestep.py review
+  python3 .agents/skills/onestep/onestep.py done   → /tmp/onestep.patch + .onestep/REPORT.md
 
-   "อ่าน AGENTS.md และ .agents/skills/codecraft/SKILL.md
-    แล้วรัน python3 scripts/agent_memory.py brief ก่อนเริ่มงาน"
-
-3) ก่อน commit:
-
-   python3 scripts/check_links.py
-   python3 scripts/bump_version.py --check
-
-รายละเอียดทั้งหมดอยู่ใน README.md
-วิธีลองทีละขั้น (พร้อมเกณฑ์ผ่าน): TRY-IT.md
-คำสั่งสำเร็จรูปสำหรับวางในแชทอื่น: COMMAND.md
+รายละเอียด: README.md · SKILL.md · RUNBOOK.md

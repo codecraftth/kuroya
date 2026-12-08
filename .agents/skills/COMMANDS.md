@@ -1,38 +1,35 @@
-# COMMANDS — kuroya (ไฟล์คำสั่งเดียว ครบทุกอย่าง)
+# COMMANDS — onestep (สกิลทำงานเองจนจบ)
 
-## ติดตั้ง + พร้อมใช้ (คำสั่งเดียวจบ)
+## รับงานครั้งเดียว
 ```bash
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้องการ>"
 ```
 
-## ตั้งงาน + ทำงานกับโค้ด (ชุดเดียว)
+## มี repo อยู่แล้ว
 ```bash
-bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
+cd kuroya && bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้องการ>"
 ```
 
-## ตรวจก่อนส่งงาน (ชุดเดียว)
+## ตอบบรรทัดเดียว / JSON
 ```bash
-python3 .agents/skills/kuroya/code.py check && python3 .agents/skills/kuroya/code.py review && git diff > /tmp/change.patch
+bash .agents/skills/onestep/onestep.sh --brief "งาน: ..."
+bash .agents/skills/onestep/onestep.sh --json  "งาน: ..."
 ```
+
+## ทุกคำสั่ง
+| ทำอะไร | คำสั่ง |
+|---|---|
+| รับงาน + วางแผน | `bash .agents/skills/onestep/onestep.sh "งาน: ..."` |
+| ตรวจความพร้อม | `bash .agents/skills/onestep/install.sh` |
+| ทดสอบทั้งวงจร | `bash .agents/skills/onestep/demo.sh` |
+| วางแผนใหม่ | `python3 .agents/skills/onestep/onestep.py plan` |
+| ตรวจ lint/test/syntax | `python3 .agents/skills/onestep/onestep.py check` |
+| ตรวจ diff | `python3 .agents/skills/onestep/onestep.py review` |
+| ปิดงาน (patch+report) | `python3 .agents/skills/onestep/onestep.py done` |
+| สถานะ | `python3 .agents/skills/onestep/onestep.py brief` |
+| ความจำ | `onestep.py remember "..." --tag gotcha` · `recall <คำ>` |
 
 ## ใช้กับโปรเจกต์อื่น
 ```bash
-mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/kuroya /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/kuroya/demo.sh
+mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
 ```
-
-## ทุกคำสั่ง (ตารางเดียว)
-| ทำอะไร | คำสั่ง |
-|---|---|
-| ติดตั้ง/ตรวจ/ทดสอบ/สร้าง TASK | `bash .agents/skills/kuroya/demo.sh` |
-| ตรวจอย่างเดียว | `bash .agents/skills/kuroya/install.sh` |
-| วางงาน → "พร้อมทำงาน" | `bash .agents/skills/kuroya/go.sh "งาน: ..."` · `--brief` · `--json` |
-| ทำทุกขั้นเอง (scan+แผน) | `python3 .agents/skills/kuroya/code.py auto` |
-| ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
-| วางแผน (+หาไฟล์ที่เกี่ยว) | `python3 .agents/skills/kuroya/code.py plan` |
-| รัน lint/test | `python3 .agents/skills/kuroya/code.py check` |
-| ตรวจ syntax เท่านั้น | `python3 .agents/skills/kuroya/code.py check --syntax-only` |
-| ตรวจ diff ก่อนส่ง | `python3 .agents/skills/kuroya/code.py review` |
-| ความจำ | `python3 .agents/skills/kuroya/memory.py brief\|learn\|recall\|forget\|stats` |
-| ส่งงานกลับ | `git diff > /tmp/change.patch` (ห้าม push) |
-
-> ฉบับเต็มของสกิล: `.agents/skills/kuroya/RUNBOOK.md`

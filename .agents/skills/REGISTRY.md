@@ -8,18 +8,18 @@
 
 | สกิล | สถานะ | สคริปต์ |
 |---|---|---|
-| `kuroya` | ครบ | install.sh, go.sh, demo.sh |
+| `onestep` | ครบ | install.sh, go.sh, demo.sh |
 
 ## คำสั่งของแต่ละสกิล
 
-### kuroya
+### onestep
 ```bash
 # ทดสอบ + สาธิต + คืนสภาพ
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/demo.sh
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/onestep/demo.sh
 
 # ติดตั้ง + ตรวจ
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/install.sh
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/onestep/install.sh
 
 # ตั้งงานให้ agent
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
+git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/onestep/go.sh "งาน: <ระบุงาน>"
 ```

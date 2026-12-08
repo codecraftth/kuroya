@@ -1,0 +1,30 @@
+# onestep — สกิลทำงานเองจนจบ (autopilot)
+
+รับงานจาก **ข้อความบรรทัดเดียว** แล้ววางแผนเอง แก้เอง ตรวจเอง ส่งกลับเป็น patch
+
+```bash
+bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้องการ>"
+```
+
+## ทำอะไรได้
+- ตั้งงาน + วิเคราะห์โปรเจกต์ + หาไฟล์ที่เกี่ยวข้อง → `.onestep/{TASK,PLAN}.md`
+- รัน lint/test/typecheck ที่ตรวจพบ (หรือตรวจ syntax ให้ถ้าไม่มี)
+- ตรวจ diff ก่อนส่ง (console.log, print, TODO, ไฟล์นอกขอบเขต, ไฟล์เปลี่ยนเยอะเกิน)
+- ปิดงาน → `/tmp/onestep.patch` + `.onestep/REPORT.md`
+
+## คำสั่ง
+| ทำอะไร | คำสั่ง |
+|---|---|
+| รับงาน (ครั้งเดียว) | `bash .agents/skills/onestep/onestep.sh "งาน: ..."` |
+| รับงานแบบบรรทัดเดียว | `…/onestep.sh --brief "งาน: ..."` |
+| สถานะเครื่องอ่าน | `…/onestep.sh --json "งาน: ..."` |
+| วางแผนใหม่ | `python3 .agents/skills/onestep/onestep.py plan` |
+| ตรวจ lint/test | `onestep.py check` |
+| ตรวจ diff | `onestep.py review` |
+| ปิดงาน | `onestep.py done` |
+| ความจำ | `onestep.py remember "..." --tag gotcha` · `recall <คำ>` |
+
+## ติดตั้งในโปรเจกต์อื่น
+```bash
+mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
+```

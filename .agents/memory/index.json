@@ -487,8 +487,22 @@
       "created": "2026-12-08T05:14 UTC",
       "updated": "2026-12-08T05:14 UTC",
       "hits": 1
+    },
+    {
+      "id": 38,
+      "tag": "decision",
+      "text": "สกิลปัจจุบัน = onestep เท่านั้น (kuroya ถูกลบแล้ว): .agents/skills/onestep/ — รับงานด้วย onestep.sh \"งาน: ...\" แล้วตอบ พร้อมทำงาน, ต่อด้วย onestep.py plan|check|review|done (patch=/tmp/onestep.patch, report=.onestep/REPORT.md); zip=onestep-skill.zip (14.7KB, 8 ไฟล์)",
+      "keys": [
+        "onestep",
+        "skill",
+        "rename"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T05:17 UTC",
+      "updated": "2026-12-08T05:17 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 38,
+  "next_id": 39,
   "sessions": []
 }
