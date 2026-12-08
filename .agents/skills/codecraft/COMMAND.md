@@ -5,6 +5,20 @@
 
 ---
 
+## แบบ 0 — ถ้ามันบอกว่า "ไม่พบโฟลเดอร์ / ไม่มีไฟล์" (วางก่อนเลย)
+
+```text
+ยังไม่มี repo ในเครื่อง — ให้ทำตามนี้ก่อนแล้วค่อยรายงาน (ไม่ต้องถามผม):
+1. git clone --depth 1 https://github.com/codecraftth/kuroya.git ./kuroya
+2. cd kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d .
+3. python3 scripts/agent_memory.py brief
+4. python3 scripts/check_links.py
+ใช้ path relative (./kuroya) ไม่ต้องใช้ ~ และรายงานผล 4 ข้อ:
+cache/manifest, gotcha, todo, ผล check_links — แล้วรอคำสั่งผมห้ามแก้โค้ดก่อน
+```
+
+---
+
 ## แบบ A — สั่งงานเต็มรูปแบบ (แนะนำ)
 
 คัดลอกทั้งบล็อกด้านล่างไปวาง แล้วแนบ `codecraft-skill.zip` ด้วย (ถ้าแนบไม่ได้ ปล่อยให้มันโหลดจากลิงก์)

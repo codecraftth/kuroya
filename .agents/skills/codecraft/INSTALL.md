@@ -5,6 +5,26 @@
 
 ---
 
+## แบบ 0 — ⭐ แชทที่ยังไม่มีอะไรเลย (ใช้บ่อยที่สุด)
+
+ถ้า agent ฟ้องทำนอง **"~/kuroya doesn't exist / provide project files"**
+ให้ส่งบล็อกนี้ไปทั้งก้อน — มันจะสร้างทุกอย่างเองแล้วรายงานผล:
+
+```bash
+git clone --depth 1 https://github.com/codecraftth/kuroya.git ./kuroya \
+  && cd kuroya \
+  && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . \
+  && python3 scripts/agent_memory.py brief \
+  && python3 scripts/check_links.py
+```
+
+หมายเหตุ 3 ข้อ (บอก agent ไปด้วยได้เลย):
+- ใช้ path **relative** (`./kuroya`) ไม่ใช่ `~` — บาง workspace ไม่มี home dir จริง
+- repo หนัก ~230 MB (มี WASM/video) ถ้าโคลนช้าให้ใช้ `--depth 1` ตามด้านบน
+- ต้องการสาขาล่าสุดที่ยังไม่ merge: เพิ่ม `-b arena/57222170-kuroya` หลัง `--depth 1`
+
+---
+
 ## แบบ 1 — มี repo อยู่แล้ว (เร็วสุด, ไม่ต้องโหลดอะไร)
 
 ชุดสกิลถูก commit ไว้ใน repo นี้แล้วที่ `.agents/skills/codecraft/codecraft-skill.zip`

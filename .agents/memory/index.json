@@ -236,8 +236,22 @@
       "created": "2026-12-08T03:45 UTC",
       "updated": "2026-12-08T03:45 UTC",
       "hits": 1
+    },
+    {
+      "id": 19,
+      "tag": "gotcha",
+      "text": "ถ้า agent แชทอื่นฟ้อง 'ไม่พบ ~/kuroya' ให้ส่งบล็อก clone --depth 1 https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && unzip -o .agents/skills/codecraft/codecraft-skill.zip -d . && python3 scripts/agent_memory.py brief && python3 scripts/check_links.py (ใช้ path relative ไม่ใช้ ~)",
+      "keys": [
+        "install",
+        "clone",
+        "nofile"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:47 UTC",
+      "updated": "2026-12-08T03:47 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 19,
+  "next_id": 20,
   "sessions": []
 }
