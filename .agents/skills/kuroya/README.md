@@ -17,7 +17,7 @@ cd /path/to/project && bash .agents/skills/kuroya/demo.sh
 | ดูบริบท/ความจำ | `python3 .agents/skills/kuroya/memory.py brief` |
 | จำสิ่งใหม่ | `python3 .agents/skills/kuroya/memory.py learn "..." --tag gotcha` |
 | ค้นความจำ | `python3 .agents/skills/kuroya/memory.py recall <คำ>` |
-| ตั้งงาน | `bash .agents/skills/kuroya/go.sh "งาน: ..."` |
+| วางงาน → พร้อมทำงาน | `bash .agents/skills/kuroya/go.sh "งาน: ..."` (หรือ `echo "งาน" \| bash …`) |
 | ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
 | ทำทุกขั้นเอง (scan+แผน) | `python3 .agents/skills/kuroya/code.py auto` |
 | วางแผนงาน | `python3 .agents/skills/kuroya/code.py plan "งาน..."` |

@@ -104,8 +104,8 @@ else
   else
     printf '  งาน    : (ยังไม่มี)\n'
     printf '\n  %sขั้นต่อไป — เลือกอย่างใดอย่างหนึ่ง (ไม่ต้องถามกลับว่าเอาแบบไหน):%s\n' "$GRN" "$RST"
-    printf '    ตั้งงานแล้วให้ลงมือเลย: bash .agents/skills/%s/go.sh "งาน: <งานที่ต้องการ>"\n' "$SKILL_NAME"
-    printf '    ให้ agent สำรวจ+เสนอแนะ: bash .agents/skills/%s/go.sh "สำรวจโปรเจกต์ สรุปสิ่งที่ควรปรับ แล้วเสนอแผน"\n' "$SKILL_NAME"
+    printf '    วางงานแล้วรันครั้งเดียว: bash .agents/skills/%s/go.sh "งาน: <งานที่ต้องการ>"\n' "$SKILL_NAME"
+    printf '    จะได้คำตอบ "✅ พร้อมทำงาน" + .agent/TASK.md + .agent/PLAN.md\n' "$SKILL_NAME"
   fi
   printf '\n  หรือใช้เอง: python3 .agents/skills/%s/code.py auto | check | review\n' "$SKILL_NAME"
 fi

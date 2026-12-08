@@ -25,7 +25,7 @@ mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/kuroya /path/to
 |---|---|
 | ติดตั้ง/ตรวจ/ทดสอบ/สร้าง TASK | `bash .agents/skills/kuroya/demo.sh` |
 | ตรวจอย่างเดียว | `bash .agents/skills/kuroya/install.sh` |
-| ตั้งงาน | `bash .agents/skills/kuroya/go.sh "งาน: ..."` |
+| วางงาน → "พร้อมทำงาน" | `bash .agents/skills/kuroya/go.sh "งาน: ..."` · `--brief` · `--json` |
 | ทำทุกขั้นเอง (scan+แผน) | `python3 .agents/skills/kuroya/code.py auto` |
 | ดูสภาพโปรเจกต์ | `python3 .agents/skills/kuroya/code.py scan` |
 | วางแผน (+หาไฟล์ที่เกี่ยว) | `python3 .agents/skills/kuroya/code.py plan` |

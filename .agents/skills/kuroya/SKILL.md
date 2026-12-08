@@ -62,8 +62,11 @@ python3 .agents/skills/kuroya/memory.py stats
 
 ```bash
 bash .agents/skills/kuroya/go.sh "งาน: <ระบุงาน>"
+echo "งาน..." | bash .agents/skills/kuroya/go.sh        # ทาง stdin
+bash .agents/skills/kuroya/go.sh --brief "งาน: ..."      # ตอบบรรทัดเดียว
 ```
-สร้าง `.agent/TASK.md` → บอก agent: *"อ่าน .agent/TASK.md แล้วลงมือ, ทดสอบ, ส่งกลับเป็น git diff (ห้าม push)"*
+ตอบกลับ `✅ พร้อมทำงาน` พร้อมชื่อไฟล์ที่เกี่ยว — **ไม่ถามกลับ** และไม่ต้องสั่งซ้ำ
+สร้าง `.agent/TASK.md` + `.agent/PLAN.md` แล้วลงมือได้เลย
 
 ## 5. กติกากลาง (ใช้กับทุกโปรเจกต์)
 
