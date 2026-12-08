@@ -3,7 +3,7 @@
 > ไฟล์นี้สร้างอัตโนมัติจาก `scripts/agent_memory.py` — **ห้ามแก้มือ**
 > แก้ที่ `scripts/agent_memory.py learn "..."` หรือแก้ `index.json`
 
-อัปเดต: 2026-12-08T03:38 UTC · facts: 14 · branch: `arena/57222170-kuroya`
+อัปเดต: 2026-12-08T03:40 UTC · facts: 15 · branch: `arena/57222170-kuroya`
 
 ## สถานะปัจจุบันของ repo (ตรวจสดทุกครั้งที่สร้าง)
 
@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `af7aa4f feat(skill): ชุดสกิลแจกจ่าย + โหมด portable สำหรับแชท/agent อื่น`
+- commit ล่าสุด: `accf2d6 docs(skill): TRY-IT.md คู่มือลองใช้ในแชทอื่น (5 ขั้น + เกณฑ์ผ่าน) บรรจุใน zip`
 
 ## กับดัก (เจอมาแล้ว)
 
@@ -41,4 +41,5 @@
 - **#11** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T03:33 UTC `[verify]` _(อัปเดต 2026-12-08)_
 - **#12** ตรวจ 2 ชุด (assets, version) → ผ่านทั้งหมด เมื่อ 2026-12-08T03:35 UTC `[verify]` _(อัปเดต 2026-12-08)_
 - **#13** ชุดสกิลแจกได้ที่ distribute/codecraft-skill.zip (สร้างใหม่ด้วย scripts/distribute_skill.py) วางทับที่ root repo ปลายทางแล้วสั่ง agent อ่าน AGENTS.md + agent_memory.py brief `[skill, zip, distribute]` _(อัปเดต 2026-12-08)_
+- **#15** ชุดสกิลแจกจ่ายผ่าน Google Drive แล้ว: https://drive.google.com/file/d/1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ/view (codecraft-skill.zip, public link, 30 KB) — สร้างใหม่ได้ด้วย scripts/distribute_skill.py แล้ว upload ทับ `[drive, zip, distribute]` _(อัปเดต 2026-12-08)_
 

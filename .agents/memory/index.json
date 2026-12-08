@@ -183,8 +183,22 @@
       "created": "2026-12-08T03:38 UTC",
       "updated": "2026-12-08T03:38 UTC",
       "hits": 1
+    },
+    {
+      "id": 15,
+      "tag": "fact",
+      "text": "ชุดสกิลแจกจ่ายผ่าน Google Drive แล้ว: https://drive.google.com/file/d/1Ey3uzrD7WwwvoS3GgManu_8VT_9x9fhJ/view (codecraft-skill.zip, public link, 30 KB) — สร้างใหม่ได้ด้วย scripts/distribute_skill.py แล้ว upload ทับ",
+      "keys": [
+        "drive",
+        "zip",
+        "distribute"
+      ],
+      "source": "manual",
+      "created": "2026-12-08T03:40 UTC",
+      "updated": "2026-12-08T03:40 UTC",
+      "hits": 1
     }
   ],
-  "next_id": 15,
+  "next_id": 16,
   "sessions": []
 }
