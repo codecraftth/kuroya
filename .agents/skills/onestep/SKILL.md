@@ -56,7 +56,14 @@ tag: `fact` `convention` `gotcha` `decision` `command` `todo` `todo-done` `actio
 | review ยาว | `review: ✅ ไม่พบปัญหา` |
 | done | `done: ✅ patch=/tmp/onestep.patch` |
 
-## 5. คำสั่งทั้งหมด
+## 5. อัปเดตสกิล (แล้วหยุด)
+```bash
+bash .agents/skills/onestep/sync.sh          # ดึงเวอร์ชันล่าสุดจาก branch แล้วจบ ไม่เริ่มงาน
+bash .agents/skills/onestep/sync.sh --check  # เช็กอย่างเดียว
+```
+สถานะที่คืน: `updated` · `up-to-date` · `update-available` · `offline` · `not-found`
+
+## 6. คำสั่งทั้งหมด
 | ทำอะไร | คำสั่ง |
 |---|---|
 | รับงาน + วางแผน | `bash .agents/skills/onestep/onestep.sh "งาน: ..."` |
@@ -71,7 +78,7 @@ tag: `fact` `convention` `gotcha` `decision` `command` `todo` `todo-done` `actio
 
 ข้อมูลของสกิลอยู่ใน `.onestep/` ของโปรเจกต์ที่ใช้ (ไม่ปนข้ามโปรเจกต์)
 
-## 6. ย้ายไปโปรเจกต์อื่น
+## 7. ย้ายไปโปรเจกต์อื่น
 ```bash
 mkdir -p /path/to/project/.agents/skills && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/onestep.sh "งาน: ..."
 ```

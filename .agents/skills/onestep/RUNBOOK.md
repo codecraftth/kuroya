@@ -14,6 +14,13 @@ python3 .agents/skills/onestep/onestep.py review   # ตรวจ diff
 python3 .agents/skills/onestep/onestep.py done     # patch + report
 ```
 
+## อัปเดตสกิลแล้วหยุดทันที (ไม่เริ่มงาน)
+```bash
+bash .agents/skills/onestep/sync.sh          # อัปเดตเวอร์ชันล่าสุด → จบ
+bash .agents/skills/onestep/sync.sh --check  # ดูว่ามีของใหม่ไหม (ไม่แก้อะไร)
+bash .agents/skills/onestep/sync.sh --json   # {"status":"updated|up-to-date|...","changed":N}
+```
+
 ## ทางลัด
 | ต้องการ | คำสั่ง |
 |---|---|

@@ -20,6 +20,7 @@ bash .agents/skills/onestep/onestep.sh --json  "งาน: ..."
 | ทำอะไร | คำสั่ง |
 |---|---|
 | รับงาน + วางแผน | `bash .agents/skills/onestep/onestep.sh "งาน: ..."` |
+| อัปเดตสกิล (แล้วหยุด) | `bash .agents/skills/onestep/sync.sh` · `--check` · `--json` |
 | ตรวจความพร้อม | `bash .agents/skills/onestep/install.sh` |
 | ทดสอบทั้งวงจร | `bash .agents/skills/onestep/demo.sh` |
 | วางแผนใหม่ | `python3 .agents/skills/onestep/onestep.py plan` |

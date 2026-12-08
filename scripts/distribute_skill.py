@@ -24,6 +24,7 @@ FILES = [
     (SKILL_DIR / "RUNBOOK.md", "RUNBOOK.md"),
     (SKILL_DIR / "onestep.py", "onestep.py"),
     (SKILL_DIR / "onestep.sh", "onestep.sh"),
+    (SKILL_DIR / "sync.sh", "sync.sh"),
     (SKILL_DIR / "install.sh", "install.sh"),
     (SKILL_DIR / "demo.sh", "demo.sh"),
 ]
