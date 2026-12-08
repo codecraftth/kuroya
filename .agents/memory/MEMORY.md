@@ -11,7 +11,7 @@
 - index.html อ้าง asset 136 จุด · JS 270 ไฟล์ · CSS 139 ไฟล์
 - สคริปต์ออฟไลน์ล่าสุด: `cc-motion-offline-v124.js` · manifest สะสม 116 ไฟล์
 - บทเรียน: 43 บท (7 core + push จาก v41-*/v56-*)
-- commit ล่าสุด: `b1a99bc chore(memory): บันทึกชื่อสกิลใหม่ kuroya + คำสั่งพร้อมใช้`
+- commit ล่าสุด: `a054714 refactor(skill): kuroya เป็น workspace skill — ไม่ผูกกับเว็บ (ตรวจ workspace/เทสเครื่องมือ/สาธิตกลาง)`
 
 ## กับดัก (เจอมาแล้ว)
 
