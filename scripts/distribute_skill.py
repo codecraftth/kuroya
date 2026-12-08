@@ -23,7 +23,6 @@ SCRIPTS = ["agent_memory.py", "check_links.py", "bump_version.py", "serve_codecr
 FILES = [
     (SKILL_DIR / "SKILL.md", "SKILL.md"),
     (SKILL_DIR / "README.md", "README.md"),
-    (SKILL_DIR / "COMMAND.md", "COMMAND.md"),
     (SKILL_DIR / "INSTALL.md", "INSTALL.md"),
     (SKILL_DIR / "ONE-LINER.md", "ONE-LINER.md"),
     (ROOT / "AGENTS.md", "AGENTS.md"),
