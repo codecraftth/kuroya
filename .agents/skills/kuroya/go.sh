@@ -18,6 +18,7 @@ for a in "$@"; do
   esac
 done
 TASK="${ARGS[*]:-}"
+TASK="$(printf '%s' "$TASK" | sed 's/^[[:space:]]*งาน[[:space:]]*:[[:space:]]*//')"
 
 # รับงานจาก stdin ได้ (กรณีวางข้อความยาว ๆ หรือ heredoc)
 if [ -z "$TASK" ] && [ ! -t 0 ]; then
