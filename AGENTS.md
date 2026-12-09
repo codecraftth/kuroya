@@ -92,3 +92,6 @@ python3 scripts/serve_codecraft.py --port 8000   # เปิด http://localhost
 push ขึ้น branch ที่ `pages.yml` ฟังอยู่ → GitHub Actions publish `codecraft/`
 ขึ้น Pages (`Settings → Pages → Source = GitHub Actions`)
 ชื่อ environment/URL อยู่ใน log ของ workflow
+
+> **งบพื้นที่: ≤ 25 MB ต่อ session** — ตรวจด้วย `bash scripts/check_budget.sh` ก่อนจบงานทุกครั้ง
+> วิธีติดตั้งแบบเบา (2 MB) อยู่ใน [INSTALL.md](INSTALL.md) — ห้ามโคลน `codecraft/assets/vendor` และ `assets/videos`
