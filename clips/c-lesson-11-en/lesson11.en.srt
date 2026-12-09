@@ -1,0 +1,151 @@
+1
+00:00:00,00 --> 00:00:06,00
+Welcome back! In this lesson we'll learn how to search for data inside an array.
+
+2
+00:00:06,00 --> 00:00:13,00
+The technique is called linear search: we check the array one element at a time.
+
+3
+00:00:13,00 --> 00:00:20,00
+When we find the value we're looking for, we store its index and stop with break.
+
+4
+00:00:20,00 --> 00:00:27,00
+And we use found = -1 to represent the state where nothing has been found yet.
+
+5
+00:00:27,00 --> 00:00:34,50
+Let's compare two situations: verifying a position we already know, and searching step by step.
+
+6
+00:00:34,50 --> 00:00:41,50
+If you know the exact position, you can use the index immediately to read the value.
+
+7
+00:00:41,50 --> 00:00:48,50
+If you don't know the position, you have to scan from the beginning, one element at a time.
+
+8
+00:00:48,50 --> 00:00:55,50
+When an element equals the target, save the index, then break out of the loop.
+
+9
+00:00:55,50 --> 00:01:02,50
+Here is the whole algorithm in four steps. Step one: set the target and let found equal -1.
+
+10
+00:01:02,50 --> 00:01:09,50
+Step two: use a for loop from index zero up to the last element.
+
+11
+00:01:09,50 --> 00:01:16,50
+Step three: if a[i] equals the target, store i and break.
+
+12
+00:01:16,50 --> 00:01:24,00
+Step four: after the loop, check whether found is still -1.
+
+13
+00:01:24,00 --> 00:01:31,00
+Let's look at a real example where the element is found.
+
+14
+00:01:31,00 --> 00:01:38,00
+Our array a has four elements: 12, 25, 18 and 30.
+
+15
+00:01:38,00 --> 00:01:45,00
+We set the target to 18 and start with found equal to -1.
+
+16
+00:01:45,00 --> 00:01:52,00
+Now we run the loop, checking a[i] starting from index zero.
+
+17
+00:01:52,00 --> 00:01:59,50
+When i equals 2, a[2] is 18, so we save the value and break.
+
+18
+00:01:59,50 --> 00:02:06,50
+After the loop, found is no longer -1, so we print: Found at 2.
+
+19
+00:02:06,50 --> 00:02:14,00
+Case one: the value is at the very first position, so found becomes zero and we stop immediately.
+
+20
+00:02:14,00 --> 00:02:21,50
+Case two: the value is somewhere in the middle, so found becomes 2 and the loop breaks.
+
+21
+00:02:21,50 --> 00:02:29,00
+Case three: the value is not in the array at all, so found stays at -1.
+
+22
+00:02:29,00 --> 00:02:36,50
+That's why we must separate found equals zero from not found at all.
+
+23
+00:02:36,50 --> 00:02:43,50
+Now change the target to 99, a value that doesn't exist in the array.
+
+24
+00:02:43,50 --> 00:02:50,50
+The loop checks all four elements, but none of them equals 99.
+
+25
+00:02:50,50 --> 00:02:58,00
+When the loop ends, found is still -1, so the else branch prints: Not found.
+
+26
+00:02:58,00 --> 00:03:05,00
+Before we finish, here are three common mistakes to avoid.
+
+27
+00:03:05,00 --> 00:03:12,00
+First: always start found at -1, not at 0, or you'll confuse index zero with not found.
+
+28
+00:03:12,00 --> 00:03:19,00
+Second: use break so the loop stops at the first match instead of scanning everything.
+
+29
+00:03:19,00 --> 00:03:26,00
+Third: keep the condition i < n so you never read past the end of the array.
+
+30
+00:03:26,00 --> 00:03:33,00
+Quick quiz: what does found equal to -1 mean?
+
+31
+00:03:33,00 --> 00:03:40,00
+A: the value was found at the start. B: the value has not been found yet.
+
+32
+00:03:40,00 --> 00:03:47,00
+The answer is B, because a real index always starts at zero.
+
+33
+00:03:47,00 --> 00:03:54,00
+Let's summarise what we covered in this lesson.
+
+34
+00:03:54,00 --> 00:04:01,00
+Linear search checks elements one by one from the start of the array.
+
+35
+00:04:01,00 --> 00:04:08,00
+Use found equal to -1 as the starting value before you begin searching.
+
+36
+00:04:08,00 --> 00:04:15,00
+When you find a match, set found to i, then break out of the loop.
+
+37
+00:04:15,00 --> 00:04:22,00
+After the loop, check that found is not -1 to confirm the search succeeded.
+
+38
+00:04:22,00 --> 00:04:30,00
+That's all for lesson eleven. Now open the IDE and try the code yourself. See you next time!

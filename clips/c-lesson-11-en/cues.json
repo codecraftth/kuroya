@@ -1,0 +1,230 @@
+[
+ {
+  "i": 1,
+  "start": 0.0,
+  "end": 6.0,
+  "text": "Welcome back! In this lesson we'll learn how to search for data inside an array."
+ },
+ {
+  "i": 2,
+  "start": 6.0,
+  "end": 13.0,
+  "text": "The technique is called linear search: we check the array one element at a time."
+ },
+ {
+  "i": 3,
+  "start": 13.0,
+  "end": 20.0,
+  "text": "When we find the value we're looking for, we store its index and stop with break."
+ },
+ {
+  "i": 4,
+  "start": 20.0,
+  "end": 27.0,
+  "text": "And we use found = -1 to represent the state where nothing has been found yet."
+ },
+ {
+  "i": 5,
+  "start": 27.0,
+  "end": 34.5,
+  "text": "Let's compare two situations: verifying a position we already know, and searching step by step."
+ },
+ {
+  "i": 6,
+  "start": 34.5,
+  "end": 41.5,
+  "text": "If you know the exact position, you can use the index immediately to read the value."
+ },
+ {
+  "i": 7,
+  "start": 41.5,
+  "end": 48.5,
+  "text": "If you don't know the position, you have to scan from the beginning, one element at a time."
+ },
+ {
+  "i": 8,
+  "start": 48.5,
+  "end": 55.5,
+  "text": "When an element equals the target, save the index, then break out of the loop."
+ },
+ {
+  "i": 9,
+  "start": 55.5,
+  "end": 62.5,
+  "text": "Here is the whole algorithm in four steps. Step one: set the target and let found equal -1."
+ },
+ {
+  "i": 10,
+  "start": 62.5,
+  "end": 69.5,
+  "text": "Step two: use a for loop from index zero up to the last element."
+ },
+ {
+  "i": 11,
+  "start": 69.5,
+  "end": 76.5,
+  "text": "Step three: if a[i] equals the target, store i and break."
+ },
+ {
+  "i": 12,
+  "start": 76.5,
+  "end": 84.0,
+  "text": "Step four: after the loop, check whether found is still -1."
+ },
+ {
+  "i": 13,
+  "start": 84.0,
+  "end": 91.0,
+  "text": "Let's look at a real example where the element is found."
+ },
+ {
+  "i": 14,
+  "start": 91.0,
+  "end": 98.0,
+  "text": "Our array a has four elements: 12, 25, 18 and 30."
+ },
+ {
+  "i": 15,
+  "start": 98.0,
+  "end": 105.0,
+  "text": "We set the target to 18 and start with found equal to -1."
+ },
+ {
+  "i": 16,
+  "start": 105.0,
+  "end": 112.0,
+  "text": "Now we run the loop, checking a[i] starting from index zero."
+ },
+ {
+  "i": 17,
+  "start": 112.0,
+  "end": 119.5,
+  "text": "When i equals 2, a[2] is 18, so we save the value and break."
+ },
+ {
+  "i": 18,
+  "start": 119.5,
+  "end": 126.5,
+  "text": "After the loop, found is no longer -1, so we print: Found at 2."
+ },
+ {
+  "i": 19,
+  "start": 126.5,
+  "end": 134.0,
+  "text": "Case one: the value is at the very first position, so found becomes zero and we stop immediately."
+ },
+ {
+  "i": 20,
+  "start": 134.0,
+  "end": 141.5,
+  "text": "Case two: the value is somewhere in the middle, so found becomes 2 and the loop breaks."
+ },
+ {
+  "i": 21,
+  "start": 141.5,
+  "end": 149.0,
+  "text": "Case three: the value is not in the array at all, so found stays at -1."
+ },
+ {
+  "i": 22,
+  "start": 149.0,
+  "end": 156.5,
+  "text": "That's why we must separate found equals zero from not found at all."
+ },
+ {
+  "i": 23,
+  "start": 156.5,
+  "end": 163.5,
+  "text": "Now change the target to 99, a value that doesn't exist in the array."
+ },
+ {
+  "i": 24,
+  "start": 163.5,
+  "end": 170.5,
+  "text": "The loop checks all four elements, but none of them equals 99."
+ },
+ {
+  "i": 25,
+  "start": 170.5,
+  "end": 178.0,
+  "text": "When the loop ends, found is still -1, so the else branch prints: Not found."
+ },
+ {
+  "i": 26,
+  "start": 178.0,
+  "end": 185.0,
+  "text": "Before we finish, here are three common mistakes to avoid."
+ },
+ {
+  "i": 27,
+  "start": 185.0,
+  "end": 192.0,
+  "text": "First: always start found at -1, not at 0, or you'll confuse index zero with not found."
+ },
+ {
+  "i": 28,
+  "start": 192.0,
+  "end": 199.0,
+  "text": "Second: use break so the loop stops at the first match instead of scanning everything."
+ },
+ {
+  "i": 29,
+  "start": 199.0,
+  "end": 206.0,
+  "text": "Third: keep the condition i < n so you never read past the end of the array."
+ },
+ {
+  "i": 30,
+  "start": 206.0,
+  "end": 213.0,
+  "text": "Quick quiz: what does found equal to -1 mean?"
+ },
+ {
+  "i": 31,
+  "start": 213.0,
+  "end": 220.0,
+  "text": "A: the value was found at the start. B: the value has not been found yet."
+ },
+ {
+  "i": 32,
+  "start": 220.0,
+  "end": 227.0,
+  "text": "The answer is B, because a real index always starts at zero."
+ },
+ {
+  "i": 33,
+  "start": 227.0,
+  "end": 234.0,
+  "text": "Let's summarise what we covered in this lesson."
+ },
+ {
+  "i": 34,
+  "start": 234.0,
+  "end": 241.0,
+  "text": "Linear search checks elements one by one from the start of the array."
+ },
+ {
+  "i": 35,
+  "start": 241.0,
+  "end": 248.0,
+  "text": "Use found equal to -1 as the starting value before you begin searching."
+ },
+ {
+  "i": 36,
+  "start": 248.0,
+  "end": 255.0,
+  "text": "When you find a match, set found to i, then break out of the loop."
+ },
+ {
+  "i": 37,
+  "start": 255.0,
+  "end": 262.0,
+  "text": "After the loop, check that found is not -1 to confirm the search succeeded."
+ },
+ {
+  "i": 38,
+  "start": 262.0,
+  "end": 270.0,
+  "text": "That's all for lesson eleven. Now open the IDE and try the code yourself. See you next time!"
+ }
+]
