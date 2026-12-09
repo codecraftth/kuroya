@@ -1,0 +1,49 @@
+{
+  "root_name": "CODECRAFT (Google Drive ที่เชื่อมอยู่)",
+  "checked_at": "2026-12-09",
+  "checked_via": "google_drive connector (search_files / read_file_text)",
+  "folders": [
+    {"num": 1, "id": "1HA8AvgZh_Tf64-UP8ESkWih12_zhc5mG", "name": "C - บทที่ 1 ชนิดข้อมูลและตัวแปร"},
+    {"num": 2, "id": "1iwt7O5kK9SjEOq-vjIqnKseuydoQ44o7", "name": "C - บทที่ 2 โครงสร้างควบคุม"},
+    {"num": 3, "id": "1c2Tg1HowCgZssF1c4PYHWtlIPLPxzktc", "name": "C - บทที่ 3 ฟังก์ชัน"},
+    {"num": 4, "id": "1o6G-EhUiHmhzt7kn3tItdv3ZrJ5xVy9w", "name": "C - บทที่ 4 อาเรย์"},
+    {"num": 5, "id": "1G-HRIsXRTmsSwClC4om7c_luWUhkreDw", "name": "C - บทที่ 5 พอยน์เตอร์และหน่วยความจำ"},
+    {"num": 6, "id": "1iHRAhQgRdXndez90CTZeUadnT_vMhq4s", "name": "C - บทที่ 6 สตริงและข้อความ (ยังไม่พบคลิป)"},
+    {"num": 7, "id": "1dmEEVHs5UzsM0I-lVDhgl5JNwHGARe94", "name": "C - บทที่ 7 โครงสร้างข้อมูล struct (ยังไม่พบคลิป)"},
+    {"num": 0, "id": "1FndHF1l_CUITMOyvNTAd6kxYfz4Nd-Uw", "name": "คลิปเปรียบเทียบและสำเนา (ไม่ใช่คลิปหลัก)"}
+  ],
+  "items": [
+    {"num": 1, "kind": "video", "id": "127FMBW88V58k3FH-to4xZxhGZDeDIh3r", "name": "CODECRAFT_Mali_Lesson บทที่ 1.mp4", "lang": "th", "size": 29915649},
+    {"num": 1, "kind": "video", "id": "1pg_Gfn3oW73z8V7mYInB_6CHnkIWlSo3", "name": "CODECRAFT_Lesson1_Variables_EN_v4_lipsync.mp4", "lang": "en", "size": 11638066},
+    {"num": 1, "kind": "video", "id": "1ISbg6we8RzLrO8F7kVtcJ9JxcBACcrI_", "name": "CODECRAFT_Lesson1_Variables_EN_v3_natural.mp4", "lang": "en", "size": 11663154},
+    {"num": 1, "kind": "video", "id": "1s8gjyYQCA5fRRRpDQtc1_YDnzL006fj8", "name": "CODECRAFT_Lesson1_Variables_EN_v2.mp4", "lang": "en", "size": 8555634},
+    {"num": 2, "kind": "video", "id": "1sZm6QL_-2jZ2xBjhCabzWXVT9rlik7Sb", "name": "CODECRAFT_บทเรียนที่_2_ฉบับล่าสุด.mp4", "lang": "th", "size": 12629495},
+    {"num": 2, "kind": "video", "id": "1eqMUJxUNvTjnCYFjGhiqvxbLRj-li5Y4", "name": "CODECRAFT_Lesson2_Slide_Transitions.mp4", "lang": "th", "size": 12152387},
+    {"num": 3, "kind": "video", "id": "1CrGgtYkz_2bWkoBgF1f3PNHsHmN1x7jA", "name": "CODECRAFT_บทเรียนที่_3_ฟังก์ชัน (ฉบับปรับสไลด์).mp4", "lang": "th", "size": 9354312},
+    {"num": 4, "kind": "video", "id": "1-rlFzs8XTNDchHqMvi7YrigzHXWw-qIA", "name": "CODECRAFT_บทเรียนที่_4_อาร์เรย์ (ไม่มีเสียงบรรยาย).mp4", "lang": "th", "size": 10501489},
+    {"num": 5, "kind": "video", "id": "16bjUU2X5ZGlRJdWiDQQUxenkajhbKd2t", "name": "CODECRAFT_บทเรียนที่_5_พอยน์เตอร์ (ไม่มีเสียงบรรยาย).mp4", "lang": "th", "size": 7909108},
+    {"num": 10, "kind": "video", "id": "1Sk0eg3nW8LBy5woDnrEXQZjyQgCViNdt", "name": "CODECRAFT_ภาษา_C_บทที่_10_หน่วยความจำแบบไดนามิก_Final.mp4", "lang": "th"},
+    {"num": 11, "kind": "video", "id": "1Hi1WV9igamOAEwXdONY7fav9fMLd-Nrm", "name": "CODECRAFT_ภาษา_C_บทที่_11_ค้นหาข้อมูลในอาร์เรย์_Final.mp4", "lang": "th"},
+    {"num": 12, "kind": "video", "id": "1vYFe1GnYsM7XSINMHY1udSIzPL4xMNqY", "name": "CODECRAFT_ภาษา_C_บทที่_12_เรียงลำดับและทบทวน_Final.mp4", "lang": "th"},
+    {"num": 10, "kind": "script", "id": "1NhJJLSXedbrQp-Cmddti-TZGt_XYWXXP", "name": "CODECRAFT_ภาษาC_บท10_บทพูด.txt"},
+    {"num": 10, "kind": "srt", "id": "1EgfVj7IHzsaREaHrZqs-m0J2IGPfYt6u", "name": "CODECRAFT_ภาษา_C_บทที่_10_บทพูดและซับ.srt"},
+    {"num": 11, "kind": "script", "id": "13Ey3HzVlUN7ad8NHhoSBMPGzne0OYGQ3", "name": "CODECRAFT_ภาษาC_บท11_บทพูด.txt"},
+    {"num": 11, "kind": "srt", "id": "1riLjxnpwDzAhZH9OhAaVguOFbf5efzaV", "name": "CODECRAFT_ภาษา_C_บทที่_11_บทพูดและซับ.srt"},
+    {"num": 0, "kind": "helper", "id": "11f7GkqNDRHZDb0qgEnI-wTQXa3mbqqd6", "name": "CODECRAFT-helper-เพิ่มคลิปบทเรียน-C-2-5.zip", "size": 40400000},
+    {"num": 0, "kind": "helper", "id": "1spkMifGnoQODpn4tTBxKHxQOelQJRJRf", "name": "codecraft-mobile-video-helper.zip"},
+    {"num": 0, "kind": "helper", "id": "1Zn8qPDmh9izSzUuPn_6W2pzBohxT2dtO", "name": "codecraft-fullscreen-profile-helper.zip"}
+  ],
+  "coverage": {
+    "have_video": [1, 2, 3, 4, 5, 10, 11, 12],
+    "have_script_or_srt": [10, 11],
+    "missing_video": [6, 7, 8, 9],
+    "missing_all": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  },
+  "notes": [
+    "ไดรฟ์ที่เชื่อมมีโฟลเดอร์บท 1-7 แยกเป็นโฟลเดอร์ (บท 6-7 ยังไม่มีไฟล์คลิป)",
+    "บท 8-9 ไม่พบทั้งโฟลเดอร์และไฟล์ ในไดรฟ์นี้",
+    "บท 10-12 มีทั้งวิดีโอ Final และสคริปต์ .txt/.srt ครบ → ใช้เป็นแม่แบบจังหวะได้",
+    "บท 1-5 เป็นวิดีโอไทย (มี EN เฉพาะบท 1) — ใช้ดูสไตล์ภาพ/การวาง ไม่ใช้ข้อความไทยลงคลิป EN",
+    "ห้ามเดา id ที่ไม่เห็นในผลค้นหา — ถ้าไม่พบให้ติดต่อผู้ใช้ ไม่ใช่สร้างเอง"
+  ]
+}

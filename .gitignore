@@ -15,3 +15,6 @@ distribute/
 *.skill.zip
 .agent/
 __pycache__/
+
+# ผลงานที่สกิล lesson-clip สร้างในโปรเจกต์ผู้ใช้ (ไม่ต้อง commit)
+.clips/

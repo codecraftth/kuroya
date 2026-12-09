@@ -38,3 +38,23 @@ bash .agents/skills/onestep/onestep.sh --json  "งาน: ..."
 ```bash
 mkdir -p /path/to/project/.agents/skills/onestep && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
 ```
+
+## สกิลที่ 2 — lesson-clip (สร้างคลิปบทเรียน CODECRAFT)
+```bash
+# ติดตั้ง + เช็กการเชื่อมไดรฟ์ (ไม่เชื่อม = เตือน ไม่บล็อก)
+bash .agents/skills/lesson-clip/setup.sh
+
+# เริ่มสร้างคลิป 1 บท (เดาบทจากข้อความเอง)
+bash .agents/skills/lesson-clip/clip.sh "งาน: สร้างคลิป C บทที่ 11"
+bash .agents/skills/lesson-clip/clip.sh --lesson c-11 --brief
+```
+| ทำอะไร | คำสั่ง |
+|---|---|
+| เช็กเว็บ+ไดรฟ์ | `bash .agents/skills/lesson-clip/preflight.sh` |
+| ดู 30 บท | `python3 .agents/skills/lesson-clip/clip.py lesson --list` |
+| แผนของบท | `clip.py plan --lesson c-11` |
+| ตรวจ 8 ด่าน | `clip.py lint --lesson c-11 --strict` |
+| บันทึกข้อผิดพลาด | `clip.py record --lesson c-11 --result fix --kind timing --issue "..." --fix "..."` |
+| ข้อผิดพลาดค้าง | `clip.py brief` |
+| แพ็กส่งมอบ | `clip.py pack --lesson c-11` |
+| ทดสอบทั้งวงจร | `bash .agents/skills/lesson-clip/demo.sh` |
