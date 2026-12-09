@@ -18,3 +18,12 @@ __pycache__/
 
 # ผลงานที่สกิล lesson-clip สร้างในโปรเจกต์ผู้ใช้ (ไม่ต้อง commit)
 .clips/
+
+# ของหนัก/สร้างใหม่ได้ — ห้ามเข้า snapshot (งบ 25 MB/session)
+clips/**/frames/
+codecraft/assets/vendor/
+codecraft/assets/videos/
+*.mp4
+*.webm
+*.wasm
+*.tar

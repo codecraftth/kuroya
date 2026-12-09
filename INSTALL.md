@@ -1,39 +1,43 @@
-# INSTALL — onestep (สกิลทำงานเองจนจบ)
+# INSTALL — วิธีติดตั้งให้ใช้พื้นที่น้อย (เพดาน 25 MB)
 
-> `/path/to/project` และ `./kuroya` เป็น **ตัวอย่าง** — แทนที่ด้วยพาธจริงของเครื่องคุณ
+> **กติกาใหม่: ทุกงานต้องใช้พื้นที่ไม่เกิน 25 MB ต่อ session**
+> ถ้าเกิน โปรเจกต์จะถูกตัดไฟล์ทิ้งตอนบันทึก (snapshot) → งานหาย
+> ตัวกันคือ `bash scripts/check_budget.sh` (exit 1 = ยังไม่ผ่าน)
 
-## แบบเร็ว (มี repo แล้ว)
+## ทำไมต้องใช้ `--sparse`
+repo นี้มีของหนักที่ **ไม่ควรโคลนลง session** — เก็บไว้บน GitHub/Drive อยู่แล้ว:
+
+| ของหนัก | ขนาด | หมายเหตุ |
+|---|---|---|
+| `codecraft/assets/vendor/` (Clang + Pyodide WASM) | ~149 MB | ห้าม re-upload (กฎ repo) |
+| `codecraft/assets/videos/` (คลิปบท variables 4 ไฟล์) | ~38 MB | อยู่บน Drive ด้วย |
+| ประวัติ git เต็ม (`--depth 1` ตัดได้) | ~70 MB | อยู่บน GitHub |
+
+## คำสั่งติดตั้งที่แนะนำ (เบาสุด — วัดได้ 2 MB / 191 ไฟล์)
 ```bash
-cd kuroya && bash .agents/skills/onestep/demo.sh
+git clone --depth 1 --filter=blob:none --sparse -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && git sparse-checkout set --no-cone '/*' '!/codecraft/assets' && bash scripts/check_budget.sh
+```
+- ได้ครบ: `app.py` · `scripts/` · `data/` · `clips/` · `.agents/skills/` · `codecraft/` (ยกเว้น assets)
+- ต้องการ asset จริงเมื่อไหร่ค่อยดึงเฉพาะไฟล์:
+  ```bash
+  cd kuroya && git sparse-checkout add codecraft/assets/css codecraft/assets/fonts
+  ```
+  (อย่าดึง `codecraft/assets/vendor` และ `codecraft/assets/videos` ทั้งโฟลเดอร์)
+
+## ทางเลือก: โคลนแค่สกิล (เล็กสุด ~350 KB)
+```bash
+git clone --depth 1 --filter=blob:none --sparse -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && git sparse-checkout set .agents/skills && bash .agents/skills/lesson-clip/setup.sh
 ```
 
-## แบบไม่มี repo (โคลน + พร้อมรับงาน)
+## ตรวจงบทุกครั้งก่อนจบงาน
 ```bash
-git clone --depth 1 -b arena/57222170-kuroya https://github.com/codecraftth/kuroya.git ./kuroya && cd kuroya && bash .agents/skills/onestep/onestep.sh "งาน: <งานที่ต้องการ>"
+bash scripts/check_budget.sh          # ← ต้องขึ้น ✅ อยู่ในงบ
+bash scripts/check_budget.sh --json   # {"budget_mb":25,"total_mb":2,"files":191,"ok":true}
 ```
+เกณฑ์: รวม ≤ 25 MB · ไฟล์ ≤ 9,000 · ห้ามมีไฟล์เดียว ≥ 1 MB ที่ไม่ใช่โค้ด/เอกสาร
+ถ้าเกิน: ลบของหนัก, เพิ่มใน `.gitignore`, หรือย้ายไป Drive — **ห้าม commit ของหนัก**
 
-## ใช้กับโปรเจกต์อื่น (คัดลอกโฟลเดอร์)
-```bash
-mkdir -p /path/to/project/.agents/skills/onestep && cp -r .agents/skills/onestep /path/to/project/.agents/skills/ && cd /path/to/project && bash .agents/skills/onestep/demo.sh
-```
-
-## จาก zip (ไม่ต้องมี repo)
-```bash
-mkdir -p .agents/skills/onestep && unzip onestep-skill.zip -d .agents/skills/onestep && bash .agents/skills/onestep/onestep.sh "งาน: ..."
-```
-
-## ข้อกำหนดขั้นต่ำ
-- `bash` (macOS/Linux/WSL/Git Bash)
-- `python3` (จำเป็น)
-- `git` ไม่บังคับ — ถ้าไม่มี จะไม่มี patch ให้ส่งกลับ
-
-## ตรวจว่าติดตั้งถูก
-```bash
-ls .agents/skills/onestep/{SKILL.md,onestep.py,onestep.sh,install.sh,demo.sh}
-bash .agents/skills/onestep/install.sh
-```
-
-## ถอน
-```bash
-rm -rf .agents/skills/onestep .onestep
-```
+## กฎที่ผูกกับงบนี้
+- `.clips/` และ `clips/**/frames/` ถูก ignore แล้ว (สร้างใหม่ได้)
+- `*.skill.zip`, `assets/vendor/`, `*.mp4`, `*.webm` ห้ามอยู่ใน snapshot
+- ไฟล์ส่งมอบให้แพ็กเป็น zip เล็ก ๆ (ไม่กี่ร้อย KB) แล้วอัปโหลด Drive ไม่ต้องเก็บไว้ใน repo
